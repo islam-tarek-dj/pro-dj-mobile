@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2.3 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2.4 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -117,7 +117,6 @@
     color: #041018; font-weight: 800; font-size: 14px;
   }
 
-  /* Scrollable User Guide Modal */
   #guideModal {
     position: fixed; inset: 0; z-index: 9998;
     background: rgba(3, 5, 10, 0.92);
@@ -371,7 +370,7 @@
 
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2.3</h2>
+    <h2>PRO DJ MOBILE STUDIO v2.4</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
       هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
@@ -406,7 +405,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2.3</h1>
+      <h1>PRO DJ MOBILE STUDIO v2.4</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -632,10 +631,10 @@
       اضغط على أي تصنيف أو ابحث بالاسم وحمّل التراك على Deck A أو Deck B فوراً:
     </p>
     <div class="genre-pills" id="genrePills">
-      <button class="genre-pill active" onclick="fetchFastOnlineTracks('techno mix', this)">Techno Mix</button>
-      <button class="genre-pill" onclick="fetchFastOnlineTracks('house music dj', this)">House Techno</button>
-      <button class="genre-pill" onclick="fetchFastOnlineTracks('anyma melodic', this)">Anyma Style</button>
-      <button class="genre-pill" onclick="fetchFastOnlineTracks('anime remix', this)">Anime & Lo-Fi</button>
+      <button class="genre-pill active" onclick="fetchFastOnlineTracks('techno dj set', this)">Techno Mix</button>
+      <button class="genre-pill" onclick="fetchFastOnlineTracks('house music mix', this)">House Techno</button>
+      <button class="genre-pill" onclick="fetchFastOnlineTracks('melodic techno', this)">Anyma & Melodic</button>
+      <button class="genre-pill" onclick="fetchFastOnlineTracks('anime lofi', this)">Anime & Lo-Fi</button>
       <button class="genre-pill" onclick="fetchLiveTechnoRadios(this)">📻 Live Techno Radio</button>
     </div>
     <div style="display:flex; gap:5px; margin-bottom:8px;">
@@ -900,14 +899,14 @@
     document.getElementById('guideModal').classList.remove('open');
   }
 
-  /* Fast Online Search (Internet Archive Audio API + Radio Browser with 3.5s Timeout) */
+  /* Fast Online Search (Internet Archive MP3 Direct + Radio Browser) */
   function setActiveGenrePill(btnEl) {
     if (!btnEl) return;
     document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
     btnEl.classList.add('active');
   }
 
-  async function fetchWithTimeout(url, timeoutMs = 3500) {
+  async function fetchWithTimeout(url, timeoutMs = 4500) {
     const ctrl = new AbortController();
     const id = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
@@ -926,45 +925,52 @@
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
 
     try {
-      const iaUrl = `https://archive.org/advancedsearch.php?q=mediatype:audio+AND+(${encodeURIComponent(queryStr)})&fl[]=identifier,title,creator&rows=15&page=1&output=json`;
-      const res = await fetchWithTimeout(iaUrl, 4000);
+      // Only fetch items guaranteed to have VBR MP3 audio files playable on iOS & Android
+      const q = `mediatype:audio AND format:("VBR MP3") AND (${queryStr})`;
+      const iaUrl = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl[]=identifier,title,creator&rows=12&page=1&output=json`;
+      const res = await fetchWithTimeout(iaUrl, 4500);
       const json = await res.json();
       const docs = (json && json.response && json.response.docs) ? json.response.docs : [];
 
       if (docs.length > 0) {
-        onlineTrackList = docs.map(doc => {
+        // Resolve actual MP3 filenames in parallel so tapping A or B plays synchronously!
+        const resolved = await Promise.all(docs.slice(0, 8).map(async (doc) => {
           const cleanTitle = Array.isArray(doc.title) ? doc.title[0] : (doc.title || doc.identifier);
           const creator = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || '');
+          const mp3Url = await resolveArchiveMp3(doc.identifier);
+          if (!mp3Url) return null;
           return {
             title: creator ? `${cleanTitle} — ${creator}` : cleanTitle,
-            streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${encodeURIComponent(doc.identifier)}_vbr.m3u`,
-            identifier: doc.identifier,
-            isArchive: true
+            streamUrl: mp3Url
           };
-        });
-        renderOnlineTracksList();
-        return;
+        }));
+
+        const validTracks = resolved.filter(Boolean);
+        if (validTracks.length > 0) {
+          onlineTrackList = validTracks;
+          renderOnlineTracksList();
+          return;
+        }
       }
     } catch (_) {}
 
-    // Instant fallback to Radio Browser tag search
+    // Fallback to live radio stations matching keyword
     try {
       const tag = queryStr.split(' ')[0].toLowerCase();
-      const rbUrl = `https://all.api.radio-browser.info/json/stations/byname/${encodeURIComponent(tag)}?limit=15&order=clickcount&reverse=true`;
-      const res2 = await fetchWithTimeout(rbUrl, 3500);
+      const rbUrl = `https://de1.api.radio-browser.info/json/stations/byname/${encodeURIComponent(tag)}?limit=15&order=clickcount&reverse=true`;
+      const res2 = await fetchWithTimeout(rbUrl, 4000);
       const stations = await res2.json();
       if (Array.isArray(stations) && stations.length > 0) {
-        onlineTrackList = stations.filter(s => s.url_resolved).map(s => ({
+        onlineTrackList = stations.filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).map(s => ({
           title: `📻 ${s.name.trim()}`,
-          streamUrl: s.url_resolved,
-          isArchive: false
+          streamUrl: s.url_resolved
         }));
         renderOnlineTracksList();
         return;
       }
     } catch (_) {}
 
-    box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">لم يتم العثور على نتائج سريعة؛ جرب كلمة أخرى أو استخدم المكتبة الأوفلاين بالأسفل.</div>`;
+    box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">لم يتم العثور على نتائج؛ جرب كلمة أخرى أو اضغط على Live Techno Radio.</div>`;
   }
 
   async function fetchLiveTechnoRadios(btnEl = null) {
@@ -972,12 +978,11 @@
     const box = document.getElementById('onlineTracksBox');
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
     try {
-      const res = await fetchWithTimeout('https://all.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true', 3500);
+      const res = await fetchWithTimeout('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true', 4000);
       const stations = await res.json();
-      onlineTrackList = (stations || []).filter(s => s.url_resolved).map(s => ({
+      onlineTrackList = (stations || []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).map(s => ({
         title: `📻 ${s.name.trim()}`,
-        streamUrl: s.url_resolved,
-        isArchive: false
+        streamUrl: s.url_resolved
       }));
       renderOnlineTracksList();
     } catch (_) {
@@ -1012,7 +1017,7 @@
       const res = await fetchWithTimeout(`https://archive.org/metadata/${encodeURIComponent(identifier)}/files`, 3500);
       const json = await res.json();
       const files = (json && json.result) ? json.result : [];
-      const mp3 = files.find(f => f.name && (f.name.endsWith('.mp3') || f.name.endsWith('.m4a') || f.name.endsWith('.ogg')));
+      const mp3 = files.find(f => f.name && (f.name.toLowerCase().endsWith('.mp3') || f.name.toLowerCase().endsWith('.m4a')));
       if (mp3) {
         return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(mp3.name)}`;
       }
@@ -1020,41 +1025,43 @@
     return null;
   }
 
-  async function loadOnlineStream(deckId, idx) {
+  function loadOnlineStream(deckId, idx) {
     const item = onlineTrackList[idx];
-    if (!item) return;
+    if (!item || !item.streamUrl) return;
     ensureAudioReady();
     const d = decks[deckId];
+
+    // Synchronous playback call directly inside tap gesture so iOS Safari plays immediately!
     d.audio.pause();
-    document.getElementById('name' + deckId).textContent = item.title;
-    document.getElementById('status' + deckId).textContent = I18N[lang].analyzing;
-    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-
-    let finalUrl = item.streamUrl;
-    if (item.isArchive && item.identifier) {
-      const directMp3 = await resolveArchiveMp3(item.identifier);
-      if (directMp3) finalUrl = directMp3;
-    }
-
-    // Remove crossOrigin so external streams never get blocked by missing CORS headers
     d.audio.removeAttribute('crossorigin');
-    d.url = finalUrl;
-    d.audio.src = finalUrl;
+    d.url = item.streamUrl;
+    d.audio.src = item.streamUrl;
+    d.audio.load();
     d.hasTrack = true;
     d.waveData = null;
     d.loopOn = false;
     clearHotCues(deckId);
     document.getElementById('loopBtn' + deckId).classList.remove('active');
-    document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
+    document.getElementById('name' + deckId).textContent = item.title;
+    document.getElementById('status' + deckId).textContent = I18N[lang].analyzing;
     d.baseBpm = 128;
     updateBpmBadge(deckId);
-    updatePlayBtn(deckId);
     syncMediaSession(deckId);
-    d.audio.play().then(() => {
-      d.wasPlayingBeforeBg = true;
-    }).catch(() => {
-      document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
-    });
+    applyCrossfaderGains(cfValue);
+
+    const playPromise = d.audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        d.wasPlayingBeforeBg = true;
+        document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
+        updatePlayBtn(deckId);
+      }).catch(() => {
+        document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
+        updatePlayBtn(deckId);
+      });
+    }
+
+    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
   }
 
   const BUILTIN_BEATS = [
@@ -1385,7 +1392,7 @@
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
     if (name === 'playlist' && onlineTrackList.length === 0) {
-      fetchFastOnlineTracks('techno mix', document.querySelector('.genre-pill'));
+      fetchFastOnlineTracks('techno dj set', document.querySelector('.genre-pill'));
     }
     requestAnimationFrame(() => {
       drawRealWaveform('A');
@@ -1427,7 +1434,9 @@
         wavRecNode.connect(ctx.destination);
 
         ['A', 'B'].forEach(id => {
-          if (decks && decks[id]) decks[id].rebuildGraph();
+          if (decks && decks[id] && decks[id].url && decks[id].url.startsWith('blob:')) {
+            decks[id].rebuildGraph();
+          }
         });
         applyCrossfaderGains(cfValue);
       }
@@ -1602,16 +1611,20 @@
     }
 
     function getVuLevel() {
-      if (!analyser || !analyserBins || audio.paused) return 0;
-      analyser.getByteFrequencyData(analyserBins);
-      let sum = 0;
-      for (let i = 0; i < analyserBins.length; i++) sum += analyserBins[i];
-      return Math.min(100, Math.round((sum / analyserBins.length) / 1.8));
+      if (audio.paused) return 0;
+      if (analyser && analyserBins && connectedAudio === audio) {
+        analyser.getByteFrequencyData(analyserBins);
+        let sum = 0;
+        for (let i = 0; i < analyserBins.length; i++) sum += analyserBins[i];
+        return Math.min(100, Math.round((sum / analyserBins.length) / 1.8));
+      }
+      // Animated fallback VU meter for external online streams
+      return Math.round(45 + 35 * Math.abs(Math.sin(performance.now() * 0.009)));
     }
 
     function startVinylScratch() {
       ensureAudioReady();
-      rebuildGraph();
+      if (d.url && d.url.startsWith('blob:')) rebuildGraph();
       const wave = d.waveData;
       if (wave && wave.sampleRate) {
         scratchSamplePos = Math.min(
@@ -1673,7 +1686,11 @@
       startVinylScratch,
       moveVinylScratch,
       stopVinylScratch,
-      setUserGain(v) { userGain = v; if (gain) gain.gain.value = v; },
+      setUserGain(v) {
+        userGain = v;
+        if (gain) gain.gain.value = v;
+        if (d.url && !d.url.startsWith('blob:')) applyCrossfaderGains(cfValue);
+      },
       setUserEQ(band, v) {
         if (band === 'low') { userLow = v; if (low) low.gain.value = v; }
         if (band === 'mid') { userMid = v; if (mid) mid.gain.value = v; }
@@ -1883,6 +1900,7 @@
     const nextUrl = URL.createObjectURL(blobOrFile);
     d.url = nextUrl;
     d.audio.src = nextUrl;
+    d.audio.volume = 1;
     d.audio.currentTime = 0;
     d.hasTrack = true;
     d.waveData = null;
@@ -2113,8 +2131,8 @@
   function applyCrossfaderGains(v) {
     if (decks.A.cfGain) decks.A.cfGain.gain.value = Math.cos(v * 0.5 * Math.PI);
     if (decks.B.cfGain) decks.B.cfGain.gain.value = Math.cos((1 - v) * 0.5 * Math.PI);
-    if (decks.A.url && !decks.A.url.startsWith('blob:')) decks.A.audio.volume = Math.cos(v * 0.5 * Math.PI);
-    if (decks.B.url && !decks.B.url.startsWith('blob:')) decks.B.audio.volume = Math.cos((1 - v) * 0.5 * Math.PI);
+    if (decks.A.url && !decks.A.url.startsWith('blob:')) decks.A.audio.volume = Math.min(1, Math.cos(v * 0.5 * Math.PI));
+    if (decks.B.url && !decks.B.url.startsWith('blob:')) decks.B.audio.volume = Math.min(1, Math.cos((1 - v) * 0.5 * Math.PI));
   }
 
   function updateCrossfader(val, cancelAnim = true) {

@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2.4 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2.5 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -359,6 +359,10 @@
     font-size: 9.5px; color: var(--accent); background: rgba(245,158,11,0.12);
     padding: 1px 6px; border-radius: 5px; margin-inline-start: 4px; font-family: monospace;
   }
+  .cached-tag {
+    font-size: 9px; color: #34d399; background: rgba(16,185,129,0.14);
+    padding: 1px 5px; border-radius: 4px; margin-inline-start: 4px;
+  }
 </style>
 </head>
 <body>
@@ -370,7 +374,7 @@
 
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2.4</h2>
+    <h2>PRO DJ MOBILE STUDIO v2.5</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
       هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
@@ -405,7 +409,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2.4</h1>
+      <h1>PRO DJ MOBILE STUDIO v2.5</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -623,22 +627,25 @@
   </div>
 </div>
 
-<!-- PAGE 3: FAST ONLINE TECHNO/HOUSE/ANYMA/ANIME + OFFLINE LIBRARY + PHONE ALBUM -->
+<!-- PAGE 3: FAST AUDIUS STREAM + SMART AUTO-CACHE + OFFLINE LIBRARY + PHONE ALBUM -->
 <div id="tab-playlist" class="section">
   <div class="box">
-    <strong data-i18n="onlineLibTitle" style="font-size:12.5px; color:var(--accent); display:block; margin-bottom:4px;">🌐 مكتبة Techno & House & Anyma أونلاين (سريعة ومجانية)</strong>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent);">⚡ مكتبة Audius السريعة (تشغيل فوري + حفظ تلقائي بالكاش)</strong>
+      <button onclick="clearSmartTrackCache()" style="padding:3px 7px; font-size:9.5px; border-color:#475569; color:#94a3b8;" data-i18n="clearCacheBtn">مسح الكاش</button>
+    </div>
     <p data-i18n="onlineLibHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
-      اضغط على أي تصنيف أو ابحث بالاسم وحمّل التراك على Deck A أو Deck B فوراً:
+      يشتغل فوراً بالبث السريع، وأي تراك تشغله بيتحفظ تلقائياً في الكاش عشان المرة الجاية يفتح في 0.01 ثانية بدون نت:
     </p>
     <div class="genre-pills" id="genrePills">
-      <button class="genre-pill active" onclick="fetchFastOnlineTracks('techno dj set', this)">Techno Mix</button>
-      <button class="genre-pill" onclick="fetchFastOnlineTracks('house music mix', this)">House Techno</button>
-      <button class="genre-pill" onclick="fetchFastOnlineTracks('melodic techno', this)">Anyma & Melodic</button>
-      <button class="genre-pill" onclick="fetchFastOnlineTracks('anime lofi', this)">Anime & Lo-Fi</button>
+      <button class="genre-pill active" onclick="fetchAudiusTracks('techno', this)">Techno</button>
+      <button class="genre-pill" onclick="fetchAudiusTracks('melodic techno', this)">Anyma & Melodic</button>
+      <button class="genre-pill" onclick="fetchAudiusTracks('house', this)">House</button>
+      <button class="genre-pill" onclick="fetchAudiusTracks('anime', this)">Anime</button>
       <button class="genre-pill" onclick="fetchLiveTechnoRadios(this)">📻 Live Techno Radio</button>
     </div>
     <div style="display:flex; gap:5px; margin-bottom:8px;">
-      <input type="text" id="onlineSearchInput" class="url-input" placeholder="ابحث: Techno, House, Anyma, Anime..." onkeydown="if(event.key==='Enter') searchOnlineCustom()">
+      <input type="text" id="onlineSearchInput" class="url-input" placeholder="ابحث في Audius: Techno, Anyma, House, Anime..." onkeydown="if(event.key==='Enter') searchOnlineCustom()">
       <button style="border-color:#00e5ff; color:#00e5ff; padding:0 12px; white-space:nowrap;" onclick="searchOnlineCustom()" data-i18n="searchBtn">بحث</button>
     </div>
     <div id="onlineTracksBox" style="max-height:230px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
@@ -669,11 +676,13 @@
 
 <script>
   const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
+  const TRACK_CACHE_NAME = 'itdj-smart-tracks-v1';
   let isUnlocked = false;
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
   let waitingSw = null;
   let onlineTrackList = [];
+  let cachedTrackIds = new Set();
 
   const I18N = {
     AR: {
@@ -704,6 +713,7 @@
       pickTrack: 'اختر أغنية من موبايلك',
       analyzing: 'جاري التحليل والتجهيز...',
       loadedReady: 'جاهز للدمج والـ SYNC',
+      cachedInstant: '⚡ محفوظ بالكاش (فوري + Waveform)',
       loadFailed: 'تعذر قراءة الملف أو الرابط',
       play: 'تشغيل',
       pause: 'إيقاف',
@@ -726,10 +736,11 @@
       clearCuesA: 'مسح نقاط Hot Cues A',
       clearCuesB: 'مسح نقاط Hot Cues B',
       sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
-      onlineLibTitle: '🌐 مكتبة Techno & House & Anyma أونلاين (سريعة ومجانية)',
-      onlineLibHint: 'اضغط على أي تصنيف أو ابحث بالاسم وحمّل التراك على Deck A أو Deck B فوراً:',
+      onlineLibTitle: '⚡ مكتبة Audius السريعة (تشغيل فوري + حفظ تلقائي بالكاش)',
+      onlineLibHint: 'يشتغل فوراً بالبث السريع، وأي تراك تشغله بيتحفظ تلقائياً في الكاش عشان المرة الجاية يفتح في 0.01 ثانية بدون نت:',
+      clearCacheBtn: 'مسح الكاش',
       searchBtn: 'بحث',
-      onlineLoadingHint: 'جاري جلب التراكات السريعة...',
+      onlineLoadingHint: 'جاري جلب التراكات السريعة من Audius...',
       beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)',
       albumTitle: 'أغاني موبايلك و iCloud (Auto-DJ)',
       addSongsBtn: '+ إضافة من الموبايل',
@@ -764,6 +775,7 @@
       pickTrack: 'Choose song from phone',
       analyzing: 'Analyzing & loading...',
       loadedReady: 'Ready for Mix & SYNC',
+      cachedInstant: '⚡ Cached (Instant + Waveform)',
       loadFailed: 'Could not load file or stream',
       play: 'PLAY',
       pause: 'PAUSE',
@@ -786,10 +798,11 @@
       clearCuesA: 'Clear Hot Cues A',
       clearCuesB: 'Clear Hot Cues B',
       sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
-      onlineLibTitle: '🌐 Fast Free Online Techno, House & Anyma Library',
-      onlineLibHint: 'Tap a preset tag or search by keyword to load onto Deck A or Deck B immediately:',
+      onlineLibTitle: '⚡ Fast Audius Library (Instant Stream + Auto-Cache)',
+      onlineLibHint: 'Streams immediately on first tap and saves in background cache so subsequent loads open in 0.01s offline:',
+      clearCacheBtn: 'Clear Cache',
       searchBtn: 'Search',
-      onlineLoadingHint: 'Loading fast tracks...',
+      onlineLoadingHint: 'Fetching fast tracks from Audius...',
       beatsTitle: 'Offline Techno, RG House & Anyma Library',
       albumTitle: 'Phone & iCloud Playlist (Auto-DJ)',
       addSongsBtn: '+ Add from Phone',
@@ -812,25 +825,14 @@
             <li><strong>قرص SCRATCH الدوار:</strong> المس القرص واسحب يمين وشمال لعمل سكراتش حي بصوت أسطوانة الفينيل الحقيقية.</li>
             <li><strong>4 أزرار Hot Cues (CUE 1..4):</strong> أول ضغطة تحفظ اللحظة الحالية وتنور الزرار، وأي ضغطة بعدها ترجعك لنفس اللحظة فوراً.</li>
             <li><strong>CUE و LOOP 4s:</strong> زرار <strong>CUE</strong> يوقف الأغنية ويرجعها للبداية، وزرار <strong>LOOP 4s</strong> يكرر آخر 4 ثواني باستمرار.</li>
-            <li><strong>شرايط الصوت والمكسر:</strong>
-              <br>• <strong>Gain:</strong> مستوى صوت القناة الأساسي.
-              <br>• <strong>High:</strong> الترددات الحادة (الهاي هات والصوت الرفيع).
-              <br>• <strong>Mid:</strong> صوت المغني والآلات الأساسية.
-              <br>• <strong>Low:</strong> البيز والدرامز.
-              <br>• <strong>فلتر (LPF/HPF):</strong> في النص = 0% طبيعي؛ اسحب شمال لكتم العالي (LPF)، واسحب يمين لكتم البيز قبل الدروب (HPF).
-              <br>• <strong>السرعة (BPM):</strong> تسريع أو تبطيء الأغنية يدوياً.
-            </li>
-            <li><strong>الـ Crossfader وأزرار الانتقال الناعم:</strong> الشريط العريض بالأسفل ينقل الصوت بين A و B، وأزرار <strong>انتقال ناعم</strong> تعمل دمج تلقائي احترافي في ثانيتين ونصف.</li>
+            <li><strong>شرايط الصوت والمكسر:</strong> Gain للصوت الأساسي، High/Mid/Low للتحكم في الترددات والبيز، وفلتر (LPF/HPF) لكتم العالي أو البيز قبل الدروب.</li>
           </ul>
         </div>
         <div class="guide-sec">
-          <h4>2️⃣ شرح مكتبة الأونلاين والمؤثرات والتسجيل</h4>
+          <h4>2️⃣ مكتبة Audius السريعة والكاش الذكي</h4>
           <ul>
-            <li><strong>مكتبة الأونلاين السريعة:</strong> في تبويب <strong>🎵 الألبوم والمكتبة</strong>، اضغط على أي تصنيف (Techno / House / Anyma / Anime) أو اكتب كلمة في البحث واضغط A أو B للتشغيل الفوري.</li>
-            <li><strong>Echo & Flanger (تبويب المؤثرات):</strong> إضافة صدى صوتي أو تموج إلكتروني على كل أسطوانة، مع أزرار تقديم وتأخير 5 ثواني ومسح نقاط Hot Cues.</li>
-            <li><strong>Live DJ Pads:</strong> 4 مؤثرات حية (Air Horn - DJ Siren - Bass Drop - Laser) جاهزة للضغط أثناء الحفلة.</li>
-            <li><strong>Auto-DJ:</strong> يشغل الألبوم أو مكتبة التكنو ويدمج بين Deck A و B تلقائياً قبل نهاية كل أغنية بـ 5 ثواني.</li>
-            <li><strong>● تسجيل WAV:</strong> يسجل كل ما يخرج من الميكسر ويحفظه على موبايلك بصيغة WAV عالية الجودة.</li>
+            <li><strong>تشغيل فوري وحفظ تلقائي:</strong> بمجرد الضغط على A أو B، التراك بيشتغل في نفس اللحظة بالبث السريع، وفي الخلفية بيتحفظ في ذاكرة الكاش بعلامة ⚡ عشان المرة الجاية يشتغل من غير نت ومعاه رسم الموجة الكامل!</li>
+            <li><strong>Echo & Flanger + Live Pads:</strong> مؤثرات صوتية حية (Air Horn - DJ Siren - Bass Drop - Laser) مع تسجيل مباشر بصيغة WAV.</li>
           </ul>
         </div>
         <div class="guide-sec guide-best">
@@ -850,27 +852,17 @@
           <h4>1️⃣ Decks, Sliders & Controls Guide</h4>
           <ul>
             <li><strong>Parallel Waveforms:</strong> Stacked full-width waveforms for Deck A and Deck B; tap or drag anywhere to seek instantly.</li>
-            <li><strong>+ A / + B:</strong> Load audio files from your phone, iCloud Drive, or Google Drive.</li>
             <li><strong>Auto-BPM & SYNC:</strong> Automatically detects track tempo on load; tap <strong>SYNC A</strong> or <strong>SYNC B</strong> to match tempos immediately.</li>
             <li><strong>SCRATCH Jog Wheel:</strong> Touch and drag left/right on the platter for realistic vinyl scratch audio.</li>
             <li><strong>4 Hot Cues (CUE 1..4):</strong> Tap once to save a timestamp, tap again anytime to jump right back to that beat.</li>
-            <li><strong>Mixer Sliders:</strong>
-              <br>• <strong>Gain:</strong> Channel input volume.
-              <br>• <strong>High / Mid / Low:</strong> 3-band DJ EQ isolators.
-              <br>• <strong>Filter (LPF/HPF):</strong> Center is 0%; slide left for Low-Pass cut, slide right for High-Pass sweep.
-              <br>• <strong>Tempo (BPM):</strong> Adjust track playback speed.
-            </li>
-            <li><strong>Crossfader & Smooth Fade:</strong> Blend manually between Deck A & B or tap Smooth Fade for a 2.4s automated transition.</li>
+            <li><strong>Mixer Sliders:</strong> Gain, 3-band EQ (High/Mid/Low), bipolar Filter (LPF/HPF), and Tempo slider per deck.</li>
           </ul>
         </div>
         <div class="guide-sec">
-          <h4>2️⃣ Online Techno Library, Effects & Recording</h4>
+          <h4>2️⃣ Fast Audius Library & Smart Auto-Cache</h4>
           <ul>
-            <li><strong>Fast Online Library:</strong> Tap any genre pill (Techno / House / Anyma / Anime) or search keywords and load directly onto Deck A or B.</li>
-            <li><strong>Echo & Flanger:</strong> Toggle live spatial effects per deck plus ±5s skip and Hot Cue reset.</li>
-            <li><strong>Live DJ Pads:</strong> Trigger Air Horn, DJ Siren, Bass Drop, and Laser Sweep anytime.</li>
-            <li><strong>Auto-DJ:</strong> Automatically loads and crossfades tracks 5 seconds before each track ends.</li>
-            <li><strong>● Rec WAV:</strong> Records your live master mix as an uncompressed high-quality WAV file.</li>
+            <li><strong>Instant Play + Background Cache:</strong> Tapping A or B starts fast streaming immediately while caching the track in the background (marked with ⚡) so subsequent loads open in 0.01s offline with full waveform & scratch support.</li>
+            <li><strong>Effects & WAV Recording:</strong> Echo, Flanger, 4 Live DJ SFX pads, Auto-DJ, and live WAV recording.</li>
           </ul>
         </div>
         <div class="guide-sec guide-best">
@@ -899,14 +891,76 @@
     document.getElementById('guideModal').classList.remove('open');
   }
 
-  /* Fast Online Search (Internet Archive MP3 Direct + Radio Browser) */
+  /* Smart Cache + Audius Fast Streaming Engine */
+  const AUDIUS_HOSTS = [
+    'https://discoveryprovider.audius.co',
+    'https://discoveryprovider2.audius.co',
+    'https://discoveryprovider3.audius.co'
+  ];
+
+  async function refreshCachedIds() {
+    if (!('caches' in window)) return;
+    try {
+      const cache = await caches.open(TRACK_CACHE_NAME);
+      const keys = await cache.keys();
+      cachedTrackIds = new Set(keys.map(req => req.url));
+    } catch (_) {}
+  }
+
+  async function clearSmartTrackCache() {
+    if (!('caches' in window)) return;
+    try {
+      await caches.delete(TRACK_CACHE_NAME);
+      cachedTrackIds.clear();
+      renderOnlineTracksList();
+    } catch (_) {}
+  }
+
+  function cacheKeyForTrack(trackId) {
+    return `https://itdj.local.cache/track/${encodeURIComponent(trackId)}`;
+  }
+
+  async function backgroundCacheTrack(trackId, streamUrl, deckId, labelText) {
+    if (!('caches' in window) || !trackId || !streamUrl) return;
+    const keyUrl = cacheKeyForTrack(trackId);
+    try {
+      const cache = await caches.open(TRACK_CACHE_NAME);
+      const existing = await cache.match(keyUrl);
+      if (existing) return;
+
+      const res = await fetch(streamUrl);
+      if (!res.ok) return;
+      const blob = await res.blob();
+      if (!blob || blob.size < 10000) return;
+
+      await cache.put(keyUrl, new Response(blob, {
+        headers: { 'Content-Type': blob.type || 'audio/mpeg' }
+      }));
+      cachedTrackIds.add(keyUrl);
+      renderOnlineTracksList();
+
+      // Upgrade active deck seamlessly to local waveform + scratch once cached if user hasn't switched track
+      const d = decks[deckId];
+      if (d && d.trackKey === keyUrl && !d.waveData) {
+        const wave = await extractRealWaveformData(blob, deckId, 140);
+        if (d.trackKey === keyUrl) {
+          d.waveData = wave;
+          d.baseBpm = wave.detectedBpm || 126;
+          updateBpmBadge(deckId);
+          document.getElementById('status' + deckId).textContent = I18N[lang].cachedInstant;
+          drawRealWaveform(deckId);
+        }
+      }
+    } catch (_) {}
+  }
+
   function setActiveGenrePill(btnEl) {
     if (!btnEl) return;
     document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
     btnEl.classList.add('active');
   }
 
-  async function fetchWithTimeout(url, timeoutMs = 4500) {
+  async function fetchWithTimeout(url, timeoutMs = 4000) {
     const ctrl = new AbortController();
     const id = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
@@ -919,58 +973,41 @@
     }
   }
 
-  async function fetchFastOnlineTracks(queryStr, btnEl = null) {
+  async function fetchAudiusTracks(queryStr, btnEl = null) {
     setActiveGenrePill(btnEl);
+    await refreshCachedIds();
     const box = document.getElementById('onlineTracksBox');
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
 
-    try {
-      // Only fetch items guaranteed to have VBR MP3 audio files playable on iOS & Android
-      const q = `mediatype:audio AND format:("VBR MP3") AND (${queryStr})`;
-      const iaUrl = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl[]=identifier,title,creator&rows=12&page=1&output=json`;
-      const res = await fetchWithTimeout(iaUrl, 4500);
-      const json = await res.json();
-      const docs = (json && json.response && json.response.docs) ? json.response.docs : [];
-
-      if (docs.length > 0) {
-        // Resolve actual MP3 filenames in parallel so tapping A or B plays synchronously!
-        const resolved = await Promise.all(docs.slice(0, 8).map(async (doc) => {
-          const cleanTitle = Array.isArray(doc.title) ? doc.title[0] : (doc.title || doc.identifier);
-          const creator = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || '');
-          const mp3Url = await resolveArchiveMp3(doc.identifier);
-          if (!mp3Url) return null;
-          return {
-            title: creator ? `${cleanTitle} — ${creator}` : cleanTitle,
-            streamUrl: mp3Url
-          };
-        }));
-
-        const validTracks = resolved.filter(Boolean);
-        if (validTracks.length > 0) {
-          onlineTrackList = validTracks;
-          renderOnlineTracksList();
-          return;
+    for (const host of AUDIUS_HOSTS) {
+      try {
+        const url = `${host}/v1/tracks/search?query=${encodeURIComponent(queryStr)}&app_name=IslamTarekProDJ&limit=18`;
+        const res = await fetchWithTimeout(url, 4000);
+        if (!res.ok) continue;
+        const json = await res.json();
+        const items = (json && Array.isArray(json.data)) ? json.data : [];
+        if (items.length > 0) {
+          onlineTrackList = items
+            .filter(t => t && t.id && t.title && t.is_streamable !== false)
+            .map(t => {
+              const artist = (t.user && t.user.name) ? t.user.name : '';
+              return {
+                id: String(t.id),
+                title: artist ? `${t.title} — ${artist}` : t.title,
+                streamUrl: `${host}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=IslamTarekProDJ`,
+                isRadio: false
+              };
+            });
+          if (onlineTrackList.length > 0) {
+            renderOnlineTracksList();
+            return;
+          }
         }
-      }
-    } catch (_) {}
+      } catch (_) {}
+    }
 
-    // Fallback to live radio stations matching keyword
-    try {
-      const tag = queryStr.split(' ')[0].toLowerCase();
-      const rbUrl = `https://de1.api.radio-browser.info/json/stations/byname/${encodeURIComponent(tag)}?limit=15&order=clickcount&reverse=true`;
-      const res2 = await fetchWithTimeout(rbUrl, 4000);
-      const stations = await res2.json();
-      if (Array.isArray(stations) && stations.length > 0) {
-        onlineTrackList = stations.filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).map(s => ({
-          title: `📻 ${s.name.trim()}`,
-          streamUrl: s.url_resolved
-        }));
-        renderOnlineTracksList();
-        return;
-      }
-    } catch (_) {}
-
-    box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">لم يتم العثور على نتائج؛ جرب كلمة أخرى أو اضغط على Live Techno Radio.</div>`;
+    // Automatic fallback to live radio if Audius is temporarily unreachable
+    fetchLiveTechnoRadios(null);
   }
 
   async function fetchLiveTechnoRadios(btnEl = null) {
@@ -980,13 +1017,15 @@
     try {
       const res = await fetchWithTimeout('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true', 4000);
       const stations = await res.json();
-      onlineTrackList = (stations || []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).map(s => ({
+      onlineTrackList = (stations || []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).map((s, i) => ({
+        id: 'radio_' + i,
         title: `📻 ${s.name.trim()}`,
-        streamUrl: s.url_resolved
+        streamUrl: s.url_resolved,
+        isRadio: true
       }));
       renderOnlineTracksList();
     } catch (_) {
-      box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">تعذر تحميل المحطات الآن، تأكد من الإنترنت.</div>`;
+      box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">تعذر تحميل القائمة الآن، تأكد من الإنترنت.</div>`;
     }
   }
 
@@ -994,16 +1033,20 @@
     const q = document.getElementById('onlineSearchInput').value.trim();
     if (!q) return;
     document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
-    fetchFastOnlineTracks(q, null);
+    fetchAudiusTracks(q, null);
   }
 
   function renderOnlineTracksList() {
     const box = document.getElementById('onlineTracksBox');
+    if (!box) return;
     box.innerHTML = '';
     onlineTrackList.forEach((item, idx) => {
+      const keyUrl = cacheKeyForTrack(item.id);
+      const isCached = !item.isRadio && cachedTrackIds.has(keyUrl);
+      const badge = isCached ? `<span class="cached-tag">⚡ Offline</span>` : '';
       const row = document.createElement('div');
       row.className = 'pl-row';
-      row.innerHTML = `<span>${idx + 1}. ${item.title}</span>
+      row.innerHTML = `<span>${idx + 1}. ${item.title}${badge}</span>
         <div class="pl-acts">
           <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadOnlineStream('A', ${idx})">A</button>
           <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadOnlineStream('B', ${idx})">B</button>
@@ -1012,26 +1055,31 @@
     });
   }
 
-  async function resolveArchiveMp3(identifier) {
-    try {
-      const res = await fetchWithTimeout(`https://archive.org/metadata/${encodeURIComponent(identifier)}/files`, 3500);
-      const json = await res.json();
-      const files = (json && json.result) ? json.result : [];
-      const mp3 = files.find(f => f.name && (f.name.toLowerCase().endsWith('.mp3') || f.name.toLowerCase().endsWith('.m4a')));
-      if (mp3) {
-        return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(mp3.name)}`;
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  function loadOnlineStream(deckId, idx) {
+  async function loadOnlineStream(deckId, idx) {
     const item = onlineTrackList[idx];
     if (!item || !item.streamUrl) return;
     ensureAudioReady();
     const d = decks[deckId];
+    const keyUrl = cacheKeyForTrack(item.id);
+    d.trackKey = keyUrl;
 
-    // Synchronous playback call directly inside tap gesture so iOS Safari plays immediately!
+    // 1. Check Smart Cache first: if already cached, load as local Blob in 0.01s with full waveform!
+    if (!item.isRadio && 'caches' in window) {
+      try {
+        const cache = await caches.open(TRACK_CACHE_NAME);
+        const cachedResp = await cache.match(keyUrl);
+        if (cachedResp) {
+          const blob = await cachedResp.blob();
+          await attachTrackSource(d, deckId, blob, item.title, null);
+          document.getElementById('status' + deckId).textContent = I18N[lang].cachedInstant;
+          d.audio.play().then(() => { d.wasPlayingBeforeBg = true; updatePlayBtn(deckId); }).catch(() => {});
+          switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
+          return;
+        }
+      } catch (_) {}
+    }
+
+    // 2. Otherwise start fast direct streaming immediately inside user tap gesture!
     d.audio.pause();
     d.audio.removeAttribute('crossorigin');
     d.url = item.streamUrl;
@@ -1059,6 +1107,11 @@
         document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
         updatePlayBtn(deckId);
       });
+    }
+
+    // 3. Save to Smart Cache silently in background so next play is instant offline!
+    if (!item.isRadio) {
+      backgroundCacheTrack(item.id, item.streamUrl, deckId, item.title);
     }
 
     switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
@@ -1392,7 +1445,7 @@
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
     if (name === 'playlist' && onlineTrackList.length === 0) {
-      fetchFastOnlineTracks('techno dj set', document.querySelector('.genre-pill'));
+      fetchAudiusTracks('techno', document.querySelector('.genre-pill'));
     }
     requestAnimationFrame(() => {
       drawRealWaveform('A');
@@ -1618,7 +1671,6 @@
         for (let i = 0; i < analyserBins.length; i++) sum += analyserBins[i];
         return Math.min(100, Math.round((sum / analyserBins.length) / 1.8));
       }
-      // Animated fallback VU meter for external online streams
       return Math.round(45 + 35 * Math.abs(Math.sin(performance.now() * 0.009)));
     }
 
@@ -1677,6 +1729,7 @@
 
     const d = {
       id, audio,
+      trackKey: null,
       get cfGain() { return cfGain; },
       get userSpeed() { return userSpeed; },
       baseBpm: 126,
@@ -1935,6 +1988,7 @@
   function loadTrack(id, file) {
     if (!file) return;
     const d = decks[id];
+    d.trackKey = null;
     const statusEl = document.getElementById('status' + id);
     try {
       attachTrackSource(d, id, file, file.name, null);
@@ -2048,6 +2102,7 @@
     const beat = BUILTIN_BEATS[beatIdx];
     const wavBlob = generateStudioBeatWav(beat);
     const d = decks[deckId];
+    d.trackKey = null;
     attachTrackSource(d, deckId, wavBlob, `${lang === 'AR' ? beat.ar : beat.en}`, beat.bpm);
     d.loopOn = keepLoop;
     d.loopStart = 0;

@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2.2 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2.3 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -117,7 +117,7 @@
     color: #041018; font-weight: 800; font-size: 14px;
   }
 
-  /* Scrollable User Guide Modal (iOS & Android Fixed) */
+  /* Scrollable User Guide Modal */
   #guideModal {
     position: fixed; inset: 0; z-index: 9998;
     background: rgba(3, 5, 10, 0.92);
@@ -371,7 +371,7 @@
 
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2.2</h2>
+    <h2>PRO DJ MOBILE STUDIO v2.3</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
       هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
@@ -406,7 +406,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2.2</h1>
+      <h1>PRO DJ MOBILE STUDIO v2.3</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -624,28 +624,25 @@
   </div>
 </div>
 
-<!-- PAGE 3: ONLINE TECHNO/HOUSE STREAMING (AUDIUS + LIVE RADIO) + OFFLINE LIBRARY + PHONE ALBUM -->
+<!-- PAGE 3: FAST ONLINE TECHNO/HOUSE/ANYMA/ANIME + OFFLINE LIBRARY + PHONE ALBUM -->
 <div id="tab-playlist" class="section">
-  <!-- Online Techno & House Library (Audius + Live Radio Browser - 100% Free & No Login) -->
   <div class="box">
-    <strong data-i18n="onlineLibTitle" style="font-size:12.5px; color:var(--accent); display:block; margin-bottom:4px;">🌐 مكتبة Techno & House أونلاين (مجانية ومباشرة)</strong>
+    <strong data-i18n="onlineLibTitle" style="font-size:12.5px; color:var(--accent); display:block; margin-bottom:4px;">🌐 مكتبة Techno & House & Anyma أونلاين (سريعة ومجانية)</strong>
     <p data-i18n="onlineLibHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
-      ابحث عن أي تراك تكنو أو هاوس أو اختر تصنيف جاهز وحمله على Deck A أو Deck B فوراً:
+      اضغط على أي تصنيف أو ابحث بالاسم وحمّل التراك على Deck A أو Deck B فوراً:
     </p>
     <div class="genre-pills" id="genrePills">
-      <button class="genre-pill active" onclick="fetchOnlineTracks('Melodic Techno', this)">Melodic Techno</button>
-      <button class="genre-pill" onclick="fetchOnlineTracks('House Techno', this)">House Techno</button>
-      <button class="genre-pill" onclick="fetchOnlineTracks('Anyma', this)">Anyma Style</button>
-      <button class="genre-pill" onclick="fetchOnlineTracks('Deep House', this)">Deep House</button>
+      <button class="genre-pill active" onclick="fetchFastOnlineTracks('techno mix', this)">Techno Mix</button>
+      <button class="genre-pill" onclick="fetchFastOnlineTracks('house music dj', this)">House Techno</button>
+      <button class="genre-pill" onclick="fetchFastOnlineTracks('anyma melodic', this)">Anyma Style</button>
+      <button class="genre-pill" onclick="fetchFastOnlineTracks('anime remix', this)">Anime & Lo-Fi</button>
       <button class="genre-pill" onclick="fetchLiveTechnoRadios(this)">📻 Live Techno Radio</button>
     </div>
     <div style="display:flex; gap:5px; margin-bottom:8px;">
-      <input type="text" id="onlineSearchInput" class="url-input" placeholder="ابحث: Techno, House, Anyma, Remix..." onkeydown="if(event.key==='Enter') searchOnlineCustom()">
+      <input type="text" id="onlineSearchInput" class="url-input" placeholder="ابحث: Techno, House, Anyma, Anime..." onkeydown="if(event.key==='Enter') searchOnlineCustom()">
       <button style="border-color:#00e5ff; color:#00e5ff; padding:0 12px; white-space:nowrap;" onclick="searchOnlineCustom()" data-i18n="searchBtn">بحث</button>
     </div>
-    <div id="onlineTracksBox" style="max-height:220px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
-      <div style="color:var(--muted); font-size:11px; text-align:center; padding:10px;" data-i18n="onlineLoadingHint">اضغط على أي تصنيف فوق لتحميل التراكات الأونلاين...</div>
-    </div>
+    <div id="onlineTracksBox" style="max-height:230px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
   </div>
 
   <!-- Offline Built-in Beats -->
@@ -730,10 +727,10 @@
       clearCuesA: 'مسح نقاط Hot Cues A',
       clearCuesB: 'مسح نقاط Hot Cues B',
       sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
-      onlineLibTitle: '🌐 مكتبة Techno & House أونلاين (مجانية ومباشرة)',
-      onlineLibHint: 'ابحث عن أي تراك تكنو أو هاوس أو اختر تصنيف جاهز وحمله على Deck A أو Deck B فوراً:',
+      onlineLibTitle: '🌐 مكتبة Techno & House & Anyma أونلاين (سريعة ومجانية)',
+      onlineLibHint: 'اضغط على أي تصنيف أو ابحث بالاسم وحمّل التراك على Deck A أو Deck B فوراً:',
       searchBtn: 'بحث',
-      onlineLoadingHint: 'جاري تحميل التراكات الأونلاين...',
+      onlineLoadingHint: 'جاري جلب التراكات السريعة...',
       beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)',
       albumTitle: 'أغاني موبايلك و iCloud (Auto-DJ)',
       addSongsBtn: '+ إضافة من الموبايل',
@@ -790,10 +787,10 @@
       clearCuesA: 'Clear Hot Cues A',
       clearCuesB: 'Clear Hot Cues B',
       sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
-      onlineLibTitle: '🌐 Free Online Techno & House Library (Audius + Radio)',
-      onlineLibHint: 'Search any Techno/House track or tap a preset genre to load onto Deck A or B:',
+      onlineLibTitle: '🌐 Fast Free Online Techno, House & Anyma Library',
+      onlineLibHint: 'Tap a preset tag or search by keyword to load onto Deck A or Deck B immediately:',
       searchBtn: 'Search',
-      onlineLoadingHint: 'Loading online tracks...',
+      onlineLoadingHint: 'Loading fast tracks...',
       beatsTitle: 'Offline Techno, RG House & Anyma Library',
       albumTitle: 'Phone & iCloud Playlist (Auto-DJ)',
       addSongsBtn: '+ Add from Phone',
@@ -830,7 +827,7 @@
         <div class="guide-sec">
           <h4>2️⃣ شرح مكتبة الأونلاين والمؤثرات والتسجيل</h4>
           <ul>
-            <li><strong>مكتبة Techno & House أونلاين:</strong> في تبويب <strong>🎵 الألبوم والمكتبة</strong>، ابحث عن أي تراك أو افتح <strong>Melodic Techno</strong> أو <strong>Live Techno Radio</strong> وحمله على Deck A أو B مجاناً بدون تسجيل دخول.</li>
+            <li><strong>مكتبة الأونلاين السريعة:</strong> في تبويب <strong>🎵 الألبوم والمكتبة</strong>، اضغط على أي تصنيف (Techno / House / Anyma / Anime) أو اكتب كلمة في البحث واضغط A أو B للتشغيل الفوري.</li>
             <li><strong>Echo & Flanger (تبويب المؤثرات):</strong> إضافة صدى صوتي أو تموج إلكتروني على كل أسطوانة، مع أزرار تقديم وتأخير 5 ثواني ومسح نقاط Hot Cues.</li>
             <li><strong>Live DJ Pads:</strong> 4 مؤثرات حية (Air Horn - DJ Siren - Bass Drop - Laser) جاهزة للضغط أثناء الحفلة.</li>
             <li><strong>Auto-DJ:</strong> يشغل الألبوم أو مكتبة التكنو ويدمج بين Deck A و B تلقائياً قبل نهاية كل أغنية بـ 5 ثواني.</li>
@@ -870,7 +867,7 @@
         <div class="guide-sec">
           <h4>2️⃣ Online Techno Library, Effects & Recording</h4>
           <ul>
-            <li><strong>Online Techno & House Library:</strong> Search tracks or load live Techno radio channels inside the Album & Library tab with zero login required.</li>
+            <li><strong>Fast Online Library:</strong> Tap any genre pill (Techno / House / Anyma / Anime) or search keywords and load directly onto Deck A or B.</li>
             <li><strong>Echo & Flanger:</strong> Toggle live spatial effects per deck plus ±5s skip and Hot Cue reset.</li>
             <li><strong>Live DJ Pads:</strong> Trigger Air Horn, DJ Siren, Bass Drop, and Laser Sweep anytime.</li>
             <li><strong>Auto-DJ:</strong> Automatically loads and crossfades tracks 5 seconds before each track ends.</li>
@@ -903,51 +900,71 @@
     document.getElementById('guideModal').classList.remove('open');
   }
 
-  /* Online Free Techno & House Streaming (Audius API + Radio Browser API) */
-  let audiusHostCache = null;
-
-  async function getAudiusHost() {
-    if (audiusHostCache) return audiusHostCache;
-    try {
-      const res = await fetch('https://api.audius.co');
-      const json = await res.json();
-      if (json && Array.isArray(json.data) && json.data.length > 0) {
-        audiusHostCache = json.data[0];
-        return audiusHostCache;
-      }
-    } catch (_) {}
-    return 'https://discoveryprovider.audius.co';
-  }
-
+  /* Fast Online Search (Internet Archive Audio API + Radio Browser with 3.5s Timeout) */
   function setActiveGenrePill(btnEl) {
     if (!btnEl) return;
     document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
     btnEl.classList.add('active');
   }
 
-  async function fetchOnlineTracks(queryStr, btnEl = null) {
+  async function fetchWithTimeout(url, timeoutMs = 3500) {
+    const ctrl = new AbortController();
+    const id = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(id);
+      return res;
+    } catch (e) {
+      clearTimeout(id);
+      throw e;
+    }
+  }
+
+  async function fetchFastOnlineTracks(queryStr, btnEl = null) {
     setActiveGenrePill(btnEl);
     const box = document.getElementById('onlineTracksBox');
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
+
     try {
-      const host = await getAudiusHost();
-      const url = `${host}/v1/tracks/search?query=${encodeURIComponent(queryStr)}&app_name=IslamTarekProDJ`;
-      const res = await fetch(url);
+      const iaUrl = `https://archive.org/advancedsearch.php?q=mediatype:audio+AND+(${encodeURIComponent(queryStr)})&fl[]=identifier,title,creator&rows=15&page=1&output=json`;
+      const res = await fetchWithTimeout(iaUrl, 4000);
       const json = await res.json();
-      const items = (json && json.data) ? json.data.slice(0, 15) : [];
-      if (items.length === 0) {
-        box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">لا توجد نتائج مطابقة، جرب كلمة بحث أخرى.</div>`;
+      const docs = (json && json.response && json.response.docs) ? json.response.docs : [];
+
+      if (docs.length > 0) {
+        onlineTrackList = docs.map(doc => {
+          const cleanTitle = Array.isArray(doc.title) ? doc.title[0] : (doc.title || doc.identifier);
+          const creator = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || '');
+          return {
+            title: creator ? `${cleanTitle} — ${creator}` : cleanTitle,
+            streamUrl: `https://archive.org/download/${encodeURIComponent(doc.identifier)}/${encodeURIComponent(doc.identifier)}_vbr.m3u`,
+            identifier: doc.identifier,
+            isArchive: true
+          };
+        });
+        renderOnlineTracksList();
         return;
       }
-      onlineTrackList = items.map(tr => ({
-        title: `${tr.title} — ${tr.user ? tr.user.name : 'Artist'}`,
-        streamUrl: `${host}/v1/tracks/${tr.id}/stream?app_name=IslamTarekProDJ`,
-        isRadio: false
-      }));
-      renderOnlineTracksList();
-    } catch (_) {
-      fetchLiveTechnoRadios(null);
-    }
+    } catch (_) {}
+
+    // Instant fallback to Radio Browser tag search
+    try {
+      const tag = queryStr.split(' ')[0].toLowerCase();
+      const rbUrl = `https://all.api.radio-browser.info/json/stations/byname/${encodeURIComponent(tag)}?limit=15&order=clickcount&reverse=true`;
+      const res2 = await fetchWithTimeout(rbUrl, 3500);
+      const stations = await res2.json();
+      if (Array.isArray(stations) && stations.length > 0) {
+        onlineTrackList = stations.filter(s => s.url_resolved).map(s => ({
+          title: `📻 ${s.name.trim()}`,
+          streamUrl: s.url_resolved,
+          isArchive: false
+        }));
+        renderOnlineTracksList();
+        return;
+      }
+    } catch (_) {}
+
+    box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">لم يتم العثور على نتائج سريعة؛ جرب كلمة أخرى أو استخدم المكتبة الأوفلاين بالأسفل.</div>`;
   }
 
   async function fetchLiveTechnoRadios(btnEl = null) {
@@ -955,16 +972,16 @@
     const box = document.getElementById('onlineTracksBox');
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
     try {
-      const res = await fetch('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true');
+      const res = await fetchWithTimeout('https://all.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true', 3500);
       const stations = await res.json();
       onlineTrackList = (stations || []).filter(s => s.url_resolved).map(s => ({
         title: `📻 ${s.name.trim()}`,
         streamUrl: s.url_resolved,
-        isRadio: true
+        isArchive: false
       }));
       renderOnlineTracksList();
     } catch (_) {
-      box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">تأكد من اتصال الإنترنت لتحميل المكتبة الأونلاين.</div>`;
+      box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">تعذر تحميل المحطات الآن، تأكد من الإنترنت.</div>`;
     }
   }
 
@@ -972,7 +989,7 @@
     const q = document.getElementById('onlineSearchInput').value.trim();
     if (!q) return;
     document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
-    fetchOnlineTracks(q, null);
+    fetchFastOnlineTracks(q, null);
   }
 
   function renderOnlineTracksList() {
@@ -990,28 +1007,54 @@
     });
   }
 
-  function loadOnlineStream(deckId, idx) {
+  async function resolveArchiveMp3(identifier) {
+    try {
+      const res = await fetchWithTimeout(`https://archive.org/metadata/${encodeURIComponent(identifier)}/files`, 3500);
+      const json = await res.json();
+      const files = (json && json.result) ? json.result : [];
+      const mp3 = files.find(f => f.name && (f.name.endsWith('.mp3') || f.name.endsWith('.m4a') || f.name.endsWith('.ogg')));
+      if (mp3) {
+        return `https://archive.org/download/${encodeURIComponent(identifier)}/${encodeURIComponent(mp3.name)}`;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  async function loadOnlineStream(deckId, idx) {
     const item = onlineTrackList[idx];
     if (!item) return;
     ensureAudioReady();
     const d = decks[deckId];
     d.audio.pause();
-    d.url = item.streamUrl;
-    d.audio.src = item.streamUrl;
+    document.getElementById('name' + deckId).textContent = item.title;
+    document.getElementById('status' + deckId).textContent = I18N[lang].analyzing;
+    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
+
+    let finalUrl = item.streamUrl;
+    if (item.isArchive && item.identifier) {
+      const directMp3 = await resolveArchiveMp3(item.identifier);
+      if (directMp3) finalUrl = directMp3;
+    }
+
+    // Remove crossOrigin so external streams never get blocked by missing CORS headers
+    d.audio.removeAttribute('crossorigin');
+    d.url = finalUrl;
+    d.audio.src = finalUrl;
     d.hasTrack = true;
     d.waveData = null;
     d.loopOn = false;
     clearHotCues(deckId);
     document.getElementById('loopBtn' + deckId).classList.remove('active');
-    document.getElementById('name' + deckId).textContent = item.title;
     document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
     d.baseBpm = 128;
     updateBpmBadge(deckId);
     updatePlayBtn(deckId);
-    d.rebuildGraph();
     syncMediaSession(deckId);
-    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-    togglePlay(deckId);
+    d.audio.play().then(() => {
+      d.wasPlayingBeforeBg = true;
+    }).catch(() => {
+      document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
+    });
   }
 
   const BUILTIN_BEATS = [
@@ -1342,7 +1385,7 @@
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
     if (name === 'playlist' && onlineTrackList.length === 0) {
-      fetchOnlineTracks('Melodic Techno', document.querySelector('.genre-pill'));
+      fetchFastOnlineTracks('techno mix', document.querySelector('.genre-pill'));
     }
     requestAnimationFrame(() => {
       drawRealWaveform('A');
@@ -1423,7 +1466,6 @@
 
   function createDeck(id) {
     const audio = new Audio();
-    audio.crossOrigin = 'anonymous';
     audio.preload = 'auto';
     audio.playsInline = true;
     audio.setAttribute('playsinline', '');
@@ -2001,7 +2043,7 @@
     ensureAudioReady();
     const d = decks[id];
     if (!d.hasTrack) return;
-    d.rebuildGraph();
+    if (d.url && d.url.startsWith('blob:')) d.rebuildGraph();
     if (d.audio.paused) {
       try {
         await d.audio.play();
@@ -2071,6 +2113,8 @@
   function applyCrossfaderGains(v) {
     if (decks.A.cfGain) decks.A.cfGain.gain.value = Math.cos(v * 0.5 * Math.PI);
     if (decks.B.cfGain) decks.B.cfGain.gain.value = Math.cos((1 - v) * 0.5 * Math.PI);
+    if (decks.A.url && !decks.A.url.startsWith('blob:')) decks.A.audio.volume = Math.cos(v * 0.5 * Math.PI);
+    if (decks.B.url && !decks.B.url.startsWith('blob:')) decks.B.audio.volume = Math.cos((1 - v) * 0.5 * Math.PI);
   }
 
   function updateCrossfader(val, cancelAnim = true) {
@@ -2096,7 +2140,7 @@
     const targetDeckId = targetVal === 0 ? 'A' : 'B';
     const targetDeck = decks[targetDeckId];
     if (targetDeck.hasTrack && targetDeck.audio.paused) {
-      targetDeck.rebuildGraph();
+      if (targetDeck.url && targetDeck.url.startsWith('blob:')) targetDeck.rebuildGraph();
       targetDeck.audio.play().catch(() => {});
     }
 
@@ -2278,7 +2322,7 @@
       ensureAudioReady();
       ['A', 'B'].forEach(id => {
         const d = decks[id];
-        d.rebuildGraph();
+        if (d.url && d.url.startsWith('blob:')) d.rebuildGraph();
         if (d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused) d.audio.play().catch(() => {});
         updatePlayBtn(id);
         drawRealWaveform(id);

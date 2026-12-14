@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2.2 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -53,7 +53,6 @@
     gap: 7px;
   }
 
-  /* Update Banner */
   #updateBanner {
     display: none;
     background: linear-gradient(90deg, #0284c7, #10b981);
@@ -106,28 +105,28 @@
     font-family: monospace; font-size: 13.5px; font-weight: 800;
     color: #00e5ff; direction: ltr; user-select: text;
   }
-  .key-input {
-    width: 100%; padding: 11px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--panel-2); color: #fff; font-size: 14px;
-    font-family: monospace; text-align: center; direction: ltr;
-    user-select: text; margin-bottom: 10px;
+  .key-input, .url-input {
+    width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--panel-2); color: #fff; font-size: 13px;
+    user-select: text; -webkit-user-select: text;
   }
+  .key-input { font-family: monospace; text-align: center; margin-bottom: 10px; direction: ltr; }
   .btn-unlock {
     width: 100%; padding: 12px; border-radius: 9px; border: none;
     background: linear-gradient(90deg, var(--deck-a), #38bdf8);
     color: #041018; font-weight: 800; font-size: 14px;
   }
 
+  /* Scrollable User Guide Modal (iOS & Android Fixed) */
   #guideModal {
     position: fixed; inset: 0; z-index: 9998;
-    background: rgba(3, 5, 10, 0.88);
-    backdrop-filter: blur(6px);
+    background: rgba(3, 5, 10, 0.92);
     display: none; align-items: center; justify-content: center;
-    padding: 14px;
+    padding: 12px;
   }
   #guideModal.open { display: flex; }
   .guide-card {
-    width: 100%; max-width: 520px; max-height: 86vh;
+    width: 100%; max-width: 540px; height: 84vh; max-height: 84vh;
     background: var(--panel); border: 1px solid var(--border);
     border-top: 3px solid var(--deck-a); border-radius: 16px;
     display: flex; flex-direction: column; overflow: hidden;
@@ -137,21 +136,36 @@
     padding: 12px 14px; background: var(--panel-2);
     border-bottom: 1px solid var(--border);
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    flex-shrink: 0;
   }
-  .guide-head h3 { margin: 0; font-size: 14.5px; color: var(--deck-a); }
+  .guide-head h3 { margin: 0; font-size: 14px; color: var(--deck-a); }
   .guide-body {
-    padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-    font-size: 12.5px; line-height: 1.65; color: #e2e8f0;
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 14px;
+    overflow-y: scroll;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y !important;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    font-size: 12.5px;
+    line-height: 1.75;
+    color: #e2e8f0;
+  }
+  .guide-body * {
+    touch-action: pan-y !important;
   }
   .guide-sec {
     background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px 12px;
+    border-radius: 10px; padding: 11px 13px;
   }
   .guide-sec h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
-  .guide-sec ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 5px; }
+  .guide-sec ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
   .guide-best {
     border-color: rgba(16, 185, 129, 0.45);
-    background: rgba(16, 185, 129, 0.07);
+    background: rgba(16, 185, 129, 0.08);
   }
   .guide-best h4 { color: #34d399; }
 
@@ -186,7 +200,6 @@
   .section { display: none; flex-direction: column; gap: 8px; }
   .section.active { display: flex; }
 
-  /* Full-Width Stacked Parallel Waveforms */
   .parallel-waves {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -197,23 +210,13 @@
     gap: 5px;
     direction: ltr;
   }
-  .pw-row {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+  .pw-row { display: flex; flex-direction: column; gap: 2px; }
   .pw-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 10px;
-    font-weight: 800;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10px; font-weight: 800;
   }
   .pw-title {
-    max-width: 58%;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: 58%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .wave-canvas {
     width: 100%; height: 38px; display: block;
@@ -245,7 +248,6 @@
     padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: 800;
   }
 
-  /* VU Meter LED Bar */
   .vu-wrap {
     height: 6px; width: 100%; background: #060911;
     border-radius: 4px; overflow: hidden; border: 1px solid #1e293b;
@@ -256,9 +258,7 @@
     transition: width 0.06s linear;
   }
 
-  .jog-row {
-    display: flex; align-items: center; justify-content: space-around; gap: 6px;
-  }
+  .jog-row { display: flex; align-items: center; justify-content: space-around; gap: 6px; }
   .jog {
     width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
     background: repeating-radial-gradient(circle, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px),
@@ -268,20 +268,12 @@
     cursor: grab; transition: box-shadow 0.12s ease;
   }
   .b .jog { border-color: var(--deck-b); }
-  .jog.scratch-active {
-    box-shadow: 0 0 18px var(--deck-a);
-    border-color: #ffffff;
-  }
-  .b .jog.scratch-active {
-    box-shadow: 0 0 18px var(--deck-b);
-    border-color: #ffffff;
-  }
+  .jog.scratch-active { box-shadow: 0 0 18px var(--deck-a); border-color: #ffffff; }
+  .b .jog.scratch-active { box-shadow: 0 0 18px var(--deck-b); border-color: #ffffff; }
   .jog-mark { position: absolute; top: 4px; width: 3.5px; height: 22%; background: #fff; border-radius: 2px; }
   .jog-lbl { font-size: 7.5px; font-weight: 800; color: var(--muted); text-align: center; pointer-events: none; }
 
-  .side-ctrls {
-    display: flex; flex-direction: column; gap: 4px; flex: 1;
-  }
+  .side-ctrls { display: flex; flex-direction: column; gap: 4px; flex: 1; }
   .sync-btn {
     background: rgba(0, 229, 255, 0.14); border: 1px solid var(--deck-a);
     color: var(--deck-a); padding: 6px 4px; font-size: 10px;
@@ -290,10 +282,7 @@
     background: rgba(255, 42, 109, 0.14); border-color: var(--deck-b); color: var(--deck-b);
   }
 
-  /* 4 Hot Cues Row */
-  .hotcues-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-  }
+  .hotcues-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .hc-btn {
     padding: 6px 2px; font-size: 10px; font-weight: 800;
     background: #0d1322; border: 1px solid #283552; color: #94a3b8;
@@ -315,7 +304,6 @@
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .grid-2 button { padding: 6px 4px; font-size: 10px; }
 
-  /* Inline Sliders Mixer Rack (kept as sliders per user preference!) */
   .inline-mixer {
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -326,13 +314,9 @@
     gap: 3px;
   }
   .inline-mixer-title {
-    font-size: 9.5px;
-    font-weight: 800;
-    color: var(--accent);
-    text-align: center;
+    font-size: 9.5px; font-weight: 800; color: var(--accent); text-align: center;
     border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding-bottom: 3px;
-    margin-bottom: 1px;
+    padding-bottom: 3px; margin-bottom: 1px;
   }
   .sl-grp { display: flex; flex-direction: column; gap: 0px; }
   .sl-lbl {
@@ -358,15 +342,22 @@
   .sfx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .sfx-btn { background: linear-gradient(135deg, #1b2640, #0e1424); border-color: #3b82f6; padding: 13px 6px; font-size: 12px; }
 
+  .genre-pills { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; }
+  .genre-pill {
+    background: #141c2e; border: 1px solid #2b3a5c; color: #cbd5e1;
+    padding: 5px 10px; border-radius: 999px; font-size: 10.5px; white-space: nowrap;
+  }
+  .genre-pill.active { background: var(--deck-a); color: #041018; border-color: var(--deck-a); }
+
   .pl-row {
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px;
+    padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11.5px;
   }
   .pl-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pl-acts { display: flex; gap: 5px; flex-shrink: 0; direction: ltr; }
   .pl-acts button { padding: 6px 10px; font-size: 10.5px; }
   .bpm-tag {
-    font-size: 10px; color: var(--accent); background: rgba(245,158,11,0.12);
+    font-size: 9.5px; color: var(--accent); background: rgba(245,158,11,0.12);
     padding: 1px 6px; border-radius: 5px; margin-inline-start: 4px; font-family: monospace;
   }
 </style>
@@ -380,7 +371,7 @@
 
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2</h2>
+    <h2>PRO DJ MOBILE STUDIO v2.2</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
       هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
@@ -398,7 +389,7 @@
   </div>
 </div>
 
-<!-- User Guide Modal -->
+<!-- Full Scrollable User Guide Modal -->
 <div id="guideModal" onclick="if(event.target===this) closeGuide()">
   <div class="guide-card">
     <div class="guide-head">
@@ -415,12 +406,12 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2</h1>
+      <h1>PRO DJ MOBILE STUDIO v2.2</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
       <button id="guideBtn" data-i18n="guideBtn" onclick="openGuide()" style="padding:5px 8px; border-color:#f59e0b; color:#fbbf24;">📖 الدليل</button>
-      <button id="lockLangBtn" onclick="toggleLang()" style="padding:5px 8px; border-color:#00e5ff; color:#00e5ff;">English</button>
+      <button id="lockLangBtn" data-i18n="toggleBtn" onclick="toggleLang()" style="padding:5px 8px; border-color:#00e5ff; color:#00e5ff;">English</button>
     </div>
   </div>
   <div class="head-actions">
@@ -443,7 +434,6 @@
 
 <!-- PAGE 1: PARALLEL FULL-WIDTH WAVEFORMS + DECKS & SLIDER MIXER SIDE BY SIDE -->
 <div id="tab-decks" class="section active">
-  <!-- Parallel Full-Width Waveforms for Visual Beatmatching -->
   <div class="parallel-waves">
     <div class="pw-row">
       <div class="pw-meta">
@@ -482,7 +472,6 @@
         </div>
       </div>
 
-      <!-- 4 Hot Cues A -->
       <div class="hotcues-grid">
         <button class="hc-btn" id="hcA0" onclick="triggerHotCue('A',0)">CUE 1</button>
         <button class="hc-btn" id="hcA1" onclick="triggerHotCue('A',1)">CUE 2</button>
@@ -492,7 +481,6 @@
 
       <button class="btn-play" id="playA" onclick="togglePlay('A')">تشغيل</button>
 
-      <!-- INLINE SLIDER MIXER A (Sliders as requested!) -->
       <div class="inline-mixer">
         <div class="inline-mixer-title" data-i18n="mixHeadA">🎚️ الصوت والمكسر A</div>
         <div class="sl-grp">
@@ -542,7 +530,6 @@
         </div>
       </div>
 
-      <!-- 4 Hot Cues B -->
       <div class="hotcues-grid">
         <button class="hc-btn" id="hcB0" onclick="triggerHotCue('B',0)">CUE 1</button>
         <button class="hc-btn" id="hcB1" onclick="triggerHotCue('B',1)">CUE 2</button>
@@ -552,7 +539,6 @@
 
       <button class="btn-play" id="playB" onclick="togglePlay('B')">تشغيل</button>
 
-      <!-- INLINE SLIDER MIXER B -->
       <div class="inline-mixer">
         <div class="inline-mixer-title" data-i18n="mixHeadB">🎚️ الصوت والمكسر B</div>
         <div class="sl-grp">
@@ -583,7 +569,6 @@
     </div>
   </div>
 
-  <!-- CROSSFADER & SMOOTH TRANSITIONS -->
   <div class="box">
     <div class="cf-head">
       <span style="color:var(--deck-a)">◀ DECK A</span>
@@ -639,28 +624,49 @@
   </div>
 </div>
 
-<!-- PAGE 3: OFFLINE LIBRARY & PHONE ALBUM -->
+<!-- PAGE 3: ONLINE TECHNO/HOUSE STREAMING (AUDIUS + LIVE RADIO) + OFFLINE LIBRARY + PHONE ALBUM -->
 <div id="tab-playlist" class="section">
+  <!-- Online Techno & House Library (Audius + Live Radio Browser - 100% Free & No Login) -->
+  <div class="box">
+    <strong data-i18n="onlineLibTitle" style="font-size:12.5px; color:var(--accent); display:block; margin-bottom:4px;">🌐 مكتبة Techno & House أونلاين (مجانية ومباشرة)</strong>
+    <p data-i18n="onlineLibHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
+      ابحث عن أي تراك تكنو أو هاوس أو اختر تصنيف جاهز وحمله على Deck A أو Deck B فوراً:
+    </p>
+    <div class="genre-pills" id="genrePills">
+      <button class="genre-pill active" onclick="fetchOnlineTracks('Melodic Techno', this)">Melodic Techno</button>
+      <button class="genre-pill" onclick="fetchOnlineTracks('House Techno', this)">House Techno</button>
+      <button class="genre-pill" onclick="fetchOnlineTracks('Anyma', this)">Anyma Style</button>
+      <button class="genre-pill" onclick="fetchOnlineTracks('Deep House', this)">Deep House</button>
+      <button class="genre-pill" onclick="fetchLiveTechnoRadios(this)">📻 Live Techno Radio</button>
+    </div>
+    <div style="display:flex; gap:5px; margin-bottom:8px;">
+      <input type="text" id="onlineSearchInput" class="url-input" placeholder="ابحث: Techno, House, Anyma, Remix..." onkeydown="if(event.key==='Enter') searchOnlineCustom()">
+      <button style="border-color:#00e5ff; color:#00e5ff; padding:0 12px; white-space:nowrap;" onclick="searchOnlineCustom()" data-i18n="searchBtn">بحث</button>
+    </div>
+    <div id="onlineTracksBox" style="max-height:220px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+      <div style="color:var(--muted); font-size:11px; text-align:center; padding:10px;" data-i18n="onlineLoadingHint">اضغط على أي تصنيف فوق لتحميل التراكات الأونلاين...</div>
+    </div>
+  </div>
+
+  <!-- Offline Built-in Beats -->
   <div class="box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <strong data-i18n="beatsTitle" style="font-size:12.5px; color:#00e5ff;">مكتبة Techno & RG House & Anyma (أوفلاين)</strong>
+      <strong data-i18n="beatsTitle" style="font-size:12.5px; color:#00e5ff;">مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)</strong>
     </div>
-    <p data-i18n="beatsHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
-      حمّل أي تراك تكنو أو أر جي هاوس أو أنيما بضغطة واحدة على Deck A أو Deck B:
-    </p>
     <div id="builtInBeatsBox"></div>
   </div>
 
+  <!-- Phone & iCloud Album -->
   <div class="box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <strong data-i18n="albumTitle" style="font-size:12.5px;">أغاني موبايلك (Auto-DJ)</strong>
+      <strong data-i18n="albumTitle" style="font-size:12.5px;">أغاني موبايلك و iCloud (Auto-DJ)</strong>
       <div>
         <input type="file" id="albumInput" accept="*/*" multiple hidden onchange="addAlbum(this.files)">
         <button data-i18n="addSongsBtn" onclick="document.getElementById('albumInput').click()" style="border-color:#00e5ff; color:#00e5ff; padding:6px 10px; font-size:11px;">+ إضافة من الموبايل</button>
       </div>
     </div>
-    <div id="playlistBox" style="max-height:240px; overflow-y:auto;">
-      <div data-i18n="emptyAlbum" style="color:var(--muted); font-size:11.5px; text-align:center; padding:12px;">أضف أغاني من موبايلك لتشغيلها تلقائياً على Deck A و B.</div>
+    <div id="playlistBox" style="max-height:220px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
+      <div data-i18n="emptyAlbum" style="color:var(--muted); font-size:11.5px; text-align:center; padding:12px;">أضف أغاني من موبايلك أو iCloud لتشغيلها تلقائياً على Deck A و B.</div>
     </div>
   </div>
 </div>
@@ -671,12 +677,13 @@
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
   let waitingSw = null;
+  let onlineTrackList = [];
 
   const I18N = {
     AR: {
       toggleBtn: 'English',
       guideBtn: '📖 الدليل',
-      guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج v2',
+      guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج',
       guideClose: 'إغلاق ✕',
       updateMsg: '🚀 يتوفر تحديث جديد للتطبيق!',
       updateNow: 'تحديث الآن',
@@ -699,9 +706,9 @@
       loadA: '+ A',
       loadB: '+ B',
       pickTrack: 'اختر أغنية من موبايلك',
-      analyzing: 'جاري تحليل الموجة والـ BPM...',
+      analyzing: 'جاري التحليل والتجهيز...',
       loadedReady: 'جاهز للدمج والـ SYNC',
-      loadFailed: 'تعذر قراءة الملف من الموبايل',
+      loadFailed: 'تعذر قراءة الملف أو الرابط',
       play: 'تشغيل',
       pause: 'إيقاف',
       fadeA: '◀ انتقال ناعم A',
@@ -723,17 +730,20 @@
       clearCuesA: 'مسح نقاط Hot Cues A',
       clearCuesB: 'مسح نقاط Hot Cues B',
       sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
-      beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين)',
-      beatsHint: 'حمّل أي تراك تكنو أو أر جي هاوس أو أنيما بضغطة واحدة على Deck A أو Deck B:',
-      albumTitle: 'أغاني موبايلك (Auto-DJ)',
+      onlineLibTitle: '🌐 مكتبة Techno & House أونلاين (مجانية ومباشرة)',
+      onlineLibHint: 'ابحث عن أي تراك تكنو أو هاوس أو اختر تصنيف جاهز وحمله على Deck A أو Deck B فوراً:',
+      searchBtn: 'بحث',
+      onlineLoadingHint: 'جاري تحميل التراكات الأونلاين...',
+      beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)',
+      albumTitle: 'أغاني موبايلك و iCloud (Auto-DJ)',
       addSongsBtn: '+ إضافة من الموبايل',
-      emptyAlbum: 'أضف أغاني من موبايلك لتشغيلها تلقائياً على Deck A و B.',
+      emptyAlbum: 'أضف أغاني من موبايلك أو iCloud لتشغيلها تلقائياً على Deck A و B.',
       installTip: 'لتثبيت البرنامج كتطبيق على الشاشة الرئيسية:\n• في الآيفون (Safari): اضغط زر المشاركة (Share) ثم "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).\n• في الأندرويد (Chrome): اضغط الثلاث نقاط ثم "تثبيت التطبيق" (Install App).'
     },
     EN: {
       toggleBtn: 'العربية',
       guideBtn: '📖 Guide',
-      guideTitle: '📖 App User Guide & Pro Mixing v2',
+      guideTitle: '📖 App User Guide & Pro Mixing',
       guideClose: 'Close ✕',
       updateMsg: '🚀 New app update available!',
       updateNow: 'Update Now',
@@ -756,9 +766,9 @@
       loadA: '+ A',
       loadB: '+ B',
       pickTrack: 'Choose song from phone',
-      analyzing: 'Analyzing Waveform & BPM...',
+      analyzing: 'Analyzing & loading...',
       loadedReady: 'Ready for Mix & SYNC',
-      loadFailed: 'Could not read file from phone',
+      loadFailed: 'Could not load file or stream',
       play: 'PLAY',
       pause: 'PAUSE',
       fadeA: '◀ Smooth Fade A',
@@ -780,11 +790,14 @@
       clearCuesA: 'Clear Hot Cues A',
       clearCuesB: 'Clear Hot Cues B',
       sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
+      onlineLibTitle: '🌐 Free Online Techno & House Library (Audius + Radio)',
+      onlineLibHint: 'Search any Techno/House track or tap a preset genre to load onto Deck A or B:',
+      searchBtn: 'Search',
+      onlineLoadingHint: 'Loading online tracks...',
       beatsTitle: 'Offline Techno, RG House & Anyma Library',
-      beatsHint: 'Load any Techno, RG House Techno, or Anyma track with one tap onto Deck A or Deck B:',
-      albumTitle: 'Phone Music Playlist (Auto-DJ)',
+      albumTitle: 'Phone & iCloud Playlist (Auto-DJ)',
       addSongsBtn: '+ Add from Phone',
-      emptyAlbum: 'Add songs from your phone to auto-mix across Deck A & B.',
+      emptyAlbum: 'Add songs from your phone or iCloud to auto-mix across Deck A & B.',
       installTip: 'To install on Home Screen:\n• iPhone (Safari): Tap Share -> Add to Home Screen.\n• Android (Chrome): Tap Menu (⋮) -> Install App.'
     }
   };
@@ -795,26 +808,83 @@
     if (lang === 'AR') {
       box.innerHTML = `
         <div class="guide-sec">
-          <h4>1️⃣ الموجتين المتوازيتين + Auto-BPM + SYNC</h4>
+          <h4>1️⃣ شرح الأزرار والشرايط (واجهة الدمج والمكسر)</h4>
           <ul>
-            <li><strong>الموجتين بعرض الشاشة فوق بعض:</strong> بتشوف موجة A وموجة B فوق بعض بالظبط عشان تتابع الدقات بوضوح وتلمس أي مكان للنط فوراً.</li>
-            <li><strong>Auto-BPM & SYNC:</strong> التطبيق بيحسب سرعة أي أغنية تحملها تلقائياً؛ اضغط <strong>SYNC A</strong> أو <strong>SYNC B</strong> لمطابقة سرعة الأغنيتين بضغطة واحدة.</li>
-            <li><strong>4 أزرار Hot Cues (CUE 1..4):</strong> أول ضغطة بتحفظ مكانك في الأغنية وتنور الزرار، وأي ضغطة بعدها بتنط لنفس اللحظة فوراً.</li>
-            <li><strong>فلتر ثنائي (LPF / HPF):</strong> في النص = صوت طبيعي؛ اسحب شمال يكتم العالي، اسحب يمين يكتم البيز قبل الدروب.</li>
-            <li><strong>● تسجيل WAV:</strong> بيسجل الميكس بصيغة WAV عالية الجودة تشتغل على الآيفون والأندرويد مباشرة.</li>
+            <li><strong>الموجتين بعرض الشاشة فوق بعض:</strong> تعرض موجة <strong>Deck A</strong> وتحتها موجة <strong>Deck B</strong>؛ المس أي مكان على الموجة للانتقال الفوري لأي جزء في الأغنية.</li>
+            <li><strong>+ A / + B:</strong> لتحميل أغنية من جهازك أو iCloud أو Google Drive على الأسطوانة المطلوبة.</li>
+            <li><strong>Auto-BPM & SYNC:</strong> التطبيق يحسب سرعة الأغنية تلقائياً؛ اضغط <strong>SYNC A</strong> أو <strong>SYNC B</strong> لمطابقة سرعة الأغنيتين على بعض بضغطة واحدة.</li>
+            <li><strong>قرص SCRATCH الدوار:</strong> المس القرص واسحب يمين وشمال لعمل سكراتش حي بصوت أسطوانة الفينيل الحقيقية.</li>
+            <li><strong>4 أزرار Hot Cues (CUE 1..4):</strong> أول ضغطة تحفظ اللحظة الحالية وتنور الزرار، وأي ضغطة بعدها ترجعك لنفس اللحظة فوراً.</li>
+            <li><strong>CUE و LOOP 4s:</strong> زرار <strong>CUE</strong> يوقف الأغنية ويرجعها للبداية، وزرار <strong>LOOP 4s</strong> يكرر آخر 4 ثواني باستمرار.</li>
+            <li><strong>شرايط الصوت والمكسر:</strong>
+              <br>• <strong>Gain:</strong> مستوى صوت القناة الأساسي.
+              <br>• <strong>High:</strong> الترددات الحادة (الهاي هات والصوت الرفيع).
+              <br>• <strong>Mid:</strong> صوت المغني والآلات الأساسية.
+              <br>• <strong>Low:</strong> البيز والدرامز.
+              <br>• <strong>فلتر (LPF/HPF):</strong> في النص = 0% طبيعي؛ اسحب شمال لكتم العالي (LPF)، واسحب يمين لكتم البيز قبل الدروب (HPF).
+              <br>• <strong>السرعة (BPM):</strong> تسريع أو تبطيء الأغنية يدوياً.
+            </li>
+            <li><strong>الـ Crossfader وأزرار الانتقال الناعم:</strong> الشريط العريض بالأسفل ينقل الصوت بين A و B، وأزرار <strong>انتقال ناعم</strong> تعمل دمج تلقائي احترافي في ثانيتين ونصف.</li>
+          </ul>
+        </div>
+        <div class="guide-sec">
+          <h4>2️⃣ شرح مكتبة الأونلاين والمؤثرات والتسجيل</h4>
+          <ul>
+            <li><strong>مكتبة Techno & House أونلاين:</strong> في تبويب <strong>🎵 الألبوم والمكتبة</strong>، ابحث عن أي تراك أو افتح <strong>Melodic Techno</strong> أو <strong>Live Techno Radio</strong> وحمله على Deck A أو B مجاناً بدون تسجيل دخول.</li>
+            <li><strong>Echo & Flanger (تبويب المؤثرات):</strong> إضافة صدى صوتي أو تموج إلكتروني على كل أسطوانة، مع أزرار تقديم وتأخير 5 ثواني ومسح نقاط Hot Cues.</li>
+            <li><strong>Live DJ Pads:</strong> 4 مؤثرات حية (Air Horn - DJ Siren - Bass Drop - Laser) جاهزة للضغط أثناء الحفلة.</li>
+            <li><strong>Auto-DJ:</strong> يشغل الألبوم أو مكتبة التكنو ويدمج بين Deck A و B تلقائياً قبل نهاية كل أغنية بـ 5 ثواني.</li>
+            <li><strong>● تسجيل WAV:</strong> يسجل كل ما يخرج من الميكسر ويحفظه على موبايلك بصيغة WAV عالية الجودة.</li>
+          </ul>
+        </div>
+        <div class="guide-sec guide-best">
+          <h4>🏆 أفضل طريقة للدمج الاحترافي بين أغنيتين</h4>
+          <ul>
+            <li><strong>الخطوة 1:</strong> شغّل الأغنية الأولى على <strong>Deck A</strong> واجعل الـ Crossfader ناحية اليسار (A 100%).</li>
+            <li><strong>الخطوة 2:</strong> حمّل الأغنية الثانية على <strong>Deck B</strong> واضغط <strong>SYNC B</strong> لمطابقة سرعتها مع A.</li>
+            <li><strong>الخطوة 3:</strong> اسحب شريط <strong>البيز (Low B)</strong> لليسار (-24dB) قبل تشغيل B حتى لا يتصادم البيز مع أغنية A.</li>
+            <li><strong>الخطوة 4:</strong> شغّل <strong>Deck B</strong> على بداية الإيقاع، واسحب الـ Crossfader تدريجياً للمنتصف.</li>
+            <li><strong>الخطوة 5 (تبديل البيز):</strong> في لحظة دخول الدروب، ارفع <strong>Low B</strong> لـ 0dB وفي نفس اللحظة اخفض <strong>Low A</strong>، ثم انقل الـ Crossfader بالكامل نحو B.</li>
           </ul>
         </div>
       `;
     } else {
       box.innerHTML = `
         <div class="guide-sec">
-          <h4>1️⃣ Parallel Waveforms, Auto-BPM & Hot Cues</h4>
+          <h4>1️⃣ Decks, Sliders & Controls Guide</h4>
           <ul>
-            <li><strong>Full-Width Stacked Waveforms:</strong> View Deck A and B waveforms stacked together for effortless visual mixing.</li>
-            <li><strong>Auto-BPM & SYNC:</strong> Automatically detects track BPM on load; tap <strong>SYNC A</strong> or <strong>SYNC B</strong> to match tempos instantly.</li>
-            <li><strong>4 Hot Cues (CUE 1..4):</strong> Tap once to store a cue point, tap again anytime to jump directly to that beat.</li>
-            <li><strong>Bipolar Filter (LPF / HPF):</strong> Center is neutral; slide left for Low-Pass cut, slide right for High-Pass sweep.</li>
-            <li><strong>WAV Recording:</strong> Exports crystal-clear uncompressed WAV audio compatible with iOS and Android.</li>
+            <li><strong>Parallel Waveforms:</strong> Stacked full-width waveforms for Deck A and Deck B; tap or drag anywhere to seek instantly.</li>
+            <li><strong>+ A / + B:</strong> Load audio files from your phone, iCloud Drive, or Google Drive.</li>
+            <li><strong>Auto-BPM & SYNC:</strong> Automatically detects track tempo on load; tap <strong>SYNC A</strong> or <strong>SYNC B</strong> to match tempos immediately.</li>
+            <li><strong>SCRATCH Jog Wheel:</strong> Touch and drag left/right on the platter for realistic vinyl scratch audio.</li>
+            <li><strong>4 Hot Cues (CUE 1..4):</strong> Tap once to save a timestamp, tap again anytime to jump right back to that beat.</li>
+            <li><strong>Mixer Sliders:</strong>
+              <br>• <strong>Gain:</strong> Channel input volume.
+              <br>• <strong>High / Mid / Low:</strong> 3-band DJ EQ isolators.
+              <br>• <strong>Filter (LPF/HPF):</strong> Center is 0%; slide left for Low-Pass cut, slide right for High-Pass sweep.
+              <br>• <strong>Tempo (BPM):</strong> Adjust track playback speed.
+            </li>
+            <li><strong>Crossfader & Smooth Fade:</strong> Blend manually between Deck A & B or tap Smooth Fade for a 2.4s automated transition.</li>
+          </ul>
+        </div>
+        <div class="guide-sec">
+          <h4>2️⃣ Online Techno Library, Effects & Recording</h4>
+          <ul>
+            <li><strong>Online Techno & House Library:</strong> Search tracks or load live Techno radio channels inside the Album & Library tab with zero login required.</li>
+            <li><strong>Echo & Flanger:</strong> Toggle live spatial effects per deck plus ±5s skip and Hot Cue reset.</li>
+            <li><strong>Live DJ Pads:</strong> Trigger Air Horn, DJ Siren, Bass Drop, and Laser Sweep anytime.</li>
+            <li><strong>Auto-DJ:</strong> Automatically loads and crossfades tracks 5 seconds before each track ends.</li>
+            <li><strong>● Rec WAV:</strong> Records your live master mix as an uncompressed high-quality WAV file.</li>
+          </ul>
+        </div>
+        <div class="guide-sec guide-best">
+          <h4>🏆 Pro Bass-Swap Mixing Technique</h4>
+          <ul>
+            <li><strong>Step 1:</strong> Play Track 1 on <strong>Deck A</strong> with the Crossfader full left (A 100%).</li>
+            <li><strong>Step 2:</strong> Load Track 2 on <strong>Deck B</strong> and tap <strong>SYNC B</strong> to match BPMs.</li>
+            <li><strong>Step 3:</strong> Cut <strong>Low B</strong> bass down to -24dB before starting Deck B.</li>
+            <li><strong>Step 4:</strong> Press Play on <strong>Deck B</strong> on the downbeat and slide the Crossfader to the center.</li>
+            <li><strong>Step 5 (Bass Swap):</strong> On the phrase drop, bring <strong>Low B</strong> up to 0dB while cutting <strong>Low A</strong> down, then slide the Crossfader full right to B.</li>
           </ul>
         </div>
       `;
@@ -823,11 +893,125 @@
 
   function openGuide() {
     renderGuideContent();
-    document.getElementById('guideModal').classList.add('open');
+    const modal = document.getElementById('guideModal');
+    modal.classList.add('open');
+    const body = document.getElementById('guideBodyContent');
+    if (body) body.scrollTop = 0;
   }
 
   function closeGuide() {
     document.getElementById('guideModal').classList.remove('open');
+  }
+
+  /* Online Free Techno & House Streaming (Audius API + Radio Browser API) */
+  let audiusHostCache = null;
+
+  async function getAudiusHost() {
+    if (audiusHostCache) return audiusHostCache;
+    try {
+      const res = await fetch('https://api.audius.co');
+      const json = await res.json();
+      if (json && Array.isArray(json.data) && json.data.length > 0) {
+        audiusHostCache = json.data[0];
+        return audiusHostCache;
+      }
+    } catch (_) {}
+    return 'https://discoveryprovider.audius.co';
+  }
+
+  function setActiveGenrePill(btnEl) {
+    if (!btnEl) return;
+    document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+    btnEl.classList.add('active');
+  }
+
+  async function fetchOnlineTracks(queryStr, btnEl = null) {
+    setActiveGenrePill(btnEl);
+    const box = document.getElementById('onlineTracksBox');
+    box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
+    try {
+      const host = await getAudiusHost();
+      const url = `${host}/v1/tracks/search?query=${encodeURIComponent(queryStr)}&app_name=IslamTarekProDJ`;
+      const res = await fetch(url);
+      const json = await res.json();
+      const items = (json && json.data) ? json.data.slice(0, 15) : [];
+      if (items.length === 0) {
+        box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">لا توجد نتائج مطابقة، جرب كلمة بحث أخرى.</div>`;
+        return;
+      }
+      onlineTrackList = items.map(tr => ({
+        title: `${tr.title} — ${tr.user ? tr.user.name : 'Artist'}`,
+        streamUrl: `${host}/v1/tracks/${tr.id}/stream?app_name=IslamTarekProDJ`,
+        isRadio: false
+      }));
+      renderOnlineTracksList();
+    } catch (_) {
+      fetchLiveTechnoRadios(null);
+    }
+  }
+
+  async function fetchLiveTechnoRadios(btnEl = null) {
+    setActiveGenrePill(btnEl);
+    const box = document.getElementById('onlineTracksBox');
+    box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
+    try {
+      const res = await fetch('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true');
+      const stations = await res.json();
+      onlineTrackList = (stations || []).filter(s => s.url_resolved).map(s => ({
+        title: `📻 ${s.name.trim()}`,
+        streamUrl: s.url_resolved,
+        isRadio: true
+      }));
+      renderOnlineTracksList();
+    } catch (_) {
+      box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">تأكد من اتصال الإنترنت لتحميل المكتبة الأونلاين.</div>`;
+    }
+  }
+
+  function searchOnlineCustom() {
+    const q = document.getElementById('onlineSearchInput').value.trim();
+    if (!q) return;
+    document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+    fetchOnlineTracks(q, null);
+  }
+
+  function renderOnlineTracksList() {
+    const box = document.getElementById('onlineTracksBox');
+    box.innerHTML = '';
+    onlineTrackList.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'pl-row';
+      row.innerHTML = `<span>${idx + 1}. ${item.title}</span>
+        <div class="pl-acts">
+          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadOnlineStream('A', ${idx})">A</button>
+          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadOnlineStream('B', ${idx})">B</button>
+        </div>`;
+      box.appendChild(row);
+    });
+  }
+
+  function loadOnlineStream(deckId, idx) {
+    const item = onlineTrackList[idx];
+    if (!item) return;
+    ensureAudioReady();
+    const d = decks[deckId];
+    d.audio.pause();
+    d.url = item.streamUrl;
+    d.audio.src = item.streamUrl;
+    d.hasTrack = true;
+    d.waveData = null;
+    d.loopOn = false;
+    clearHotCues(deckId);
+    document.getElementById('loopBtn' + deckId).classList.remove('active');
+    document.getElementById('name' + deckId).textContent = item.title;
+    document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
+    d.baseBpm = 128;
+    updateBpmBadge(deckId);
+    updatePlayBtn(deckId);
+    d.rebuildGraph();
+    syncMediaSession(deckId);
+    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
+    togglePlay(deckId);
   }
 
   const BUILTIN_BEATS = [
@@ -839,11 +1023,10 @@
     { id: 'rg_house_peak', ar: 'RG House Techno — Peak Time Drive', en: 'RG House Techno — Peak Time Drive', bpm: 129, style: 'rg_house_peak' }
   ];
 
-  // Fast Auto-BPM Estimator using onset energy autocorrelation
   function detectBpmFromPcm(pcm, sampleRate) {
     try {
-      const hop = Math.max(1, Math.floor(sampleRate / 100)); // 100 Hz envelope
-      const maxSamples = Math.min(pcm.length, sampleRate * 45); // analyze first 45s for speed
+      const hop = Math.max(1, Math.floor(sampleRate / 100));
+      const maxSamples = Math.min(pcm.length, sampleRate * 45);
       const envLen = Math.floor(maxSamples / hop);
       if (envLen < 400) return 126;
 
@@ -880,7 +1063,6 @@
     }
   }
 
-  // Decode AudioBuffer + Pre-render static waveform onto OffscreenCanvas for 60fps zero-lag rendering!
   async function extractRealWaveformData(blobOrFile, deckId, numBins = 140) {
     const arrayBuf = await blobOrFile.arrayBuffer();
     const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -933,7 +1115,6 @@
       normalizedPeaks[i] = Math.min(1, peaks[i] * normScale);
     }
 
-    // Downsampled mono PCM (~11kHz) for low-RAM, instant Vinyl Scratch & BPM detection
     const decimate = Math.max(1, Math.floor(audioBuffer.sampleRate / 11025));
     const scratchLen = Math.floor(totalSamples / decimate);
     const monoPcm = new Float32Array(scratchLen);
@@ -944,7 +1125,6 @@
     const scratchSampleRate = audioBuffer.sampleRate / decimate;
     const detectedBpm = detectBpmFromPcm(monoPcm, scratchSampleRate);
 
-    // Pre-render static waveform cache canvas
     const offCanvas = document.createElement('canvas');
     offCanvas.width = 720;
     offCanvas.height = 76;
@@ -1010,7 +1190,6 @@
       : 0;
     const cx = prog * w;
 
-    // Fast blitting from cached OffscreenCanvas
     ctx2d.clearRect(0, 0, w, h);
     ctx2d.globalAlpha = 0.42;
     ctx2d.drawImage(d.waveData.offCanvas, 0, 0, w, h);
@@ -1025,7 +1204,6 @@
       ctx2d.restore();
     }
 
-    // Draw Hot Cue markers
     d.hotCues.forEach((cueTime, idx) => {
       if (cueTime !== null && dur > 0) {
         const qx = (cueTime / dur) * w;
@@ -1035,7 +1213,6 @@
       }
     });
 
-    // Playhead line
     ctx2d.globalAlpha = 1.0;
     ctx2d.strokeStyle = '#ffffff';
     ctx2d.lineWidth = 2;
@@ -1164,6 +1341,9 @@
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
+    if (name === 'playlist' && onlineTrackList.length === 0) {
+      fetchOnlineTracks('Melodic Techno', document.querySelector('.genre-pill'));
+    }
     requestAnimationFrame(() => {
       drawRealWaveform('A');
       drawRealWaveform('B');
@@ -1177,7 +1357,6 @@
   let cfAnimId = null;
   let activeMediaDeck = 'A';
 
-  // WAV Recorder Nodes
   let isRecordingWav = false;
   let wavRecNode = null;
   let wavLeftChunks = [];
@@ -1192,7 +1371,6 @@
         masterGain = ctx.createGain();
         masterGain.connect(ctx.destination);
 
-        // Setup Stereo WAV Recorder Tap
         wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
         wavRecNode.onaudioprocess = (e) => {
           if (!isRecordingWav) return;
@@ -1245,6 +1423,7 @@
 
   function createDeck(id) {
     const audio = new Audio();
+    audio.crossOrigin = 'anonymous';
     audio.preload = 'auto';
     audio.playsInline = true;
     audio.setAttribute('playsinline', '');
@@ -1265,7 +1444,7 @@
     let userLow = 0;
     let userMid = 0;
     let userHigh = 0;
-    let bipolarFilterVal = 0; // -100 to +100
+    let bipolarFilterVal = 0;
     let userSpeed = 1.0;
 
     function applyFilterState() {
@@ -1275,11 +1454,11 @@
         filter.frequency.value = 1000;
       } else if (bipolarFilterVal < 0) {
         filter.type = 'lowpass';
-        const norm = (100 + bipolarFilterVal) / 100; // 0..1
+        const norm = (100 + bipolarFilterVal) / 100;
         filter.frequency.value = 220 + Math.pow(norm, 2.2) * 19780;
       } else {
         filter.type = 'highpass';
-        const norm = bipolarFilterVal / 100; // 0..1
+        const norm = bipolarFilterVal / 100;
         filter.frequency.value = 30 + Math.pow(norm, 2.2) * 4500;
       }
     }
@@ -1652,7 +1831,7 @@
   async function attachTrackSource(d, id, blobOrFile, labelText, knownBpm = null) {
     ensureAudioReady();
     d.audio.pause();
-    if (d.url) {
+    if (d.url && d.url.startsWith('blob:')) {
       d.oldUrls.push(d.url);
       if (d.oldUrls.length > 4) {
         const oldest = d.oldUrls.shift();
@@ -1787,7 +1966,7 @@
     writeStr(12, 'fmt ');
     view.setUint32(16, 16, true);
     view.setUint16(20, 1, true);
-    view.setUint16(22, 2, true); // Stereo
+    view.setUint16(22, 2, true);
     view.setUint32(24, sampleRate, true);
     view.setUint32(28, sampleRate * 4, true);
     view.setUint16(32, 4, true);
@@ -2140,7 +2319,6 @@
     requestAnimationFrame(loop);
   }
 
-  // Auto-Update Service Worker Handler
   function applySwUpdate() {
     if (waitingSw) {
       waitingSw.postMessage({ type: 'SKIP_WAITING' });

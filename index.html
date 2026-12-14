@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2.5 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2.6 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -254,7 +254,6 @@
   .vu-fill {
     height: 100%; width: 0%;
     background: linear-gradient(90deg, #10b981 0%, #10b981 65%, #f59e0b 85%, #ef4444 100%);
-    transition: width 0.06s linear;
   }
 
   .jog-row { display: flex; align-items: center; justify-content: space-around; gap: 6px; }
@@ -264,7 +263,7 @@
                 radial-gradient(circle, #1e293b 22%, #090d16 26%, #111827 72%, #040609 100%);
     border: 2.5px solid var(--deck-a); position: relative;
     display: flex; align-items: center; justify-content: center; touch-action: none;
-    cursor: grab; transition: box-shadow 0.12s ease;
+    cursor: grab; will-change: transform;
   }
   .b .jog { border-color: var(--deck-b); }
   .jog.scratch-active { box-shadow: 0 0 18px var(--deck-a); border-color: #ffffff; }
@@ -359,10 +358,6 @@
     font-size: 9.5px; color: var(--accent); background: rgba(245,158,11,0.12);
     padding: 1px 6px; border-radius: 5px; margin-inline-start: 4px; font-family: monospace;
   }
-  .cached-tag {
-    font-size: 9px; color: #34d399; background: rgba(16,185,129,0.14);
-    padding: 1px 5px; border-radius: 4px; margin-inline-start: 4px;
-  }
 </style>
 </head>
 <body>
@@ -374,7 +369,7 @@
 
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2.5</h2>
+    <h2>PRO DJ MOBILE STUDIO v2.6</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
       هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
@@ -409,7 +404,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2.5</h1>
+      <h1>PRO DJ MOBILE STUDIO v2.6</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -627,15 +622,12 @@
   </div>
 </div>
 
-<!-- PAGE 3: FAST AUDIUS STREAM + SMART AUTO-CACHE + OFFLINE LIBRARY + PHONE ALBUM -->
+<!-- PAGE 3: FAST AUDIUS STREAM + OFFLINE LIBRARY + PHONE ALBUM -->
 <div id="tab-playlist" class="section">
   <div class="box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent);">⚡ مكتبة Audius السريعة (تشغيل فوري + حفظ تلقائي بالكاش)</strong>
-      <button onclick="clearSmartTrackCache()" style="padding:3px 7px; font-size:9.5px; border-color:#475569; color:#94a3b8;" data-i18n="clearCacheBtn">مسح الكاش</button>
-    </div>
+    <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent); display:block; margin-bottom:4px;">⚡ مكتبة Audius السريعة (تشغيل فوري + تحكم كامل بالمكسر)</strong>
     <p data-i18n="onlineLibHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
-      يشتغل فوراً بالبث السريع، وأي تراك تشغله بيتحفظ تلقائياً في الكاش عشان المرة الجاية يفتح في 0.01 ثانية بدون نت:
+      اختر تصنيف أو ابحث بالاسم وحمّل على Deck A أو Deck B مع تحكم كامل في الـ High / Mid / Low / Filter:
     </p>
     <div class="genre-pills" id="genrePills">
       <button class="genre-pill active" onclick="fetchAudiusTracks('techno', this)">Techno</button>
@@ -676,13 +668,11 @@
 
 <script>
   const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
-  const TRACK_CACHE_NAME = 'itdj-smart-tracks-v1';
   let isUnlocked = false;
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
   let waitingSw = null;
   let onlineTrackList = [];
-  let cachedTrackIds = new Set();
 
   const I18N = {
     AR: {
@@ -711,9 +701,8 @@
       loadA: '+ A',
       loadB: '+ B',
       pickTrack: 'اختر أغنية من موبايلك',
-      analyzing: 'جاري التحليل والتجهيز...',
-      loadedReady: 'جاهز للدمج والـ SYNC',
-      cachedInstant: '⚡ محفوظ بالكاش (فوري + Waveform)',
+      analyzing: 'جاري التجهيز...',
+      loadedReady: 'جاهز للدمج والـ EQ والـ SYNC',
       loadFailed: 'تعذر قراءة الملف أو الرابط',
       play: 'تشغيل',
       pause: 'إيقاف',
@@ -736,9 +725,8 @@
       clearCuesA: 'مسح نقاط Hot Cues A',
       clearCuesB: 'مسح نقاط Hot Cues B',
       sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
-      onlineLibTitle: '⚡ مكتبة Audius السريعة (تشغيل فوري + حفظ تلقائي بالكاش)',
-      onlineLibHint: 'يشتغل فوراً بالبث السريع، وأي تراك تشغله بيتحفظ تلقائياً في الكاش عشان المرة الجاية يفتح في 0.01 ثانية بدون نت:',
-      clearCacheBtn: 'مسح الكاش',
+      onlineLibTitle: '⚡ مكتبة Audius السريعة (تشغيل فوري + تحكم كامل بالمكسر)',
+      onlineLibHint: 'اختر تصنيف أو ابحث بالاسم وحمّل على Deck A أو Deck B مع تحكم كامل في الـ High / Mid / Low / Filter:',
       searchBtn: 'بحث',
       onlineLoadingHint: 'جاري جلب التراكات السريعة من Audius...',
       beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)',
@@ -773,9 +761,8 @@
       loadA: '+ A',
       loadB: '+ B',
       pickTrack: 'Choose song from phone',
-      analyzing: 'Analyzing & loading...',
-      loadedReady: 'Ready for Mix & SYNC',
-      cachedInstant: '⚡ Cached (Instant + Waveform)',
+      analyzing: 'Loading...',
+      loadedReady: 'Ready for Mix, EQ & SYNC',
       loadFailed: 'Could not load file or stream',
       play: 'PLAY',
       pause: 'PAUSE',
@@ -798,9 +785,8 @@
       clearCuesA: 'Clear Hot Cues A',
       clearCuesB: 'Clear Hot Cues B',
       sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
-      onlineLibTitle: '⚡ Fast Audius Library (Instant Stream + Auto-Cache)',
-      onlineLibHint: 'Streams immediately on first tap and saves in background cache so subsequent loads open in 0.01s offline:',
-      clearCacheBtn: 'Clear Cache',
+      onlineLibTitle: '⚡ Fast Audius Library (Instant Stream + Full Mixer EQ)',
+      onlineLibHint: 'Pick a genre or search by keyword and load onto Deck A or B with full High / Mid / Low / Filter control:',
       searchBtn: 'Search',
       onlineLoadingHint: 'Fetching fast tracks from Audius...',
       beatsTitle: 'Offline Techno, RG House & Anyma Library',
@@ -824,15 +810,7 @@
             <li><strong>Auto-BPM & SYNC:</strong> التطبيق يحسب سرعة الأغنية تلقائياً؛ اضغط <strong>SYNC A</strong> أو <strong>SYNC B</strong> لمطابقة سرعة الأغنيتين على بعض بضغطة واحدة.</li>
             <li><strong>قرص SCRATCH الدوار:</strong> المس القرص واسحب يمين وشمال لعمل سكراتش حي بصوت أسطوانة الفينيل الحقيقية.</li>
             <li><strong>4 أزرار Hot Cues (CUE 1..4):</strong> أول ضغطة تحفظ اللحظة الحالية وتنور الزرار، وأي ضغطة بعدها ترجعك لنفس اللحظة فوراً.</li>
-            <li><strong>CUE و LOOP 4s:</strong> زرار <strong>CUE</strong> يوقف الأغنية ويرجعها للبداية، وزرار <strong>LOOP 4s</strong> يكرر آخر 4 ثواني باستمرار.</li>
             <li><strong>شرايط الصوت والمكسر:</strong> Gain للصوت الأساسي، High/Mid/Low للتحكم في الترددات والبيز، وفلتر (LPF/HPF) لكتم العالي أو البيز قبل الدروب.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>2️⃣ مكتبة Audius السريعة والكاش الذكي</h4>
-          <ul>
-            <li><strong>تشغيل فوري وحفظ تلقائي:</strong> بمجرد الضغط على A أو B، التراك بيشتغل في نفس اللحظة بالبث السريع، وفي الخلفية بيتحفظ في ذاكرة الكاش بعلامة ⚡ عشان المرة الجاية يشتغل من غير نت ومعاه رسم الموجة الكامل!</li>
-            <li><strong>Echo & Flanger + Live Pads:</strong> مؤثرات صوتية حية (Air Horn - DJ Siren - Bass Drop - Laser) مع تسجيل مباشر بصيغة WAV.</li>
           </ul>
         </div>
         <div class="guide-sec guide-best">
@@ -854,15 +832,7 @@
             <li><strong>Parallel Waveforms:</strong> Stacked full-width waveforms for Deck A and Deck B; tap or drag anywhere to seek instantly.</li>
             <li><strong>Auto-BPM & SYNC:</strong> Automatically detects track tempo on load; tap <strong>SYNC A</strong> or <strong>SYNC B</strong> to match tempos immediately.</li>
             <li><strong>SCRATCH Jog Wheel:</strong> Touch and drag left/right on the platter for realistic vinyl scratch audio.</li>
-            <li><strong>4 Hot Cues (CUE 1..4):</strong> Tap once to save a timestamp, tap again anytime to jump right back to that beat.</li>
             <li><strong>Mixer Sliders:</strong> Gain, 3-band EQ (High/Mid/Low), bipolar Filter (LPF/HPF), and Tempo slider per deck.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>2️⃣ Fast Audius Library & Smart Auto-Cache</h4>
-          <ul>
-            <li><strong>Instant Play + Background Cache:</strong> Tapping A or B starts fast streaming immediately while caching the track in the background (marked with ⚡) so subsequent loads open in 0.01s offline with full waveform & scratch support.</li>
-            <li><strong>Effects & WAV Recording:</strong> Echo, Flanger, 4 Live DJ SFX pads, Auto-DJ, and live WAV recording.</li>
           </ul>
         </div>
         <div class="guide-sec guide-best">
@@ -891,68 +861,12 @@
     document.getElementById('guideModal').classList.remove('open');
   }
 
-  /* Smart Cache + Audius Fast Streaming Engine */
+  /* Fast Audius Search with Full CORS Web Audio Mixer Routing */
   const AUDIUS_HOSTS = [
     'https://discoveryprovider.audius.co',
     'https://discoveryprovider2.audius.co',
     'https://discoveryprovider3.audius.co'
   ];
-
-  async function refreshCachedIds() {
-    if (!('caches' in window)) return;
-    try {
-      const cache = await caches.open(TRACK_CACHE_NAME);
-      const keys = await cache.keys();
-      cachedTrackIds = new Set(keys.map(req => req.url));
-    } catch (_) {}
-  }
-
-  async function clearSmartTrackCache() {
-    if (!('caches' in window)) return;
-    try {
-      await caches.delete(TRACK_CACHE_NAME);
-      cachedTrackIds.clear();
-      renderOnlineTracksList();
-    } catch (_) {}
-  }
-
-  function cacheKeyForTrack(trackId) {
-    return `https://itdj.local.cache/track/${encodeURIComponent(trackId)}`;
-  }
-
-  async function backgroundCacheTrack(trackId, streamUrl, deckId, labelText) {
-    if (!('caches' in window) || !trackId || !streamUrl) return;
-    const keyUrl = cacheKeyForTrack(trackId);
-    try {
-      const cache = await caches.open(TRACK_CACHE_NAME);
-      const existing = await cache.match(keyUrl);
-      if (existing) return;
-
-      const res = await fetch(streamUrl);
-      if (!res.ok) return;
-      const blob = await res.blob();
-      if (!blob || blob.size < 10000) return;
-
-      await cache.put(keyUrl, new Response(blob, {
-        headers: { 'Content-Type': blob.type || 'audio/mpeg' }
-      }));
-      cachedTrackIds.add(keyUrl);
-      renderOnlineTracksList();
-
-      // Upgrade active deck seamlessly to local waveform + scratch once cached if user hasn't switched track
-      const d = decks[deckId];
-      if (d && d.trackKey === keyUrl && !d.waveData) {
-        const wave = await extractRealWaveformData(blob, deckId, 140);
-        if (d.trackKey === keyUrl) {
-          d.waveData = wave;
-          d.baseBpm = wave.detectedBpm || 126;
-          updateBpmBadge(deckId);
-          document.getElementById('status' + deckId).textContent = I18N[lang].cachedInstant;
-          drawRealWaveform(deckId);
-        }
-      }
-    } catch (_) {}
-  }
 
   function setActiveGenrePill(btnEl) {
     if (!btnEl) return;
@@ -975,7 +889,6 @@
 
   async function fetchAudiusTracks(queryStr, btnEl = null) {
     setActiveGenrePill(btnEl);
-    await refreshCachedIds();
     const box = document.getElementById('onlineTracksBox');
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
 
@@ -995,7 +908,7 @@
                 id: String(t.id),
                 title: artist ? `${t.title} — ${artist}` : t.title,
                 streamUrl: `${host}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=IslamTarekProDJ`,
-                isRadio: false
+                supportsCors: true
               };
             });
           if (onlineTrackList.length > 0) {
@@ -1006,7 +919,6 @@
       } catch (_) {}
     }
 
-    // Automatic fallback to live radio if Audius is temporarily unreachable
     fetchLiveTechnoRadios(null);
   }
 
@@ -1021,7 +933,7 @@
         id: 'radio_' + i,
         title: `📻 ${s.name.trim()}`,
         streamUrl: s.url_resolved,
-        isRadio: true
+        supportsCors: false
       }));
       renderOnlineTracksList();
     } catch (_) {
@@ -1041,12 +953,9 @@
     if (!box) return;
     box.innerHTML = '';
     onlineTrackList.forEach((item, idx) => {
-      const keyUrl = cacheKeyForTrack(item.id);
-      const isCached = !item.isRadio && cachedTrackIds.has(keyUrl);
-      const badge = isCached ? `<span class="cached-tag">⚡ Offline</span>` : '';
       const row = document.createElement('div');
       row.className = 'pl-row';
-      row.innerHTML = `<span>${idx + 1}. ${item.title}${badge}</span>
+      row.innerHTML = `<span>${idx + 1}. ${item.title}</span>
         <div class="pl-acts">
           <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadOnlineStream('A', ${idx})">A</button>
           <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadOnlineStream('B', ${idx})">B</button>
@@ -1055,36 +964,16 @@
     });
   }
 
-  async function loadOnlineStream(deckId, idx) {
+  function loadOnlineStream(deckId, idx) {
     const item = onlineTrackList[idx];
     if (!item || !item.streamUrl) return;
     ensureAudioReady();
     const d = decks[deckId];
-    const keyUrl = cacheKeyForTrack(item.id);
-    d.trackKey = keyUrl;
 
-    // 1. Check Smart Cache first: if already cached, load as local Blob in 0.01s with full waveform!
-    if (!item.isRadio && 'caches' in window) {
-      try {
-        const cache = await caches.open(TRACK_CACHE_NAME);
-        const cachedResp = await cache.match(keyUrl);
-        if (cachedResp) {
-          const blob = await cachedResp.blob();
-          await attachTrackSource(d, deckId, blob, item.title, null);
-          document.getElementById('status' + deckId).textContent = I18N[lang].cachedInstant;
-          d.audio.play().then(() => { d.wasPlayingBeforeBg = true; updatePlayBtn(deckId); }).catch(() => {});
-          switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-          return;
-        }
-      } catch (_) {}
-    }
+    // Switch to Decks tab first so user never sees lag
+    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
 
-    // 2. Otherwise start fast direct streaming immediately inside user tap gesture!
     d.audio.pause();
-    d.audio.removeAttribute('crossorigin');
-    d.url = item.streamUrl;
-    d.audio.src = item.streamUrl;
-    d.audio.load();
     d.hasTrack = true;
     d.waveData = null;
     d.loopOn = false;
@@ -1094,6 +983,23 @@
     document.getElementById('status' + deckId).textContent = I18N[lang].analyzing;
     d.baseBpm = 128;
     updateBpmBadge(deckId);
+
+    // Enable CORS so Web Audio EQ (Gain, High, Mid, Low, Filter, Echo, Flanger) works on Audius!
+    d.corsMode = Boolean(item.supportsCors);
+    if (d.corsMode) {
+      d.audio.crossOrigin = 'anonymous';
+    } else {
+      d.audio.removeAttribute('crossorigin');
+    }
+
+    d.url = item.streamUrl;
+    d.audio.src = item.streamUrl;
+    d.audio.load();
+
+    // Connect Web Audio graph right away if CORS is supported
+    if (d.corsMode) {
+      d.rebuildGraph();
+    }
     syncMediaSession(deckId);
     applyCrossfaderGains(cfValue);
 
@@ -1104,17 +1010,27 @@
         document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
         updatePlayBtn(deckId);
       }).catch(() => {
-        document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
-        updatePlayBtn(deckId);
+        // Fallback: if CORS blocked a specific redirect, retry without CORS so audio still plays
+        if (d.corsMode) {
+          d.corsMode = false;
+          d.audio.removeAttribute('crossorigin');
+          d.audio.src = item.streamUrl;
+          d.audio.load();
+          applyCrossfaderGains(cfValue);
+          d.audio.play().then(() => {
+            d.wasPlayingBeforeBg = true;
+            document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
+            updatePlayBtn(deckId);
+          }).catch(() => {
+            document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
+            updatePlayBtn(deckId);
+          });
+        } else {
+          document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
+          updatePlayBtn(deckId);
+        }
       });
     }
-
-    // 3. Save to Smart Cache silently in background so next play is instant offline!
-    if (!item.isRadio) {
-      backgroundCacheTrack(item.id, item.streamUrl, deckId, item.title);
-    }
-
-    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
   }
 
   const BUILTIN_BEATS = [
@@ -1474,20 +1390,8 @@
         masterGain = ctx.createGain();
         masterGain.connect(ctx.destination);
 
-        wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
-        wavRecNode.onaudioprocess = (e) => {
-          if (!isRecordingWav) return;
-          const L = e.inputBuffer.getChannelData(0);
-          const R = e.inputBuffer.numberOfChannels > 1 ? e.inputBuffer.getChannelData(1) : L;
-          wavLeftChunks.push(new Float32Array(L));
-          wavRightChunks.push(new Float32Array(R));
-          wavTotalSamples += L.length;
-        };
-        masterGain.connect(wavRecNode);
-        wavRecNode.connect(ctx.destination);
-
         ['A', 'B'].forEach(id => {
-          if (decks && decks[id] && decks[id].url && decks[id].url.startsWith('blob:')) {
+          if (decks && decks[id] && decks[id].hasTrack) {
             decks[id].rebuildGraph();
           }
         });
@@ -1537,6 +1441,7 @@
     let analyser = null, analyserBins = null;
     let echoWet = null, flWet = null, lfo = null, connectedAudio = null;
 
+    // On-demand scratch processor (created only while touching jog wheel to keep phone super fast)
     let scratchNode = null;
     let scratchFilter = null;
     let scratchGain = null;
@@ -1576,7 +1481,7 @@
         gain = ctx.createGain();
         cfGain = ctx.createGain();
         analyser = ctx.createAnalyser();
-        analyser.fftSize = 128;
+        analyser.fftSize = 64;
         analyserBins = new Uint8Array(analyser.frequencyBinCount);
 
         low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 320;
@@ -1595,50 +1500,6 @@
         lfo.connect(depth); depth.connect(flDelay.delayTime); lfo.start();
         flWet = ctx.createGain(); flWet.gain.value = 0;
         flDelay.connect(flWet); flWet.connect(gain);
-
-        if (scratchNode) { try { scratchNode.disconnect(); } catch (_) {} }
-        scratchFilter = ctx.createBiquadFilter();
-        scratchFilter.type = 'bandpass';
-        scratchFilter.frequency.value = 1100;
-        scratchFilter.Q.value = 0.65;
-
-        scratchGain = ctx.createGain();
-        scratchGain.gain.value = 0;
-
-        scratchNode = ctx.createScriptProcessor(1024, 1, 1);
-        scratchNode.onaudioprocess = (ev) => {
-          const out = ev.outputBuffer.getChannelData(0);
-          const wave = d.waveData;
-          if (!d.scratching || !wave || !wave.monoPcm || wave.monoPcm.length === 0) {
-            out.fill(0);
-            return;
-          }
-          const pcm = wave.monoPcm;
-          const len = pcm.length;
-          const srRatio = wave.sampleRate / ctx.sampleRate;
-
-          for (let i = 0; i < out.length; i++) {
-            scratchVelocity += (scratchTargetVel - scratchVelocity) * 0.015;
-            const speedMag = Math.abs(scratchVelocity);
-            if (speedMag < 0.02) { out[i] = 0; continue; }
-
-            scratchSamplePos += scratchVelocity * srRatio;
-            if (scratchSamplePos < 0) scratchSamplePos = 0;
-            if (scratchSamplePos >= len - 2) scratchSamplePos = len - 2;
-
-            const idx0 = Math.floor(scratchSamplePos);
-            const frac = scratchSamplePos - idx0;
-            const sampleVal = pcm[idx0] + (pcm[idx0 + 1] - pcm[idx0]) * frac;
-            const vinylGrit = ((Math.sin(scratchSamplePos * 0.17) * 0.03) * Math.min(1.5, speedMag));
-            const env = Math.min(1.0, speedMag * 0.85);
-            out[i] = (sampleVal * 1.35 + vinylGrit) * env;
-          }
-          scratchTargetVel *= 0.82;
-        };
-
-        scratchNode.connect(scratchFilter);
-        scratchFilter.connect(scratchGain);
-        scratchGain.connect(low);
 
         src.connect(low); low.connect(mid); mid.connect(high); high.connect(filter);
         filter.connect(gain); filter.connect(delay); filter.connect(flDelay);
@@ -1676,37 +1537,66 @@
 
     function startVinylScratch() {
       ensureAudioReady();
-      if (d.url && d.url.startsWith('blob:')) rebuildGraph();
+      rebuildGraph();
       const wave = d.waveData;
-      if (wave && wave.sampleRate) {
-        scratchSamplePos = Math.min(
-          Math.max(0, Math.floor(audio.currentTime * wave.sampleRate)),
-          Math.max(0, wave.monoPcm.length - 2)
-        );
-      }
+      if (!wave || !wave.monoPcm || !ctx || !low) return;
+
+      scratchSamplePos = Math.min(
+        Math.max(0, Math.floor(audio.currentTime * wave.sampleRate)),
+        Math.max(0, wave.monoPcm.length - 2)
+      );
       scratchVelocity = 0;
       scratchTargetVel = 0;
-      if (scratchGain && ctx) {
-        scratchGain.gain.cancelScheduledValues(ctx.currentTime);
-        scratchGain.gain.setTargetAtTime(1.15, ctx.currentTime, 0.01);
+
+      if (!scratchNode) {
+        scratchFilter = ctx.createBiquadFilter();
+        scratchFilter.type = 'bandpass';
+        scratchFilter.frequency.value = 1100;
+        scratchFilter.Q.value = 0.65;
+
+        scratchGain = ctx.createGain();
+        scratchGain.gain.value = 1.15;
+
+        scratchNode = ctx.createScriptProcessor(1024, 1, 1);
+        scratchNode.onaudioprocess = (ev) => {
+          const out = ev.outputBuffer.getChannelData(0);
+          const w = d.waveData;
+          if (!d.scratching || !w || !w.monoPcm) { out.fill(0); return; }
+          const pcm = w.monoPcm;
+          const len = pcm.length;
+          const srRatio = w.sampleRate / ctx.sampleRate;
+          for (let i = 0; i < out.length; i++) {
+            scratchVelocity += (scratchTargetVel - scratchVelocity) * 0.015;
+            const speedMag = Math.abs(scratchVelocity);
+            if (speedMag < 0.02) { out[i] = 0; continue; }
+            scratchSamplePos += scratchVelocity * srRatio;
+            if (scratchSamplePos < 0) scratchSamplePos = 0;
+            if (scratchSamplePos >= len - 2) scratchSamplePos = len - 2;
+            const idx0 = Math.floor(scratchSamplePos);
+            const frac = scratchSamplePos - idx0;
+            const sampleVal = pcm[idx0] + (pcm[idx0 + 1] - pcm[idx0]) * frac;
+            out[i] = sampleVal * 1.35 * Math.min(1.0, speedMag * 0.85);
+          }
+          scratchTargetVel *= 0.82;
+        };
+        scratchNode.connect(scratchFilter);
+        scratchFilter.connect(scratchGain);
+        scratchGain.connect(low);
       }
+      if (scratchGain) scratchGain.gain.value = 1.15;
     }
 
     function moveVinylScratch(dx, dtSec) {
       const wave = d.waveData;
       const safeDt = Math.max(0.008, Math.min(0.08, dtSec));
-      const pxPerSec = dx / safeDt;
-      const rate = Math.max(-4.5, Math.min(4.5, pxPerSec / 135));
+      const rate = Math.max(-4.5, Math.min(4.5, (dx / safeDt) / 135));
       scratchTargetVel = rate;
 
       if (scratchFilter && ctx) {
-        const dynamicFreq = 650 + Math.min(2800, Math.abs(rate) * 680);
-        scratchFilter.frequency.setTargetAtTime(dynamicFreq, ctx.currentTime, 0.015);
+        scratchFilter.frequency.value = 650 + Math.min(2800, Math.abs(rate) * 680);
       }
-
       if (wave && wave.sampleRate && wave.duration) {
-        const curSec = scratchSamplePos / wave.sampleRate;
-        audio.currentTime = Math.min(wave.duration, Math.max(0, curSec));
+        audio.currentTime = Math.min(wave.duration, Math.max(0, scratchSamplePos / wave.sampleRate));
       } else {
         const maxT = isFinite(audio.duration) ? audio.duration : Infinity;
         audio.currentTime = Math.min(maxT, Math.max(0, audio.currentTime + dx * 0.025));
@@ -1716,20 +1606,20 @@
     function stopVinylScratch() {
       scratchTargetVel = 0;
       scratchVelocity = 0;
-      if (scratchGain && ctx) {
-        scratchGain.gain.cancelScheduledValues(ctx.currentTime);
-        scratchGain.gain.setTargetAtTime(0, ctx.currentTime, 0.015);
+      if (scratchNode) {
+        try { scratchNode.disconnect(); } catch (_) {}
+        scratchNode = null;
       }
       const wave = d.waveData;
       if (wave && wave.sampleRate && wave.duration) {
-        const finalSec = scratchSamplePos / wave.sampleRate;
-        audio.currentTime = Math.min(wave.duration, Math.max(0, finalSec));
+        audio.currentTime = Math.min(wave.duration, Math.max(0, scratchSamplePos / wave.sampleRate));
       }
     }
 
     const d = {
       id, audio,
-      trackKey: null,
+      corsMode: true,
+      get isGraphConnected() { return connectedAudio === audio; },
       get cfGain() { return cfGain; },
       get userSpeed() { return userSpeed; },
       baseBpm: 126,
@@ -1742,7 +1632,7 @@
       setUserGain(v) {
         userGain = v;
         if (gain) gain.gain.value = v;
-        if (d.url && !d.url.startsWith('blob:')) applyCrossfaderGains(cfValue);
+        applyCrossfaderGains(cfValue);
       },
       setUserEQ(band, v) {
         if (band === 'low') { userLow = v; if (low) low.gain.value = v; }
@@ -1777,9 +1667,6 @@
     audio.addEventListener('loadedmetadata', () => {
       document.getElementById('dur' + id).textContent = fmt(audio.duration);
       drawRealWaveform(id);
-    });
-    audio.addEventListener('error', () => {
-      document.getElementById('status' + id).textContent = I18N[lang].loadFailed;
     });
     audio.addEventListener('ended', () => {
       d.loopOn = false;
@@ -1943,6 +1830,8 @@
   async function attachTrackSource(d, id, blobOrFile, labelText, knownBpm = null) {
     ensureAudioReady();
     d.audio.pause();
+    d.corsMode = true;
+    d.audio.removeAttribute('crossorigin');
     if (d.url && d.url.startsWith('blob:')) {
       d.oldUrls.push(d.url);
       if (d.oldUrls.length > 4) {
@@ -1988,7 +1877,6 @@
   function loadTrack(id, file) {
     if (!file) return;
     const d = decks[id];
-    d.trackKey = null;
     const statusEl = document.getElementById('status' + id);
     try {
       attachTrackSource(d, id, file, file.name, null);
@@ -2102,7 +1990,6 @@
     const beat = BUILTIN_BEATS[beatIdx];
     const wavBlob = generateStudioBeatWav(beat);
     const d = decks[deckId];
-    d.trackKey = null;
     attachTrackSource(d, deckId, wavBlob, `${lang === 'AR' ? beat.ar : beat.en}`, beat.bpm);
     d.loopOn = keepLoop;
     d.loopStart = 0;
@@ -2116,7 +2003,7 @@
     ensureAudioReady();
     const d = decks[id];
     if (!d.hasTrack) return;
-    if (d.url && d.url.startsWith('blob:')) d.rebuildGraph();
+    d.rebuildGraph();
     if (d.audio.paused) {
       try {
         await d.audio.play();
@@ -2184,10 +2071,17 @@
   function setSpeed(id, v) { const n = parseFloat(v); decks[id].setUserSpeed(n); document.getElementById('sVal' + id).textContent = Math.round(n * 100) + '%'; }
 
   function applyCrossfaderGains(v) {
-    if (decks.A.cfGain) decks.A.cfGain.gain.value = Math.cos(v * 0.5 * Math.PI);
-    if (decks.B.cfGain) decks.B.cfGain.gain.value = Math.cos((1 - v) * 0.5 * Math.PI);
-    if (decks.A.url && !decks.A.url.startsWith('blob:')) decks.A.audio.volume = Math.min(1, Math.cos(v * 0.5 * Math.PI));
-    if (decks.B.url && !decks.B.url.startsWith('blob:')) decks.B.audio.volume = Math.min(1, Math.cos((1 - v) * 0.5 * Math.PI));
+    const gainA = Math.cos(v * 0.5 * Math.PI);
+    const gainB = Math.cos((1 - v) * 0.5 * Math.PI);
+    if (decks.A.cfGain) decks.A.cfGain.gain.value = gainA;
+    if (decks.B.cfGain) decks.B.cfGain.gain.value = gainB;
+
+    // Fallback HTML5 volume only when Web Audio graph is NOT connected (e.g. non-CORS radio stream)
+    if (!decks.A.isGraphConnected) decks.A.audio.volume = Math.min(1, gainA);
+    else decks.A.audio.volume = 1;
+
+    if (!decks.B.isGraphConnected) decks.B.audio.volume = Math.min(1, gainB);
+    else decks.B.audio.volume = 1;
   }
 
   function updateCrossfader(val, cancelAnim = true) {
@@ -2213,7 +2107,7 @@
     const targetDeckId = targetVal === 0 ? 'A' : 'B';
     const targetDeck = decks[targetDeckId];
     if (targetDeck.hasTrack && targetDeck.audio.paused) {
-      if (targetDeck.url && targetDeck.url.startsWith('blob:')) targetDeck.rebuildGraph();
+      targetDeck.rebuildGraph();
       targetDeck.audio.play().catch(() => {});
     }
 
@@ -2351,17 +2245,35 @@
   function toggleRecord() {
     ensureAudioReady();
     const b = document.getElementById('recBtn');
-    if (!ctx) return;
+    if (!ctx || !masterGain) return;
 
     if (!isRecordingWav) {
       wavLeftChunks = [];
       wavRightChunks = [];
       wavTotalSamples = 0;
+
+      // Create recorder node ONLY when recording starts so UI stays super fast
+      wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
+      wavRecNode.onaudioprocess = (e) => {
+        if (!isRecordingWav) return;
+        const L = e.inputBuffer.getChannelData(0);
+        const R = e.inputBuffer.numberOfChannels > 1 ? e.inputBuffer.getChannelData(1) : L;
+        wavLeftChunks.push(new Float32Array(L));
+        wavRightChunks.push(new Float32Array(R));
+        wavTotalSamples += L.length;
+      };
+      masterGain.connect(wavRecNode);
+      wavRecNode.connect(ctx.destination);
+
       isRecordingWav = true;
       b.textContent = I18N[lang].recStop;
       b.classList.add('rec-active');
     } else {
       isRecordingWav = false;
+      if (wavRecNode) {
+        try { masterGain.disconnect(wavRecNode); wavRecNode.disconnect(); } catch (_) {}
+        wavRecNode = null;
+      }
       b.textContent = I18N[lang].recStart;
       b.classList.remove('rec-active');
 
@@ -2395,7 +2307,7 @@
       ensureAudioReady();
       ['A', 'B'].forEach(id => {
         const d = decks[id];
-        if (d.url && d.url.startsWith('blob:')) d.rebuildGraph();
+        if (d.hasTrack) d.rebuildGraph();
         if (d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused) d.audio.play().catch(() => {});
         updatePlayBtn(id);
         drawRealWaveform(id);
@@ -2414,6 +2326,7 @@
     lastT = now;
     ['A', 'B'].forEach(id => {
       const d = decks[id];
+      if (!d.hasTrack) return;
       const dur = d.audio.duration;
       document.getElementById('cur' + id).textContent = fmt(d.audio.currentTime);
       document.getElementById('dur' + id).textContent = fmt(dur);
@@ -2428,7 +2341,7 @@
         if (autoDJ && !autoTransitionLock && !d.loopOn && dur && isFinite(dur) && dur > 8 && (dur - d.audio.currentTime) <= 5) {
           handleAutoNext(id);
         }
-        if (d.hasTrack && d.waveData) {
+        if (d.waveData) {
           drawRealWaveform(id);
         }
       }

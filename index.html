@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#07090f">
+  <link rel="manifest" href="./manifest.json">
+<meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
 <title>Islam Tarek Pro DJ Mobile | إسلام طارق | 01019631902</title>
 <style>
   :root {
@@ -1468,6 +1470,10 @@
   applyLanguage();
   initLock();
   requestAnimationFrame(loop);
-</script>
+</script>if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </body>
 </html>

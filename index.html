@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -53,6 +53,29 @@
     gap: 7px;
   }
 
+  /* Update Banner */
+  #updateBanner {
+    display: none;
+    background: linear-gradient(90deg, #0284c7, #10b981);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 800;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  #updateBanner button {
+    background: #fff;
+    color: #041018;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
   #lockScreen {
     position: fixed; inset: 0; z-index: 9999;
     background: radial-gradient(circle at top, #172038 0%, #05070c 85%);
@@ -70,9 +93,9 @@
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .dev-badge {
-    display: inline-block; font-size: 11px; color: var(--accent);
+    display: inline-block; font-size: 10.5px; color: var(--accent);
     border: 1px solid rgba(245,158,11,0.45); background: rgba(245,158,11,0.08);
-    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 700;
+    padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 700;
   }
   .device-id-box {
     background: #060911; border: 1px dashed #00e5ff; border-radius: 10px;
@@ -163,6 +186,41 @@
   .section { display: none; flex-direction: column; gap: 8px; }
   .section.active { display: flex; }
 
+  /* Full-Width Stacked Parallel Waveforms */
+  .parallel-waves {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    direction: ltr;
+  }
+  .pw-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pw-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .pw-title {
+    max-width: 58%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wave-canvas {
+    width: 100%; height: 38px; display: block;
+    border-radius: 6px; background: #060911;
+    border: 1px solid #1e293b; touch-action: none;
+  }
+
   .decks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; direction: ltr; }
   .deck-card {
     background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
@@ -171,46 +229,39 @@
   .deck-card.a { border-top: 3px solid var(--deck-a); }
   .deck-card.b { border-top: 3px solid var(--deck-b); }
 
-  .deck-head { display: flex; justify-content: space-between; align-items: center; }
-  .deck-head strong { font-size: 12.5px; }
+  .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .deck-head strong { font-size: 12px; }
   .a .deck-head strong { color: var(--deck-a); }
   .b .deck-head strong { color: var(--deck-b); }
+
+  .bpm-pill {
+    font-family: monospace; font-size: 10px; font-weight: 800;
+    background: #070b14; border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; color: var(--accent);
+  }
 
   .load-btn {
     background: #1b253b; border: 1px solid #324369; color: #fff;
     padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: 800;
   }
 
-  .track-box {
-    background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 8px; padding: 5px; display: flex; flex-direction: column; gap: 4px;
+  /* VU Meter LED Bar */
+  .vu-wrap {
+    height: 6px; width: 100%; background: #060911;
+    border-radius: 4px; overflow: hidden; border: 1px solid #1e293b;
   }
-  .track-name {
-    font-size: 10.5px; font-weight: 700; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis; direction: auto;
-  }
-  .track-status {
-    font-size: 9px; color: var(--muted); min-height: 12px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .times { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); font-family: monospace; }
-
-  .wave-canvas {
-    width: 100%; height: 48px; display: block;
-    border-radius: 7px; background: #060911;
-    border: 1px solid #1e293b; touch-action: none;
+  .vu-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #10b981 0%, #10b981 65%, #f59e0b 85%, #ef4444 100%);
+    transition: width 0.06s linear;
   }
 
-  .seek-bar {
-    width: 100%; height: 22px; margin: 0; touch-action: none; direction: ltr;
+  .jog-row {
+    display: flex; align-items: center; justify-content: space-around; gap: 6px;
   }
-  .a .seek-bar { accent-color: var(--deck-a); }
-  .b .seek-bar { accent-color: var(--deck-b); }
-
-  .jog-wrap { display: flex; justify-content: center; padding: 1px 0; }
   .jog {
-    width: 74px; height: 74px; border-radius: 50%;
-    background: repeating-radial-gradient(circle, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 2px, transparent 2px, transparent 6px),
+    width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
+    background: repeating-radial-gradient(circle, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px),
                 radial-gradient(circle, #1e293b 22%, #090d16 26%, #111827 72%, #040609 100%);
     border: 2.5px solid var(--deck-a); position: relative;
     display: flex; align-items: center; justify-content: center; touch-action: none;
@@ -226,7 +277,31 @@
     border-color: #ffffff;
   }
   .jog-mark { position: absolute; top: 4px; width: 3.5px; height: 22%; background: #fff; border-radius: 2px; }
-  .jog-lbl { font-size: 8px; font-weight: 800; color: var(--muted); text-align: center; pointer-events: none; }
+  .jog-lbl { font-size: 7.5px; font-weight: 800; color: var(--muted); text-align: center; pointer-events: none; }
+
+  .side-ctrls {
+    display: flex; flex-direction: column; gap: 4px; flex: 1;
+  }
+  .sync-btn {
+    background: rgba(0, 229, 255, 0.14); border: 1px solid var(--deck-a);
+    color: var(--deck-a); padding: 6px 4px; font-size: 10px;
+  }
+  .b .sync-btn {
+    background: rgba(255, 42, 109, 0.14); border-color: var(--deck-b); color: var(--deck-b);
+  }
+
+  /* 4 Hot Cues Row */
+  .hotcues-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  }
+  .hc-btn {
+    padding: 6px 2px; font-size: 10px; font-weight: 800;
+    background: #0d1322; border: 1px solid #283552; color: #94a3b8;
+  }
+  .hc-btn.set-1 { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #6ee7b7; }
+  .hc-btn.set-2 { background: rgba(59, 130, 246, 0.22); border-color: #3b82f6; color: #93c5fd; }
+  .hc-btn.set-3 { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fcd34d; }
+  .hc-btn.set-4 { background: rgba(236, 72, 153, 0.22); border-color: #ec4899; color: #f9a8d4; }
 
   button {
     border: 1px solid #2a3655; background: #182033; color: #fff;
@@ -240,7 +315,7 @@
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .grid-2 button { padding: 6px 4px; font-size: 10px; }
 
-  /* Inline Mixer Rack inside First Screen */
+  /* Inline Sliders Mixer Rack (kept as sliders per user preference!) */
   .inline-mixer {
     background: var(--panel-2);
     border: 1px solid var(--border);
@@ -248,21 +323,18 @@
     padding: 6px 7px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-top: 2px;
+    gap: 3px;
   }
   .inline-mixer-title {
     font-size: 9.5px;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
     color: var(--accent);
     text-align: center;
     border-bottom: 1px solid rgba(255,255,255,0.06);
     padding-bottom: 3px;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
   }
-  .sl-grp { display: flex; flex-direction: column; gap: 1px; }
+  .sl-grp { display: flex; flex-direction: column; gap: 0px; }
   .sl-lbl {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 9.5px; color: var(--muted); font-weight: 700;
@@ -301,9 +373,14 @@
 </head>
 <body>
 
+<div id="updateBanner">
+  <span data-i18n="updateMsg">🚀 يتوفر تحديث جديد للتطبيق!</span>
+  <button onclick="applySwUpdate()" data-i18n="updateNow">تحديث الآن</button>
+</div>
+
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO</h2>
+    <h2>PRO DJ MOBILE STUDIO v2</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
       هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
@@ -321,7 +398,7 @@
   </div>
 </div>
 
-<!-- User Guide Modal (Bilingual AR / EN) -->
+<!-- User Guide Modal -->
 <div id="guideModal" onclick="if(event.target===this) closeGuide()">
   <div class="guide-card">
     <div class="guide-head">
@@ -338,7 +415,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO</h1>
+      <h1>PRO DJ MOBILE STUDIO v2</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -353,7 +430,7 @@
       <option value="skin-battle" data-i18n="skinBattle">الثيم: باتل سكراتش</option>
     </select>
     <button id="autoDjBtn" onclick="toggleAutoDJ()">Auto-DJ: OFF</button>
-    <button id="recBtn" data-i18n="recStart" onclick="toggleRecord()">● تسجيل</button>
+    <button id="recBtn" data-i18n="recStart" onclick="toggleRecord()">● تسجيل WAV</button>
     <button data-i18n="installBtn" onclick="showInstallTip()" style="border-color:#10b981; color:#6ee7b7;">📲 تثبيت كتطبيق</button>
   </div>
 </header>
@@ -364,33 +441,58 @@
   <button class="tab-btn" data-i18n="tabPlaylist" onclick="switchTab('playlist', this)">🎵 الألبوم والمكتبة</button>
 </div>
 
-<!-- PAGE 1: DECKS + FULL INLINE MIXER & EQ SIDE BY SIDE -->
+<!-- PAGE 1: PARALLEL FULL-WIDTH WAVEFORMS + DECKS & SLIDER MIXER SIDE BY SIDE -->
 <div id="tab-decks" class="section active">
+  <!-- Parallel Full-Width Waveforms for Visual Beatmatching -->
+  <div class="parallel-waves">
+    <div class="pw-row">
+      <div class="pw-meta">
+        <span class="pw-title" style="color:var(--deck-a)">A: <span id="nameA" data-i18n="pickTrack">اختر أغنية من موبايلك</span></span>
+        <span style="font-family:monospace; color:var(--muted);"><span id="curA">00:00</span> / <span id="durA">00:00</span></span>
+      </div>
+      <canvas class="wave-canvas" id="waveA" height="38"></canvas>
+    </div>
+    <div class="pw-row">
+      <div class="pw-meta">
+        <span class="pw-title" style="color:var(--deck-b)">B: <span id="nameB" data-i18n="pickTrack">اختر أغنية من موبايلك</span></span>
+        <span style="font-family:monospace; color:var(--muted);"><span id="curB">00:00</span> / <span id="durB">00:00</span></span>
+      </div>
+      <canvas class="wave-canvas" id="waveB" height="38"></canvas>
+    </div>
+  </div>
+
   <div class="decks-grid">
-    <!-- DECK A + MIXER A -->
+    <!-- DECK A + SLIDER MIXER A -->
     <div class="deck-card a">
       <div class="deck-head">
         <strong>DECK A</strong>
+        <span class="bpm-pill" id="bpmA">-- BPM</span>
         <input type="file" id="fileA" accept="*/*" hidden onchange="handleFileInput('A', this)">
-        <button class="load-btn" data-i18n="loadA" onclick="triggerFilePick('A')">+ أغنية A</button>
+        <button class="load-btn" data-i18n="loadA" onclick="triggerFilePick('A')">+ A</button>
       </div>
-      <div class="track-box">
-        <div class="track-name" id="nameA" data-i18n="pickTrack">اختر أغنية من موبايلك</div>
-        <div class="track-status" id="statusA"></div>
-        <div class="times"><span id="curA">00:00</span><span id="durA">00:00</span></div>
-        <canvas class="wave-canvas" id="waveA" height="48"></canvas>
-        <input type="range" class="seek-bar" id="seekA" min="0" max="1000" step="1" value="0" oninput="scrubTrack('A', this.value)">
-      </div>
-      <div class="jog-wrap">
+      <div class="vu-wrap"><div class="vu-fill" id="vuA"></div></div>
+      <div style="font-size:9px; color:var(--muted); min-height:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="statusA"></div>
+
+      <div class="jog-row">
         <div class="jog" id="jogA"><div class="jog-mark"></div><div class="jog-lbl">SCRATCH<br>A</div></div>
-      </div>
-      <button class="btn-play" id="playA" onclick="togglePlay('A')">تشغيل</button>
-      <div class="grid-2">
-        <button class="btn-cue" onclick="cueStop('A')">CUE</button>
-        <button id="loopBtnA" onclick="toggleLoop4('A')">LOOP 4s</button>
+        <div class="side-ctrls">
+          <button class="sync-btn" onclick="syncBpm('A')">SYNC A</button>
+          <button class="btn-cue" onclick="cueStop('A')">CUE</button>
+          <button id="loopBtnA" onclick="toggleLoop4('A')">LOOP 4s</button>
+        </div>
       </div>
 
-      <!-- MIXER & EQ A RIGHT UNDER DECK A -->
+      <!-- 4 Hot Cues A -->
+      <div class="hotcues-grid">
+        <button class="hc-btn" id="hcA0" onclick="triggerHotCue('A',0)">CUE 1</button>
+        <button class="hc-btn" id="hcA1" onclick="triggerHotCue('A',1)">CUE 2</button>
+        <button class="hc-btn" id="hcA2" onclick="triggerHotCue('A',2)">CUE 3</button>
+        <button class="hc-btn" id="hcA3" onclick="triggerHotCue('A',3)">CUE 4</button>
+      </div>
+
+      <button class="btn-play" id="playA" onclick="togglePlay('A')">تشغيل</button>
+
+      <!-- INLINE SLIDER MIXER A (Sliders as requested!) -->
       <div class="inline-mixer">
         <div class="inline-mixer-title" data-i18n="mixHeadA">🎚️ الصوت والمكسر A</div>
         <div class="sl-grp">
@@ -410,40 +512,47 @@
           <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','low',this.value)">
         </div>
         <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="filterA">فلتر (Filter)</span><span id="fValA">20k</span></div>
-          <input type="range" min="220" max="20000" step="100" value="20000" oninput="setFilter('A',this.value)">
+          <div class="sl-lbl"><span data-i18n="filterA">فلتر (LPF/HPF)</span><span id="fValA">0%</span></div>
+          <input type="range" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('A',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="speedA">السرعة (BPM)</span><span id="sValA">100%</span></div>
-          <input type="range" min="0.75" max="1.25" step="0.01" value="1" oninput="setSpeed('A',this.value)">
+          <input type="range" id="speedSliderA" min="0.75" max="1.25" step="0.005" value="1" oninput="setSpeed('A',this.value)">
         </div>
       </div>
     </div>
 
-    <!-- DECK B + MIXER B -->
+    <!-- DECK B + SLIDER MIXER B -->
     <div class="deck-card b">
       <div class="deck-head">
         <strong>DECK B</strong>
+        <span class="bpm-pill" id="bpmB">-- BPM</span>
         <input type="file" id="fileB" accept="*/*" hidden onchange="handleFileInput('B', this)">
-        <button class="load-btn" data-i18n="loadB" onclick="triggerFilePick('B')">+ أغنية B</button>
+        <button class="load-btn" data-i18n="loadB" onclick="triggerFilePick('B')">+ B</button>
       </div>
-      <div class="track-box">
-        <div class="track-name" id="nameB" data-i18n="pickTrack">اختر أغنية من موبايلك</div>
-        <div class="track-status" id="statusB"></div>
-        <div class="times"><span id="curB">00:00</span><span id="durB">00:00</span></div>
-        <canvas class="wave-canvas" id="waveB" height="48"></canvas>
-        <input type="range" class="seek-bar" id="seekB" min="0" max="1000" step="1" value="0" oninput="scrubTrack('B', this.value)">
-      </div>
-      <div class="jog-wrap">
+      <div class="vu-wrap"><div class="vu-fill" id="vuB"></div></div>
+      <div style="font-size:9px; color:var(--muted); min-height:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="statusB"></div>
+
+      <div class="jog-row">
         <div class="jog" id="jogB"><div class="jog-mark"></div><div class="jog-lbl">SCRATCH<br>B</div></div>
-      </div>
-      <button class="btn-play" id="playB" onclick="togglePlay('B')">تشغيل</button>
-      <div class="grid-2">
-        <button class="btn-cue" onclick="cueStop('B')">CUE</button>
-        <button id="loopBtnB" onclick="toggleLoop4('B')">LOOP 4s</button>
+        <div class="side-ctrls">
+          <button class="sync-btn" onclick="syncBpm('B')">SYNC B</button>
+          <button class="btn-cue" onclick="cueStop('B')">CUE</button>
+          <button id="loopBtnB" onclick="toggleLoop4('B')">LOOP 4s</button>
+        </div>
       </div>
 
-      <!-- MIXER & EQ B RIGHT UNDER DECK B -->
+      <!-- 4 Hot Cues B -->
+      <div class="hotcues-grid">
+        <button class="hc-btn" id="hcB0" onclick="triggerHotCue('B',0)">CUE 1</button>
+        <button class="hc-btn" id="hcB1" onclick="triggerHotCue('B',1)">CUE 2</button>
+        <button class="hc-btn" id="hcB2" onclick="triggerHotCue('B',2)">CUE 3</button>
+        <button class="hc-btn" id="hcB3" onclick="triggerHotCue('B',3)">CUE 4</button>
+      </div>
+
+      <button class="btn-play" id="playB" onclick="togglePlay('B')">تشغيل</button>
+
+      <!-- INLINE SLIDER MIXER B -->
       <div class="inline-mixer">
         <div class="inline-mixer-title" data-i18n="mixHeadB">🎚️ الصوت والمكسر B</div>
         <div class="sl-grp">
@@ -463,12 +572,12 @@
           <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','low',this.value)">
         </div>
         <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="filterB">فلتر (Filter)</span><span id="fValB">20k</span></div>
-          <input type="range" min="220" max="20000" step="100" value="20000" oninput="setFilter('B',this.value)">
+          <div class="sl-lbl"><span data-i18n="filterB">فلتر (LPF/HPF)</span><span id="fValB">0%</span></div>
+          <input type="range" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('B',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="speedB">السرعة (BPM)</span><span id="sValB">100%</span></div>
-          <input type="range" min="0.75" max="1.25" step="0.01" value="1" oninput="setSpeed('B',this.value)">
+          <input type="range" id="speedSliderB" min="0.75" max="1.25" step="0.005" value="1" oninput="setSpeed('B',this.value)">
         </div>
       </div>
     </div>
@@ -489,11 +598,11 @@
   </div>
 </div>
 
-<!-- PAGE 2: EFFECTS, NUDGE & LIVE DJ PADS -->
+<!-- PAGE 2: EFFECTS, HOT CUE CLEAR, SKIP & LIVE DJ PADS -->
 <div id="tab-fx" class="section">
   <div class="decks-grid">
     <div class="deck-card a">
-      <div class="deck-head"><strong>FX & SKIP A</strong></div>
+      <div class="deck-head"><strong>FX & CUES A</strong></div>
       <div class="grid-2">
         <button id="echoBtnA" onclick="toggleEcho('A')">Echo A</button>
         <button id="flangeBtnA" onclick="toggleFlanger('A')">Flanger A</button>
@@ -502,10 +611,11 @@
         <button onclick="nudge('A',-5)">⏪ -5s</button>
         <button onclick="nudge('A',5)">+5s ⏩</button>
       </div>
+      <button data-i18n="clearCuesA" onclick="clearHotCues('A')" style="border-color:#ef4444; color:#fca5a5;">مسح نقاط Hot Cues A</button>
     </div>
 
     <div class="deck-card b">
-      <div class="deck-head"><strong>FX & SKIP B</strong></div>
+      <div class="deck-head"><strong>FX & CUES B</strong></div>
       <div class="grid-2">
         <button id="echoBtnB" onclick="toggleEcho('B')">Echo B</button>
         <button id="flangeBtnB" onclick="toggleFlanger('B')">Flanger B</button>
@@ -514,6 +624,7 @@
         <button onclick="nudge('B',-5)">⏪ -5s</button>
         <button onclick="nudge('B',5)">+5s ⏩</button>
       </div>
+      <button data-i18n="clearCuesB" onclick="clearHotCues('B')" style="border-color:#ef4444; color:#fca5a5;">مسح نقاط Hot Cues B</button>
     </div>
   </div>
 
@@ -559,13 +670,16 @@
   let isUnlocked = false;
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
+  let waitingSw = null;
 
   const I18N = {
     AR: {
       toggleBtn: 'English',
       guideBtn: '📖 الدليل',
-      guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج',
+      guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج v2',
       guideClose: 'إغلاق ✕',
+      updateMsg: '🚀 يتوفر تحديث جديد للتطبيق!',
+      updateNow: 'تحديث الآن',
       devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
       lockDesc: 'هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:',
       devIdLabel: 'كود بصمة الموبايل (Device ID)',
@@ -576,17 +690,17 @@
       skinClub: 'الثيم: كلوب برو',
       skinLounge: 'الثيم: كافيه لاونج',
       skinBattle: 'الثيم: باتل سكراتش',
-      recStart: '● تسجيل',
-      recStop: '■ إيقاف',
+      recStart: '● تسجيل WAV',
+      recStop: '■ حفظ WAV',
       installBtn: '📲 تثبيت كتطبيق',
       tabDecks: '🎛️ الدمج والمكسر',
       tabFx: '⚡ المؤثرات واللوبس',
       tabPlaylist: '🎵 الألبوم والمكتبة',
-      loadA: '+ أغنية A',
-      loadB: '+ أغنية B',
+      loadA: '+ A',
+      loadB: '+ B',
       pickTrack: 'اختر أغنية من موبايلك',
-      analyzing: 'جاري قراءة الموجة الحقيقية...',
-      loadedReady: 'الموجة والـ Scratch جاهزين',
+      analyzing: 'جاري تحليل الموجة والـ BPM...',
+      loadedReady: 'جاهز للدمج والـ SYNC',
       loadFailed: 'تعذر قراءة الملف من الموبايل',
       play: 'تشغيل',
       pause: 'إيقاف',
@@ -598,14 +712,16 @@
       highA: 'عالي (High)',
       midA: 'متوسط (Mid)',
       lowA: 'بيز (Low)',
-      filterA: 'فلتر (Filter)',
+      filterA: 'فلتر (LPF/HPF)',
       speedA: 'السرعة (BPM)',
       gainB: 'الصوت (Gain)',
       highB: 'عالي (High)',
       midB: 'متوسط (Mid)',
       lowB: 'بيز (Low)',
-      filterB: 'فلتر (Filter)',
+      filterB: 'فلتر (LPF/HPF)',
       speedB: 'السرعة (BPM)',
+      clearCuesA: 'مسح نقاط Hot Cues A',
+      clearCuesB: 'مسح نقاط Hot Cues B',
       sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
       beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين)',
       beatsHint: 'حمّل أي تراك تكنو أو أر جي هاوس أو أنيما بضغطة واحدة على Deck A أو Deck B:',
@@ -617,9 +733,11 @@
     EN: {
       toggleBtn: 'العربية',
       guideBtn: '📖 Guide',
-      guideTitle: '📖 App User Guide & Pro Mixing Tips',
+      guideTitle: '📖 App User Guide & Pro Mixing v2',
       guideClose: 'Close ✕',
-      devBadge: 'By Islam Tarek | 01019631902',
+      updateMsg: '🚀 New app update available!',
+      updateNow: 'Update Now',
+      devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
       lockDesc: 'This version is hardware-locked to your phone. Send your Device ID to Islam Tarek (01019631902) to receive your personal Activation Key:',
       devIdLabel: 'Mobile Device ID',
       copyId: 'Copy ID',
@@ -629,17 +747,17 @@
       skinClub: 'Theme: Club Pro',
       skinLounge: 'Theme: Cafe Lounge',
       skinBattle: 'Theme: Battle Scratch',
-      recStart: '● Record',
-      recStop: '■ Stop',
+      recStart: '● Rec WAV',
+      recStop: '■ Save WAV',
       installBtn: '📲 Install App',
       tabDecks: '🎛️ Decks & Mixer',
       tabFx: '⚡ FX & Skip',
       tabPlaylist: '🎵 Album & Library',
-      loadA: '+ Track A',
-      loadB: '+ Track B',
+      loadA: '+ A',
+      loadB: '+ B',
       pickTrack: 'Choose song from phone',
-      analyzing: 'Reading real audio waveform...',
-      loadedReady: 'Waveform & Vinyl Scratch ready',
+      analyzing: 'Analyzing Waveform & BPM...',
+      loadedReady: 'Ready for Mix & SYNC',
       loadFailed: 'Could not read file from phone',
       play: 'PLAY',
       pause: 'PAUSE',
@@ -651,14 +769,16 @@
       highA: 'High EQ',
       midA: 'Mid EQ',
       lowA: 'Low Bass',
-      filterA: 'Filter',
-      speedA: 'Tempo',
+      filterA: 'Filter (LPF/HPF)',
+      speedA: 'Tempo (BPM)',
       gainB: 'Gain',
       highB: 'High EQ',
       midB: 'Mid EQ',
       lowB: 'Low Bass',
-      filterB: 'Filter',
-      speedB: 'Tempo',
+      filterB: 'Filter (LPF/HPF)',
+      speedB: 'Tempo (BPM)',
+      clearCuesA: 'Clear Hot Cues A',
+      clearCuesB: 'Clear Hot Cues B',
       sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
       beatsTitle: 'Offline Techno, RG House & Anyma Library',
       beatsHint: 'Load any Techno, RG House Techno, or Anyma track with one tap onto Deck A or Deck B:',
@@ -675,62 +795,26 @@
     if (lang === 'AR') {
       box.innerHTML = `
         <div class="guide-sec">
-          <h4>1️⃣ الصفحة الأولى: الدمج والمكسر معاً (Decks & Mixer)</h4>
+          <h4>1️⃣ الموجتين المتوازيتين + Auto-BPM + SYNC</h4>
           <ul>
-            <li><strong>الأسطوانتين A و B + المكسر تحت كل واحدة:</strong> دلوقتي بتشوف الموجة الملونة للأغنيتين وبتظبط الصوت (Gain)، البيز (Low)، الوسط (Mid)، العالي (High)، الفلتر (Filter)، والسرعة (Tempo) في نفس الشاشة ومن غير تنقل.</li>
-            <li><strong>قرص Vinyl Scratch:</strong> المس البكرة وحرّكها يمين (تقديم بالصوت الحقيقي) أو شمال (ترجيع صوت الفينيل الحقيقي "جي جي جي" عكس الاتجاه) زي الميكسرات العالمية.</li>
-            <li><strong>CUE و LOOP 4s:</strong> زرار CUE يرجّعك لبداية التراك فوراً، و LOOP 4s يكرر 4 ثواني باستمرار للتشويق.</li>
-            <li><strong>الكروس فيدر والانتقال الناعم A / B:</strong> شريط الدمج بين الأسطوانتين؛ وزراري <em>انتقال ناعم A / B</em> ينقلوا الصوت تدريجياً خلال 2.5 ثانية.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>2️⃣ الصفحة الثانية: المؤثرات واللوبس (FX & Skip)</h4>
-          <ul>
-            <li><strong>Echo و Flanger:</strong> مؤثرات صدى وتموج صوتي مستقلة لكل أسطوانة.</li>
-            <li><strong>-5s / +5s:</strong> تقديم وتأخير سريع 5 ثواني.</li>
-            <li><strong>Live DJ Pads:</strong> أزرار مؤثرات فورية (Air Horn, Siren, Bass Drop, Laser) تشتغل فوق المزيكا في أي لحظة.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>3️⃣ الصفحة الثالثة: الألبوم والمكتبة + الشريط العلوي</h4>
-          <ul>
-            <li><strong>مكتبة Techno & RG House & Anyma:</strong> تراكات جاهزة أوفلاين تتحمل بضغطة واحدة على A أو B.</li>
-            <li><strong>Auto-DJ:</strong> بيشغل التراكات وينقل بين Deck A و Deck B تلقائياً من غير تدخل منك.</li>
-            <li><strong>● تسجيل (Record):</strong> يسجل الميكس الكامل اللي بتعمله بصوت نقي وينزله كملف صوتي على جهازك.</li>
-          </ul>
-        </div>
-        <div class="guide-sec guide-best">
-          <h4>⭐ إيه الأحسن؟ (نصائح لعمل ميكس احترافي)</h4>
-          <ul>
-            <li><strong>أحسن طريقة للانتقال بين أغنيتين:</strong> شغّل الأغنية التانية على سرعة قريبة من الأولى، وطّي <strong>البيز (Low)</strong> للأغنية الجديدة الأول، وبعدين اضغط <strong>انتقال ناعم</strong> وارفع البيز تدريجياً وعينك على الموجتين عشان البيز ما يضربش في بعضه.</li>
-            <li><strong>أحسن استخدام لـ LOOP 4s + Filter:</strong> قبل نهاية الأغنية بـ 10 ثواني، فعّل <strong>LOOP 4s</strong> مع تقليل الـ <strong>Filter</strong> تدريجياً وبعدين اعمل <strong>انتقال ناعم</strong> للأغنية التانية.</li>
-            <li><strong>أحسن وضع للكافيهات والقعدات:</strong> اختار ثيم <strong>كافيه لاونج</strong>، ضيف أغانيك في الألبوم، وفعّل <strong>Auto-DJ: ON</strong>.</li>
+            <li><strong>الموجتين بعرض الشاشة فوق بعض:</strong> بتشوف موجة A وموجة B فوق بعض بالظبط عشان تتابع الدقات بوضوح وتلمس أي مكان للنط فوراً.</li>
+            <li><strong>Auto-BPM & SYNC:</strong> التطبيق بيحسب سرعة أي أغنية تحملها تلقائياً؛ اضغط <strong>SYNC A</strong> أو <strong>SYNC B</strong> لمطابقة سرعة الأغنيتين بضغطة واحدة.</li>
+            <li><strong>4 أزرار Hot Cues (CUE 1..4):</strong> أول ضغطة بتحفظ مكانك في الأغنية وتنور الزرار، وأي ضغطة بعدها بتنط لنفس اللحظة فوراً.</li>
+            <li><strong>فلتر ثنائي (LPF / HPF):</strong> في النص = صوت طبيعي؛ اسحب شمال يكتم العالي، اسحب يمين يكتم البيز قبل الدروب.</li>
+            <li><strong>● تسجيل WAV:</strong> بيسجل الميكس بصيغة WAV عالية الجودة تشتغل على الآيفون والأندرويد مباشرة.</li>
           </ul>
         </div>
       `;
     } else {
       box.innerHTML = `
         <div class="guide-sec">
-          <h4>1️⃣ Screen 1: Decks & Inline Mixer Side by Side</h4>
+          <h4>1️⃣ Parallel Waveforms, Auto-BPM & Hot Cues</h4>
           <ul>
-            <li><strong>Both Decks + Full EQ & Mixer in One View:</strong> Watch both colored waveforms live while adjusting Gain, High, Mid, Low Bass, Filter, and Tempo directly below each deck without switching tabs.</li>
-            <li><strong>Real Vinyl Scratch Wheel:</strong> Touch and drag clockwise (forward speed/pitch scrub) or counter-clockwise (true reverse vinyl scratch audio) just like pro club CDJs.</li>
-            <li><strong>CUE & LOOP 4s:</strong> CUE jumps back to the start; LOOP 4s loops 4 seconds seamlessly for build-ups.</li>
-            <li><strong>Crossfader & Smooth Fade A / B:</strong> Blends audio between Deck A and Deck B with an automatic 2.5-second crossfade option.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>2️⃣ Screen 2: FX & Live Pads</h4>
-          <ul>
-            <li><strong>Echo & Flanger + -5s/+5s:</strong> Dedicated delay, modulation, and quick skip controls for Deck A and B.</li>
-            <li><strong>Live DJ Pads:</strong> Instant Air Horn, DJ Siren, Bass Drop, and Laser Sweep triggers over your live mix.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>3️⃣ Screen 3: Offline Library & Auto-DJ</h4>
-          <ul>
-            <li><strong>Offline Techno, RG House & Anyma Library:</strong> Built-in studio tracks ready to load onto A or B with one tap.</li>
-            <li><strong>Auto-DJ & Record:</strong> Automatically mixes between Deck A and Deck B, or records your live set directly to your device.</li>
+            <li><strong>Full-Width Stacked Waveforms:</strong> View Deck A and B waveforms stacked together for effortless visual mixing.</li>
+            <li><strong>Auto-BPM & SYNC:</strong> Automatically detects track BPM on load; tap <strong>SYNC A</strong> or <strong>SYNC B</strong> to match tempos instantly.</li>
+            <li><strong>4 Hot Cues (CUE 1..4):</strong> Tap once to store a cue point, tap again anytime to jump directly to that beat.</li>
+            <li><strong>Bipolar Filter (LPF / HPF):</strong> Center is neutral; slide left for Low-Pass cut, slide right for High-Pass sweep.</li>
+            <li><strong>WAV Recording:</strong> Exports crystal-clear uncompressed WAV audio compatible with iOS and Android.</li>
           </ul>
         </div>
       `;
@@ -755,7 +839,49 @@
     { id: 'rg_house_peak', ar: 'RG House Techno — Peak Time Drive', en: 'RG House Techno — Peak Time Drive', bpm: 129, style: 'rg_house_peak' }
   ];
 
-  async function extractRealWaveformData(blobOrFile, numBins = 96) {
+  // Fast Auto-BPM Estimator using onset energy autocorrelation
+  function detectBpmFromPcm(pcm, sampleRate) {
+    try {
+      const hop = Math.max(1, Math.floor(sampleRate / 100)); // 100 Hz envelope
+      const maxSamples = Math.min(pcm.length, sampleRate * 45); // analyze first 45s for speed
+      const envLen = Math.floor(maxSamples / hop);
+      if (envLen < 400) return 126;
+
+      const env = new Float32Array(envLen);
+      let prevEnergy = 0;
+      for (let i = 0; i < envLen; i++) {
+        let sum = 0;
+        const base = i * hop;
+        for (let j = 0; j < hop; j += 4) {
+          const s = pcm[base + j];
+          sum += s * s;
+        }
+        const diff = Math.max(0, sum - prevEnergy);
+        env[i] = diff;
+        prevEnergy = sum;
+      }
+
+      let bestBpm = 126;
+      let bestScore = -1;
+      for (let bpm = 85; bpm <= 155; bpm++) {
+        const lag = Math.round((60 / bpm) * 100);
+        let score = 0;
+        for (let i = 0; i < envLen - lag; i++) {
+          score += env[i] * env[i + lag];
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestBpm = bpm;
+        }
+      }
+      return bestBpm;
+    } catch (_) {
+      return 126;
+    }
+  }
+
+  // Decode AudioBuffer + Pre-render static waveform onto OffscreenCanvas for 60fps zero-lag rendering!
+  async function extractRealWaveformData(blobOrFile, deckId, numBins = 140) {
     const arrayBuf = await blobOrFile.arrayBuffer();
     const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
     let audioBuffer;
@@ -781,7 +907,7 @@
       let sampleCount = 0;
       let prev = ch0[start] || 0;
 
-      for (let j = start; j < end; j++) {
+      for (let j = start; j < end; j += 2) {
         const s0 = ch0[j];
         const s = ch1 ? 0.5 * (s0 + ch1[j]) : s0;
         const abs = Math.abs(s);
@@ -807,31 +933,55 @@
       normalizedPeaks[i] = Math.min(1, peaks[i] * normScale);
     }
 
-    const monoPcm = new Float32Array(totalSamples);
-    if (ch1) {
-      for (let i = 0; i < totalSamples; i++) {
-        monoPcm[i] = 0.5 * (ch0[i] + ch1[i]);
-      }
-    } else {
-      monoPcm.set(ch0);
+    // Downsampled mono PCM (~11kHz) for low-RAM, instant Vinyl Scratch & BPM detection
+    const decimate = Math.max(1, Math.floor(audioBuffer.sampleRate / 11025));
+    const scratchLen = Math.floor(totalSamples / decimate);
+    const monoPcm = new Float32Array(scratchLen);
+    for (let i = 0; i < scratchLen; i++) {
+      const srcIdx = i * decimate;
+      monoPcm[i] = ch1 ? 0.5 * (ch0[srcIdx] + ch1[srcIdx]) : ch0[srcIdx];
+    }
+    const scratchSampleRate = audioBuffer.sampleRate / decimate;
+    const detectedBpm = detectBpmFromPcm(monoPcm, scratchSampleRate);
+
+    // Pre-render static waveform cache canvas
+    const offCanvas = document.createElement('canvas');
+    offCanvas.width = 720;
+    offCanvas.height = 76;
+    const octx = offCanvas.getContext('2d');
+    octx.fillStyle = '#060911';
+    octx.fillRect(0, 0, 720, 76);
+    octx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+    octx.beginPath();
+    octx.moveTo(0, 38);
+    octx.lineTo(720, 38);
+    octx.stroke();
+
+    const colW = 720 / numBins;
+    const barW = Math.max(2, colW - 1.4);
+    for (let i = 0; i < numBins; i++) {
+      const x = i * colW + (colW - barW) * 0.5;
+      const amp = normalizedPeaks[i];
+      const bright = brightness[i] || 0;
+      const halfBar = Math.max(2, amp * 33);
+      octx.fillStyle = getRealBinColor(amp, bright, deckId);
+      octx.fillRect(x, 38 - halfBar, barW, halfBar * 2);
     }
 
     return {
       peaks: normalizedPeaks,
       brightness,
+      offCanvas,
+      detectedBpm,
       duration: audioBuffer.duration,
-      sampleRate: audioBuffer.sampleRate,
+      sampleRate: scratchSampleRate,
       monoPcm
     };
   }
 
   function getRealBinColor(amp, bright, deckId) {
-    if (amp < 0.35) {
-      return deckId === 'A' ? '#00b4d8' : '#3b82f6';
-    }
-    if (amp < 0.68) {
-      return bright > 0.48 ? '#eab308' : '#10b981';
-    }
+    if (amp < 0.35) return deckId === 'A' ? '#00b4d8' : '#3b82f6';
+    if (amp < 0.68) return bright > 0.48 ? '#eab308' : '#10b981';
     return bright > 0.52 ? '#ff2a6d' : '#f97316';
   }
 
@@ -840,71 +990,59 @@
     const canvas = document.getElementById('wave' + id);
     if (!canvas) return;
 
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(120, Math.floor(rect.width || canvas.clientWidth || 160));
-    const h = Math.max(36, Math.floor(rect.height || 48));
-
-    if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
+    const w = canvas.clientWidth || 320;
+    const h = canvas.clientHeight || 38;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
     }
 
     const ctx2d = canvas.getContext('2d');
-    ctx2d.save();
-    ctx2d.scale(dpr, dpr);
-
-    ctx2d.fillStyle = '#060911';
-    ctx2d.fillRect(0, 0, w, h);
-
-    ctx2d.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-    ctx2d.lineWidth = 1;
-    ctx2d.beginPath();
-    ctx2d.moveTo(0, h / 2);
-    ctx2d.lineTo(w, h / 2);
-    ctx2d.stroke();
-
-    if (!d.hasTrack || !d.waveData || !d.waveData.peaks || d.waveData.peaks.length === 0) {
-      ctx2d.restore();
+    if (!d.hasTrack || !d.waveData || !d.waveData.offCanvas) {
+      ctx2d.fillStyle = '#060911';
+      ctx2d.fillRect(0, 0, w, h);
       return;
     }
 
-    const { peaks, brightness } = d.waveData;
-    const count = peaks.length;
     const dur = d.audio.duration || d.waveData.duration;
     const prog = (dur && isFinite(dur) && dur > 0)
       ? Math.min(1, Math.max(0, d.audio.currentTime / dur))
       : 0;
+    const cx = prog * w;
 
-    const colW = w / count;
-    const barW = Math.max(1.5, colW - 1.2);
-    const maxHalfH = (h * 0.44);
+    // Fast blitting from cached OffscreenCanvas
+    ctx2d.clearRect(0, 0, w, h);
+    ctx2d.globalAlpha = 0.42;
+    ctx2d.drawImage(d.waveData.offCanvas, 0, 0, w, h);
 
-    for (let i = 0; i < count; i++) {
-      const x = i * colW + (colW - barW) * 0.5;
-      const binPos = (i + 0.5) / count;
-      const amp = peaks[i];
-      const bright = brightness[i] || 0;
-      const halfBar = Math.max(2, amp * maxHalfH);
-      const yTop = (h / 2) - halfBar;
-
-      const baseColor = getRealBinColor(amp, bright, id);
-      ctx2d.fillStyle = baseColor;
-      ctx2d.globalAlpha = binPos <= prog ? 1.0 : 0.42;
-      ctx2d.fillRect(x, yTop, barW, halfBar * 2);
+    if (cx > 0) {
+      ctx2d.save();
+      ctx2d.beginPath();
+      ctx2d.rect(0, 0, cx, h);
+      ctx2d.clip();
+      ctx2d.globalAlpha = 1.0;
+      ctx2d.drawImage(d.waveData.offCanvas, 0, 0, w, h);
+      ctx2d.restore();
     }
 
-    ctx2d.globalAlpha = 1.0;
+    // Draw Hot Cue markers
+    d.hotCues.forEach((cueTime, idx) => {
+      if (cueTime !== null && dur > 0) {
+        const qx = (cueTime / dur) * w;
+        const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899'];
+        ctx2d.fillStyle = colors[idx];
+        ctx2d.fillRect(qx - 1, 0, 2, h);
+      }
+    });
 
-    const cx = prog * w;
+    // Playhead line
+    ctx2d.globalAlpha = 1.0;
     ctx2d.strokeStyle = '#ffffff';
     ctx2d.lineWidth = 2;
     ctx2d.beginPath();
     ctx2d.moveTo(cx, 0);
     ctx2d.lineTo(cx, h);
     ctx2d.stroke();
-
-    ctx2d.restore();
   }
 
   function renderBuiltInBeats() {
@@ -941,7 +1079,7 @@
     });
 
     const recBtn = document.getElementById('recBtn');
-    recBtn.textContent = (mediaRecorder && mediaRecorder.state === 'recording') ? t.recStop : t.recStart;
+    recBtn.textContent = isRecordingWav ? t.recStop : t.recStart;
 
     renderBuiltInBeats();
     renderGuideContent();
@@ -1014,9 +1152,7 @@
     }
   }
 
-  function showInstallTip() {
-    alert(I18N[lang].installTip);
-  }
+  function showInstallTip() { alert(I18N[lang].installTip); }
 
   function changeSkin(cls) {
     document.body.classList.remove('skin-lounge', 'skin-battle');
@@ -1037,10 +1173,16 @@
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let ctx = null;
   let masterGain = null;
-  let destStream = null;
   let cfValue = 0.5;
   let cfAnimId = null;
   let activeMediaDeck = 'A';
+
+  // WAV Recorder Nodes
+  let isRecordingWav = false;
+  let wavRecNode = null;
+  let wavLeftChunks = [];
+  let wavRightChunks = [];
+  let wavTotalSamples = 0;
 
   function ensureAudioReady() {
     if (!AudioCtx) return;
@@ -1048,9 +1190,21 @@
       if (!ctx || ctx.state === 'closed') {
         ctx = new AudioCtx();
         masterGain = ctx.createGain();
-        destStream = ctx.createMediaStreamDestination();
         masterGain.connect(ctx.destination);
-        masterGain.connect(destStream);
+
+        // Setup Stereo WAV Recorder Tap
+        wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
+        wavRecNode.onaudioprocess = (e) => {
+          if (!isRecordingWav) return;
+          const L = e.inputBuffer.getChannelData(0);
+          const R = e.inputBuffer.numberOfChannels > 1 ? e.inputBuffer.getChannelData(1) : L;
+          wavLeftChunks.push(new Float32Array(L));
+          wavRightChunks.push(new Float32Array(R));
+          wavTotalSamples += L.length;
+        };
+        masterGain.connect(wavRecNode);
+        wavRecNode.connect(ctx.destination);
+
         ['A', 'B'].forEach(id => {
           if (decks && decks[id]) decks[id].rebuildGraph();
         });
@@ -1067,8 +1221,6 @@
   let playlistIdx = 0;
   let autoDJ = false;
   let autoTransitionLock = false;
-  let mediaRecorder = null;
-  let chunks = [];
 
   function syncMediaSession(deckId) {
     if (!('mediaSession' in navigator)) return;
@@ -1099,6 +1251,7 @@
     audio.setAttribute('webkit-playsinline', '');
 
     let gain = null, cfGain = null, low = null, mid = null, high = null, filter = null;
+    let analyser = null, analyserBins = null;
     let echoWet = null, flWet = null, lfo = null, connectedAudio = null;
 
     let scratchNode = null;
@@ -1112,8 +1265,24 @@
     let userLow = 0;
     let userMid = 0;
     let userHigh = 0;
-    let userFilter = 20000;
+    let bipolarFilterVal = 0; // -100 to +100
     let userSpeed = 1.0;
+
+    function applyFilterState() {
+      if (!filter) return;
+      if (bipolarFilterVal === 0) {
+        filter.type = 'allpass';
+        filter.frequency.value = 1000;
+      } else if (bipolarFilterVal < 0) {
+        filter.type = 'lowpass';
+        const norm = (100 + bipolarFilterVal) / 100; // 0..1
+        filter.frequency.value = 220 + Math.pow(norm, 2.2) * 19780;
+      } else {
+        filter.type = 'highpass';
+        const norm = bipolarFilterVal / 100; // 0..1
+        filter.frequency.value = 30 + Math.pow(norm, 2.2) * 4500;
+      }
+    }
 
     function rebuildGraph() {
       if (!ctx || !masterGain || ctx.state === 'closed') return;
@@ -1123,11 +1292,14 @@
         const src = ctx.createMediaElementSource(audio);
         gain = ctx.createGain();
         cfGain = ctx.createGain();
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 128;
+        analyserBins = new Uint8Array(analyser.frequencyBinCount);
 
         low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 320;
         mid = ctx.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 1000;
         high = ctx.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 3200;
-        filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 20000;
+        filter = ctx.createBiquadFilter();
 
         const delay = ctx.createDelay(1.0); delay.delayTime.value = 0.32;
         const fb = ctx.createGain(); fb.gain.value = 0.42;
@@ -1163,13 +1335,9 @@
           const srRatio = wave.sampleRate / ctx.sampleRate;
 
           for (let i = 0; i < out.length; i++) {
-            scratchVelocity += (scratchTargetVel - scratchVelocity) * 0.012;
+            scratchVelocity += (scratchTargetVel - scratchVelocity) * 0.015;
             const speedMag = Math.abs(scratchVelocity);
-
-            if (speedMag < 0.02) {
-              out[i] = 0;
-              continue;
-            }
+            if (speedMag < 0.02) { out[i] = 0; continue; }
 
             scratchSamplePos += scratchVelocity * srRatio;
             if (scratchSamplePos < 0) scratchSamplePos = 0;
@@ -1178,12 +1346,10 @@
             const idx0 = Math.floor(scratchSamplePos);
             const frac = scratchSamplePos - idx0;
             const sampleVal = pcm[idx0] + (pcm[idx0 + 1] - pcm[idx0]) * frac;
-
             const vinylGrit = ((Math.sin(scratchSamplePos * 0.17) * 0.03) * Math.min(1.5, speedMag));
             const env = Math.min(1.0, speedMag * 0.85);
             out[i] = (sampleVal * 1.35 + vinylGrit) * env;
           }
-
           scratchTargetVel *= 0.82;
         };
 
@@ -1193,7 +1359,7 @@
 
         src.connect(low); low.connect(mid); mid.connect(high); high.connect(filter);
         filter.connect(gain); filter.connect(delay); filter.connect(flDelay);
-        gain.connect(cfGain); cfGain.connect(masterGain);
+        gain.connect(analyser); analyser.connect(cfGain); cfGain.connect(masterGain);
 
         connectedAudio = audio;
         syncControls();
@@ -1208,10 +1374,18 @@
       if (low) low.gain.value = userLow;
       if (mid) mid.gain.value = userMid;
       if (high) high.gain.value = userHigh;
-      if (filter) filter.frequency.value = userFilter;
+      applyFilterState();
       if (echoWet && d) echoWet.gain.value = d.echoOn ? 0.55 : 0;
       if (flWet && d) flWet.gain.value = d.flOn ? 0.65 : 0;
       audio.playbackRate = userSpeed;
+    }
+
+    function getVuLevel() {
+      if (!analyser || !analyserBins || audio.paused) return 0;
+      analyser.getByteFrequencyData(analyserBins);
+      let sum = 0;
+      for (let i = 0; i < analyserBins.length; i++) sum += analyserBins[i];
+      return Math.min(100, Math.round((sum / analyserBins.length) / 1.8));
     }
 
     function startVinylScratch() {
@@ -1270,6 +1444,10 @@
     const d = {
       id, audio,
       get cfGain() { return cfGain; },
+      get userSpeed() { return userSpeed; },
+      baseBpm: 126,
+      hotCues: [null, null, null, null],
+      getVuLevel,
       rebuildGraph,
       startVinylScratch,
       moveVinylScratch,
@@ -1280,8 +1458,12 @@
         if (band === 'mid') { userMid = v; if (mid) mid.gain.value = v; }
         if (band === 'high') { userHigh = v; if (high) high.gain.value = v; }
       },
-      setUserFilter(v) { userFilter = v; if (filter) filter.frequency.value = v; },
-      setUserSpeed(v) { userSpeed = v; audio.playbackRate = v; },
+      setBipolarFilter(v) { bipolarFilterVal = v; applyFilterState(); },
+      setUserSpeed(v) {
+        userSpeed = v;
+        audio.playbackRate = v;
+        updateBpmBadge(id);
+      },
       setEcho(on) { d.echoOn = on; if (echoWet) echoWet.gain.value = on ? 0.55 : 0; },
       setFlanger(on) { d.flOn = on; if (flWet) flWet.gain.value = on ? 0.65 : 0; },
       echoOn: false, flOn: false,
@@ -1321,11 +1503,49 @@
     return d;
   }
 
-  function scrubTrack(id, val) {
+  function updateBpmBadge(id) {
     const d = decks[id];
-    if (!d.hasTrack || !d.audio.duration || !isFinite(d.audio.duration)) return;
-    const ratio = Math.min(1, Math.max(0, parseFloat(val) / 1000));
-    d.audio.currentTime = ratio * d.audio.duration;
+    const el = document.getElementById('bpm' + id);
+    if (!d.hasTrack) { el.textContent = '-- BPM'; return; }
+    const liveBpm = (d.baseBpm * d.userSpeed).toFixed(1);
+    el.textContent = `${liveBpm} BPM`;
+  }
+
+  function syncBpm(id) {
+    const otherId = id === 'A' ? 'B' : 'A';
+    const d = decks[id];
+    const other = decks[otherId];
+    if (!d.hasTrack || !other.hasTrack || !d.baseBpm || !other.baseBpm) return;
+    const targetBpm = other.baseBpm * other.userSpeed;
+    const newRate = Math.min(1.25, Math.max(0.75, targetBpm / d.baseBpm));
+    document.getElementById('speedSlider' + id).value = newRate;
+    setSpeed(id, newRate);
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
+  }
+
+  function triggerHotCue(id, idx) {
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    const btn = document.getElementById(`hc${id}${idx}`);
+    if (d.hotCues[idx] === null) {
+      d.hotCues[idx] = d.audio.currentTime;
+      btn.classList.add('set-' + (idx + 1));
+      btn.textContent = fmt(d.hotCues[idx]);
+    } else {
+      d.audio.currentTime = d.hotCues[idx];
+    }
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
+    drawRealWaveform(id);
+  }
+
+  function clearHotCues(id) {
+    const d = decks[id];
+    d.hotCues = [null, null, null, null];
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`hc${id}${i}`);
+      btn.className = 'hc-btn';
+      btn.textContent = `CUE ${i + 1}`;
+    }
     drawRealWaveform(id);
   }
 
@@ -1350,7 +1570,6 @@
       const r = c.getBoundingClientRect();
       const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
       d.audio.currentTime = ratio * d.audio.duration;
-      document.getElementById('seek' + d.id).value = Math.round(ratio * 1000);
       drawRealWaveform(d.id);
     };
     c.addEventListener('touchstart', e => { e.preventDefault(); dragging = true; seek(e.touches[0].clientX); }, { passive: false });
@@ -1374,6 +1593,7 @@
       wasPlaying = !d.audio.paused;
       if (wasPlaying) d.audio.pause();
       d.startVinylScratch();
+      try { if (navigator.vibrate) navigator.vibrate(10); } catch (_) {}
     };
 
     const updateScratch = (clientX) => {
@@ -1402,17 +1622,8 @@
       }
     };
 
-    jog.addEventListener('touchstart', e => {
-      e.preventDefault();
-      beginScratch(e.touches[0].clientX);
-    }, { passive: false });
-
-    jog.addEventListener('touchmove', e => {
-      if (!d.scratching) return;
-      e.preventDefault();
-      updateScratch(e.touches[0].clientX);
-    }, { passive: false });
-
+    jog.addEventListener('touchstart', e => { e.preventDefault(); beginScratch(e.touches[0].clientX); }, { passive: false });
+    jog.addEventListener('touchmove', e => { if (!d.scratching) return; e.preventDefault(); updateScratch(e.touches[0].clientX); }, { passive: false });
     jog.addEventListener('touchend', endScratch);
     jog.addEventListener('touchcancel', endScratch);
 
@@ -1438,7 +1649,7 @@
     b.classList.toggle('playing', !paused);
   }
 
-  async function attachTrackSource(d, id, blobOrFile, labelText) {
+  async function attachTrackSource(d, id, blobOrFile, labelText, knownBpm = null) {
     ensureAudioReady();
     d.audio.pause();
     if (d.url) {
@@ -1455,7 +1666,7 @@
     d.hasTrack = true;
     d.waveData = null;
     d.loopOn = false;
-    document.getElementById('seek' + id).value = 0;
+    clearHotCues(id);
     document.getElementById('loopBtn' + id).classList.remove('active');
     document.getElementById('name' + id).textContent = labelText;
     document.getElementById('status' + id).textContent = I18N[lang].analyzing;
@@ -1464,9 +1675,11 @@
     syncMediaSession(id);
 
     try {
-      const wave = await extractRealWaveformData(blobOrFile, 96);
+      const wave = await extractRealWaveformData(blobOrFile, id, 140);
       if (d.url === nextUrl) {
         d.waveData = wave;
+        d.baseBpm = knownBpm || wave.detectedBpm || 126;
+        updateBpmBadge(id);
         if (wave.duration && isFinite(wave.duration)) {
           document.getElementById('dur' + id).textContent = fmt(wave.duration);
         }
@@ -1485,7 +1698,7 @@
     const d = decks[id];
     const statusEl = document.getElementById('status' + id);
     try {
-      attachTrackSource(d, id, file, file.name);
+      attachTrackSource(d, id, file, file.name, null);
     } catch (_) {
       statusEl.textContent = I18N[lang].loadFailed;
     }
@@ -1560,27 +1773,34 @@
       samples[i] = Math.max(-0.95, Math.min(0.95, val));
     }
 
-    const buffer = new ArrayBuffer(44 + total * 2);
+    return encodeWavBuffer(samples, samples, sr);
+  }
+
+  function encodeWavBuffer(leftSamples, rightSamples, sampleRate) {
+    const len = leftSamples.length;
+    const buffer = new ArrayBuffer(44 + len * 4);
     const view = new DataView(buffer);
     const writeStr = (off, s) => { for (let k = 0; k < s.length; k++) view.setUint8(off + k, s.charCodeAt(k)); };
     writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + total * 2, true);
+    view.setUint32(4, 36 + len * 4, true);
     writeStr(8, 'WAVE');
     writeStr(12, 'fmt ');
     view.setUint32(16, 16, true);
     view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sr, true);
-    view.setUint32(28, sr * 2, true);
-    view.setUint16(32, 2, true);
+    view.setUint16(22, 2, true); // Stereo
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 4, true);
+    view.setUint16(32, 4, true);
     view.setUint16(34, 16, true);
     writeStr(36, 'data');
-    view.setUint32(40, total * 2, true);
+    view.setUint32(40, len * 4, true);
     let offset = 44;
-    for (let i = 0; i < total; i++, offset += 2) {
-      view.setInt16(offset, samples[i] * 32767, true);
+    for (let i = 0; i < len; i++, offset += 4) {
+      const l = Math.max(-1, Math.min(1, leftSamples[i]));
+      const r = Math.max(-1, Math.min(1, rightSamples[i]));
+      view.setInt16(offset, l * 32767, true);
+      view.setInt16(offset + 2, r * 32767, true);
     }
-
     return new Blob([buffer], { type: 'audio/wav' });
   }
 
@@ -1589,7 +1809,7 @@
     const beat = BUILTIN_BEATS[beatIdx];
     const wavBlob = generateStudioBeatWav(beat);
     const d = decks[deckId];
-    attachTrackSource(d, deckId, wavBlob, `${lang === 'AR' ? beat.ar : beat.en} (${beat.bpm} BPM)`);
+    attachTrackSource(d, deckId, wavBlob, `${lang === 'AR' ? beat.ar : beat.en}`, beat.bpm);
     d.loopOn = keepLoop;
     d.loopStart = 0;
     document.getElementById('loopBtn' + deckId).classList.toggle('active', keepLoop);
@@ -1628,7 +1848,6 @@
     d.audio.pause();
     d.wasPlayingBeforeBg = false;
     d.audio.currentTime = 0;
-    document.getElementById('seek' + id).value = 0;
     drawRealWaveform(id);
   }
 
@@ -1662,7 +1881,12 @@
 
   function setGain(id, v) { decks[id].setUserGain(parseFloat(v)); document.getElementById('gVal' + id).textContent = Math.round(v * 100) + '%'; }
   function setEQ(id, band, v) { decks[id].setUserEQ(band, parseFloat(v)); document.getElementById(band[0] + 'Val' + id).textContent = v + 'dB'; }
-  function setFilter(id, v) { const n = parseFloat(v); decks[id].setUserFilter(n); document.getElementById('fVal' + id).textContent = n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n; }
+  function setBipolarFilter(id, v) {
+    const n = parseInt(v, 10);
+    decks[id].setBipolarFilter(n);
+    const lbl = n === 0 ? '0%' : (n < 0 ? `LPF ${Math.abs(n)}%` : `HPF ${n}%`);
+    document.getElementById('fVal' + id).textContent = lbl;
+  }
   function setSpeed(id, v) { const n = parseFloat(v); decks[id].setUserSpeed(n); document.getElementById('sVal' + id).textContent = Math.round(n * 100) + '%'; }
 
   function applyCrossfaderGains(v) {
@@ -1755,9 +1979,7 @@
     }
 
     if (playlist.length > 0) {
-      if (!decks.A.hasTrack) {
-        loadTrack('A', playlist[0]);
-      }
+      if (!decks.A.hasTrack) loadTrack('A', playlist[0]);
       if (playlist.length >= 2 && !decks.B.hasTrack) {
         loadTrack('B', playlist[1]);
         playlistIdx = 1;
@@ -1802,9 +2024,7 @@
     }
 
     setTimeout(() => {
-      if (decks[next].audio.paused) {
-        togglePlay(next);
-      }
+      if (decks[next].audio.paused) togglePlay(next);
       autoTransition(next === 'A' ? 0 : 1, 2500, () => {
         decks[finished].audio.pause();
         decks[finished].audio.currentTime = 0;
@@ -1835,24 +2055,37 @@
   function toggleRecord() {
     ensureAudioReady();
     const b = document.getElementById('recBtn');
-    if (!destStream) return;
-    if (!mediaRecorder || mediaRecorder.state === 'inactive') {
-      chunks = [];
-      mediaRecorder = new MediaRecorder(destStream.stream);
-      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-      mediaRecorder.onstop = () => {
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
-        a.download = 'Islam_Tarek_Mobile_Mix_' + Date.now() + '.webm';
-        a.click();
-      };
-      mediaRecorder.start();
+    if (!ctx) return;
+
+    if (!isRecordingWav) {
+      wavLeftChunks = [];
+      wavRightChunks = [];
+      wavTotalSamples = 0;
+      isRecordingWav = true;
       b.textContent = I18N[lang].recStop;
       b.classList.add('rec-active');
     } else {
-      mediaRecorder.stop();
+      isRecordingWav = false;
       b.textContent = I18N[lang].recStart;
       b.classList.remove('rec-active');
+
+      if (wavTotalSamples > 0) {
+        const leftMerged = new Float32Array(wavTotalSamples);
+        const rightMerged = new Float32Array(wavTotalSamples);
+        let pos = 0;
+        for (let i = 0; i < wavLeftChunks.length; i++) {
+          leftMerged.set(wavLeftChunks[i], pos);
+          rightMerged.set(wavRightChunks[i], pos);
+          pos += wavLeftChunks[i].length;
+        }
+        const wavBlob = encodeWavBuffer(leftMerged, rightMerged, ctx.sampleRate);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(wavBlob);
+        a.download = 'Islam_Tarek_Mix_' + Date.now() + '.wav';
+        a.click();
+        wavLeftChunks = [];
+        wavRightChunks = [];
+      }
     }
   }
 
@@ -1867,26 +2100,11 @@
       ['A', 'B'].forEach(id => {
         const d = decks[id];
         d.rebuildGraph();
-        if (d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused) {
-          d.audio.play().catch(() => {});
-        }
+        if (d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused) d.audio.play().catch(() => {});
         updatePlayBtn(id);
         drawRealWaveform(id);
       });
     }
-  });
-
-  window.addEventListener('focus', () => {
-    ensureAudioReady();
-    ['A', 'B'].forEach(id => {
-      const d = decks[id];
-      d.rebuildGraph();
-      if (d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused) {
-        d.audio.play().catch(() => {});
-      }
-      updatePlayBtn(id);
-      drawRealWaveform(id);
-    });
   });
 
   window.addEventListener('resize', () => {
@@ -1903,9 +2121,8 @@
       const dur = d.audio.duration;
       document.getElementById('cur' + id).textContent = fmt(d.audio.currentTime);
       document.getElementById('dur' + id).textContent = fmt(dur);
-      if (d.hasTrack && dur && isFinite(dur) && dur > 0) {
-        document.getElementById('seek' + id).value = Math.min(1000, Math.max(0, Math.round((d.audio.currentTime / dur) * 1000)));
-      }
+      document.getElementById('vu' + id).style.width = d.getVuLevel() + '%';
+
       if (!d.audio.paused && !d.scratching) {
         d.angle = (d.angle + 120 * d.audio.playbackRate * dt) % 360;
         document.getElementById('jog' + id).style.transform = `rotate(${d.angle}deg)`;
@@ -1915,17 +2132,49 @@
         if (autoDJ && !autoTransitionLock && !d.loopOn && dur && isFinite(dur) && dur > 8 && (dur - d.audio.currentTime) <= 5) {
           handleAutoNext(id);
         }
-      }
-      if (d.hasTrack && d.waveData) {
-        drawRealWaveform(id);
+        if (d.hasTrack && d.waveData) {
+          drawRealWaveform(id);
+        }
       }
     });
     requestAnimationFrame(loop);
   }
 
+  // Auto-Update Service Worker Handler
+  function applySwUpdate() {
+    if (waitingSw) {
+      waitingSw.postMessage({ type: 'SKIP_WAITING' });
+    } else {
+      window.location.reload(true);
+    }
+  }
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then(reg => {
+        if (reg.waiting) {
+          waitingSw = reg.waiting;
+          document.getElementById('updateBanner').style.display = 'flex';
+        }
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingSw = newWorker;
+              document.getElementById('updateBanner').style.display = 'flex';
+            }
+          });
+        });
+      }).catch(() => {});
+
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
     });
   }
 

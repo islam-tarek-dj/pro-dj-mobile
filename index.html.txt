@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#07090f">
+<title>Islam Tarek Pro DJ Mobile | إسلام طارق | 01019631902</title>
+<style>
+  :root {
+    --bg: #07090f;
+    --panel: #111624;
+    --panel-2: #0a0e18;
+    --border: #232d45;
+    --deck-a: #00e5ff;
+    --deck-b: #ff2a6d;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+
+  body.skin-lounge {
+    --bg: #0c0e12; --panel: #151921; --panel-2: #101319;
+    --deck-a: #38bdf8; --deck-b: #fb923c; --accent: #a78bfa;
+  }
+  body.skin-battle {
+    --bg: #08050a; --panel: #140c1a; --panel-2: #0d0712;
+    --deck-a: #00ffcc; --deck-b: #ff0055; --accent: #ffe600;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  body {
+    margin: 0;
+    padding: env(safe-area-inset-top, 8px) 10px 85px;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Hardware Lock Screen */
+  #lockScreen {
+    position: fixed; inset: 0; z-index: 9999;
+    background: radial-gradient(circle at top, #172038 0%, #05070c 85%);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .lock-card {
+    width: 100%; max-width: 420px; background: var(--panel);
+    border: 1px solid var(--border); border-top: 3px solid var(--accent);
+    border-radius: 16px; padding: 20px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.85);
+  }
+  .lock-card h2 {
+    margin: 0 0 6px; font-size: 19px;
+    background: linear-gradient(90deg, var(--deck-a), #ffffff, var(--deck-b));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .dev-badge {
+    display: inline-block; font-size: 11px; color: var(--accent);
+    border: 1px solid rgba(245,158,11,0.45); background: rgba(245,158,11,0.08);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 700;
+  }
+  .device-id-box {
+    background: #060911; border: 1px dashed #00e5ff; border-radius: 10px;
+    padding: 10px; margin-bottom: 12px; display: flex;
+    justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .device-id-code {
+    font-family: monospace; font-size: 13.5px; font-weight: 800;
+    color: #00e5ff; direction: ltr; user-select: text;
+  }
+  .field input {
+    width: 100%; padding: 11px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--panel-2); color: #fff; font-size: 14px; font-family: monospace;
+    text-align: center; direction: ltr; user-select: text; margin-bottom: 10px;
+  }
+  .btn-unlock {
+    width: 100%; padding: 12px; border-radius: 9px; border: none;
+    background: linear-gradient(90deg, var(--deck-a), #38bdf8);
+    color: #041018; font-weight: 800; font-size: 14px;
+  }
+
+  /* Top Header */
+  header {
+    background: var(--panel); border: 1px solid var(--border);
+    border-top: 3px solid var(--accent); border-radius: 12px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .head-top { display: flex; justify-content: space-between; align-items: center; }
+  .head-top h1 {
+    margin: 0; font-size: 14px; font-weight: 800;
+    background: linear-gradient(90deg, var(--deck-a), #fff, var(--deck-b));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .sig { font-size: 10px; color: var(--accent); font-weight: 700; }
+  .head-actions { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+  .head-actions button, .head-actions select {
+    background: #182033; color: var(--text); border: 1px solid var(--border);
+    padding: 6px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+  button.active { background: var(--accent); color: #090b10; border-color: var(--accent); }
+  button.rec-active { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+  /* Tabs */
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tab-btn {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 10px 4px; border-radius: 10px; font-weight: 800; font-size: 12px;
+  }
+  .tab-btn.active { background: var(--deck-a); color: #041018; border-color: var(--deck-a); }
+
+  .section { display: none; flex-direction: column; gap: 9px; }
+  .section.active { display: flex; }
+
+  /* Decks Grid */
+  .decks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; direction: ltr; }
+  .deck-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 9px; display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  }
+  .deck-card.a { border-top: 3px solid var(--deck-a); }
+  .deck-card.b { border-top: 3px solid var(--deck-b); }
+
+  .deck-head { display: flex; justify-content: space-between; align-items: center; }
+  .deck-head strong { font-size: 13px; }
+  .a .deck-head strong { color: var(--deck-a); }
+  .b .deck-head strong { color: var(--deck-b); }
+
+  .load-btn {
+    background: #1b253b; border: 1px solid #324369; color: #fff;
+    padding: 5px 8px; border-radius: 7px; font-size: 10.5px; font-weight: 800;
+  }
+
+  .track-box {
+    background: var(--panel-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .track-name {
+    font-size: 11px; font-weight: 700; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; direction: auto;
+  }
+  .times { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-family: monospace; }
+  canvas.wave {
+    width: 100%; height: 42px; background: #03050a;
+    border-radius: 6px; display: block; touch-action: none;
+  }
+
+  /* Touch Jog */
+  .jog-wrap { display: flex; justify-content: center; padding: 2px 0; }
+  .jog {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: repeating-radial-gradient(circle, rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 2px, transparent 2px, transparent 6px),
+                radial-gradient(circle, #1e293b 22%, #090d16 26%, #111827 72%, #040609 100%);
+    border: 2.5px solid var(--deck-a); position: relative;
+    display: flex; align-items: center; justify-content: center; touch-action: none;
+  }
+  .b .jog { border-color: var(--deck-b); }
+  .jog-mark { position: absolute; top: 5px; width: 4px; height: 22%; background: #fff; border-radius: 2px; }
+  .jog-lbl { font-size: 8.5px; font-weight: 800; color: var(--muted); text-align: center; }
+
+  button {
+    border: 1px solid #2a3655; background: #182033; color: #fff;
+    padding: 9px 6px; border-radius: 9px; font-weight: 800; font-size: 11.5px;
+  }
+  button:active { transform: scale(0.97); filter: brightness(1.2); }
+  .btn-play { background: var(--success); border-color: var(--success); color: #04130d; font-size: 12.5px; }
+  .btn-play.playing { background: var(--accent); border-color: var(--accent); color: #120d02; }
+  .btn-cue { background: rgba(245,158,11,0.18); border-color: var(--accent); color: #fbbf24; }
+  .fx-on { background: #3b82f6 !important; border-color: #60a5fa !important; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .grid-2 button { padding: 7px 4px; font-size: 10.5px; }
+
+  /* Crossfader Box */
+  .box {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px; direction: ltr;
+  }
+  .cf-head { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; margin-bottom: 6px; }
+  .cf-ratio { font-size: 10.5px; color: var(--accent); background: #070a12; padding: 2px 8px; border-radius: 6px; font-family: monospace; }
+  input[type=range] { width: 100%; height: 32px; accent-color: var(--deck-a); touch-action: none; margin: 0; direction: ltr; }
+  #cf { accent-color: #ffffff; }
+  .b-range { accent-color: var(--deck-b) !important; }
+
+  .sl-grp { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+  .sl-lbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+
+  .sfx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; direction: rtl; }
+  .sfx-btn { background: linear-gradient(135deg, #1b2640, #0e1424); border-color: #3b82f6; padding: 13px 6px; }
+
+  .pl-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 12px; direction: rtl;
+  }
+  .pl-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-acts { display: flex; gap: 5px; flex-shrink: 0; direction: ltr; }
+  .pl-acts button { padding: 6px 9px; font-size: 10.5px; }
+</style>
+</head>
+<body>
+
+<!-- HARDWARE-LOCKED ACTIVATION SCREEN -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <h2>PRO DJ MOBILE STUDIO</h2>
+    <div class="dev-badge">By Islam Tarek | إسلام طارق | 01019631902</div>
+    <p id="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
+      هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
+    </p>
+    <div class="device-id-box">
+      <div style="text-align:start;">
+        <div style="font-size:10px; color:#94a3b8;">كود بصمة الموبايل (Device ID)</div>
+        <div class="device-id-code" id="deviceIdDisplay">...</div>
+      </div>
+      <button id="copyIdBtn" onclick="copyDeviceId()" style="border-color:#00e5ff; color:#00e5ff; padding:7px 11px;">نسخ الكود</button>
+    </div>
+    <div class="field">
+      <input type="text" id="activationKeyInput" placeholder="PRO-XXXX-XXXX-XXXX">
+    </div>
+    <button class="btn-unlock" id="unlockBtn" onclick="verifyActivation()">تفعيل وفتح الاستوديو</button>
+    <div id="lockError" style="color:#f87171; font-size:12px; margin-top:8px; min-height:16px;"></div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="head-top">
+    <div>
+      <h1>PRO DJ MOBILE STUDIO</h1>
+      <div class="sig">By Islam Tarek | إسلام طارق | 01019631902</div>
+    </div>
+    <button id="langBtn" onclick="toggleLang()" style="padding:5px 10px;">English</button>
+  </div>
+  <div class="head-actions">
+    <select onchange="changeSkin(this.value)">
+      <option value="">Theme: Club Pro</option>
+      <option value="skin-lounge">Theme: Cafe Lounge</option>
+      <option value="skin-battle">Theme: Battle Scratch</option>
+    </select>
+    <button id="autoDjBtn" onclick="toggleAutoDJ()">Auto-DJ: OFF</button>
+    <button id="recBtn" onclick="toggleRecord()">● تسجيل</button>
+    <button onclick="showInstallTip()" style="border-color:#10b981; color:#6ee7b7;">📲 تثبيت كتطبيق</button>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('decks', this)">🎛️ الدمج والأسطوانات</button>
+  <button class="tab-btn" onclick="switchTab('mixer', this)">🎚️ المكسر والصوت</button>
+  <button class="tab-btn" onclick="switchTab('playlist', this)">🎵 الألبوم والمؤثرات</button>
+</div>
+
+<!-- TAB 1: DECKS -->
+<div id="tab-decks" class="section active">
+  <div class="decks-grid">
+    <!-- DECK A -->
+    <div class="deck-card a">
+      <div class="deck-head">
+        <strong>DECK A</strong>
+        <input type="file" id="fileA" accept="audio/*" hidden onchange="loadTrack('A', this.files[0])">
+        <button class="load-btn" id="loadBtnA" onclick="document.getElementById('fileA').click()">+ أغنية A</button>
+      </div>
+      <div class="track-box">
+        <div class="track-name" id="nameA">اختر أغنية من موبايلك</div>
+        <div class="times"><span id="curA">00:00</span><span id="durA">00:00</span></div>
+        <canvas class="wave" id="waveA" width="320" height="42"></canvas>
+      </div>
+      <div class="jog-wrap">
+        <div class="jog" id="jogA"><div class="jog-mark"></div><div class="jog-lbl">SCRATCH<br>A</div></div>
+      </div>
+      <button class="btn-play" id="playA" onclick="togglePlay('A')">تشغيل</button>
+      <div class="grid-2">
+        <button class="btn-cue" onclick="cueStop('A')">CUE</button>
+        <button id="loopBtnA" onclick="toggleLoop4('A')">LOOP 4s</button>
+      </div>
+      <div class="grid-2">
+        <button onclick="nudge('A',-5)">-5s</button>
+        <button onclick="nudge('A',5)">+5s</button>
+      </div>
+      <div class="grid-2">
+        <button id="echoBtnA" onclick="toggleEcho('A')">Echo</button>
+        <button id="flangeBtnA" onclick="toggleFlanger('A')">Flanger</button>
+      </div>
+    </div>
+
+    <!-- DECK B -->
+    <div class="deck-card b">
+      <div class="deck-head">
+        <strong>DECK B</strong>
+        <input type="file" id="fileB" accept="audio/*" hidden onchange="loadTrack('B', this.files[0])">
+        <button class="load-btn" id="loadBtnB" onclick="document.getElementById('fileB').click()">+ أغنية B</button>
+      </div>
+      <div class="track-box">
+        <div class="track-name" id="nameB">اختر أغنية من موبايلك</div>
+        <div class="times"><span id="curB">00:00</span><span id="durB">00:00</span></div>
+        <canvas class="wave" id="waveB" width="320" height="42"></canvas>
+      </div>
+      <div class="jog-wrap">
+        <div class="jog" id="jogB"><div class="jog-mark"></div><div class="jog-lbl">SCRATCH<br>B</div></div>
+      </div>
+      <button class="btn-play" id="playB" onclick="togglePlay('B')">تشغيل</button>
+      <div class="grid-2">
+        <button class="btn-cue" onclick="cueStop('B')">CUE</button>
+        <button id="loopBtnB" onclick="toggleLoop4('B')">LOOP 4s</button>
+      </div>
+      <div class="grid-2">
+        <button onclick="nudge('B',-5)">-5s</button>
+        <button onclick="nudge('B',5)">+5s</button>
+      </div>
+      <div class="grid-2">
+        <button id="echoBtnB" onclick="toggleEcho('B')">Echo</button>
+        <button id="flangeBtnB" onclick="toggleFlanger('B')">Flanger</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CROSSFADER -->
+  <div class="box">
+    <div class="cf-head">
+      <span style="color:var(--deck-a)">◀ DECK A</span>
+      <span class="cf-ratio" id="cfLabel">A 50% | B 50%</span>
+      <span style="color:var(--deck-b)">DECK B ▶</span>
+    </div>
+    <input type="range" id="cf" dir="ltr" min="0" max="1" step="0.01" value="0.5" oninput="updateCrossfader(this.value)">
+    <div class="grid-2" style="margin-top:8px;">
+      <button onclick="autoTransition(0)">◀ انتقال ناعم A</button>
+      <button onclick="autoTransition(1)">انتقال ناعم B ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: MIXER -->
+<div id="tab-mixer" class="section">
+  <div class="decks-grid">
+    <div class="deck-card a">
+      <div class="deck-head"><strong>MIXER A</strong></div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>GAIN A</span><span id="gValA">100%</span></div>
+        <input type="range" min="0" max="1.5" step="0.05" value="1" oninput="setGain('A',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>HIGH A</span><span id="hValA">0dB</span></div>
+        <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','high',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>MID A</span><span id="mValA">0dB</span></div>
+        <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','mid',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>LOW A (Bass)</span><span id="lValA">0dB</span></div>
+        <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','low',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>FILTER A</span><span id="fValA">20kHz</span></div>
+        <input type="range" min="220" max="20000" step="100" value="20000" oninput="setFilter('A',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>SPEED A</span><span id="sValA">100%</span></div>
+        <input type="range" min="0.75" max="1.25" step="0.01" value="1" oninput="setSpeed('A',this.value)">
+      </div>
+    </div>
+
+    <div class="deck-card b">
+      <div class="deck-head"><strong>MIXER B</strong></div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>GAIN B</span><span id="gValB">100%</span></div>
+        <input class="b-range" type="range" min="0" max="1.5" step="0.05" value="1" oninput="setGain('B',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>HIGH B</span><span id="hValB">0dB</span></div>
+        <input class="b-range" type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','high',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>MID B</span><span id="mValB">0dB</span></div>
+        <input class="b-range" type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','mid',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>LOW B (Bass)</span><span id="lValB">0dB</span></div>
+        <input class="b-range" type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','low',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>FILTER B</span><span id="fValB">20kHz</span></div>
+        <input class="b-range" type="range" min="220" max="20000" step="100" value="20000" oninput="setFilter('B',this.value)">
+      </div>
+      <div class="sl-grp">
+        <div class="sl-lbl"><span>SPEED B</span><span id="sValB">100%</span></div>
+        <input class="b-range" type="range" min="0.75" max="1.25" step="0.01" value="1" oninput="setSpeed('B',this.value)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: PLAYLIST & SFX -->
+<div id="tab-playlist" class="section">
+  <div class="box">
+    <div style="font-size:12px; font-weight:800; text-align:center; margin-bottom:8px; color:#cbd5e1;">مؤثرات الدي جي الحية (Live FX)</div>
+    <div class="sfx-grid">
+      <button class="sfx-btn" onclick="playSFX('horn')">🎺 Air Horn</button>
+      <button class="sfx-btn" onclick="playSFX('siren')">🚨 DJ Siren</button>
+      <button class="sfx-btn" onclick="playSFX('drop')">💥 Bass Drop</button>
+      <button class="sfx-btn" onclick="playSFX('laser')">⚡ Laser Sweep</button>
+    </div>
+  </div>
+
+  <div class="box" style="direction:rtl;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="font-size:12.5px;">ألبوم الأغاني (Auto-DJ)</strong>
+      <div>
+        <input type="file" id="albumInput" accept="audio/*" multiple hidden onchange="addAlbum(this.files)">
+        <button onclick="document.getElementById('albumInput').click()" style="border-color:#00e5ff; color:#00e5ff; padding:6px 10px; font-size:11px;">+ إضافة أغاني</button>
+      </div>
+    </div>
+    <div id="playlistBox" style="max-height:260px; overflow-y:auto;">
+      <div style="color:var(--muted); font-size:11.5px; text-align:center; padding:12px;">أضف أغاني من موبايلك لتشغيلها تلقائياً على Deck A و B.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
+  let isUnlocked = false;
+  let lang = 'AR';
+  let currentDeviceId = '';
+
+  // ================= HARDWARE FINGERPRINT LOCK (MOBILE) =================
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  async function computeMobileDeviceId() {
+    let saltSeed = localStorage.getItem('itdj_mobile_seed');
+    if (!saltSeed) {
+      saltSeed = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('itdj_mobile_seed', saltSeed);
+    }
+    const raw = [
+      navigator.platform || 'MOB',
+      navigator.hardwareConcurrency || 4,
+      screen.width + 'x' + screen.height,
+      Intl.DateTimeFormat().resolvedOptions().timeZone || 'TZ',
+      saltSeed
+    ].join('|');
+    const hex = await sha256Hex(raw);
+    return `ITDJ-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+  }
+
+  async function computeExpectedKey(devId) {
+    const hex = await sha256Hex(`${devId.trim().toUpperCase()}::${SECRET_SALT}`);
+    return `PRO-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
+  }
+
+  async function initLock() {
+    currentDeviceId = await computeMobileDeviceId();
+    document.getElementById('deviceIdDisplay').textContent = currentDeviceId;
+    const saved = localStorage.getItem('islam_dj_mob_key');
+    if (saved) {
+      const expected = await computeExpectedKey(currentDeviceId);
+      if (saved.trim().toUpperCase() === expected) {
+        isUnlocked = true;
+        document.getElementById('lockScreen').style.display = 'none';
+      }
+    }
+  }
+
+  function copyDeviceId() {
+    navigator.clipboard.writeText(currentDeviceId);
+    const b = document.getElementById('copyIdBtn');
+    b.textContent = lang === 'AR' ? 'تم النسخ ✓' : 'Copied ✓';
+    setTimeout(() => { b.textContent = lang === 'AR' ? 'نسخ الكود' : 'Copy ID'; }, 1800);
+  }
+
+  async function verifyActivation() {
+    const entered = document.getElementById('activationKeyInput').value.trim().toUpperCase();
+    const expected = await computeExpectedKey(currentDeviceId);
+    if (entered === expected) {
+      localStorage.setItem('islam_dj_mob_key', entered);
+      isUnlocked = true;
+      document.getElementById('lockScreen').style.display = 'none';
+      if (ctx.state === 'suspended') ctx.resume();
+    } else {
+      document.getElementById('lockError').textContent =
+        lang === 'AR'
+          ? 'مفتاح التفعيل غير صحيح! تواصل مع إسلام طارق (01019631902).'
+          : 'Invalid Activation Key! Contact Islam Tarek (01019631902).';
+    }
+  }
+
+  function showInstallTip() {
+    alert(lang === 'AR'
+      ? 'لتثبيت البرنامج كتطبيق أوفلاين على موبايلك:\n• في الآيفون (Safari): اضغط زر المشاركة (Share) بالأسفل ثم "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).\n• في الأندرويد (Chrome): اضغط الثلاث نقاط بالأعلى ثم "تثبيت التطبيق" (Install App).'
+      : 'To install as an offline app:\n• iPhone (Safari): Tap Share -> Add to Home Screen.\n• Android (Chrome): Tap Menu (⋮) -> Install App.');
+  }
+
+  function changeSkin(cls) {
+    document.body.classList.remove('skin-lounge', 'skin-battle');
+    if (cls) document.body.classList.add(cls);
+  }
+
+  function toggleLang() {
+    lang = lang === 'AR' ? 'EN' : 'AR';
+    document.documentElement.lang = lang.toLowerCase();
+    document.documentElement.dir = lang === 'AR' ? 'rtl' : 'ltr';
+    document.getElementById('langBtn').textContent = lang === 'AR' ? 'English' : 'العربية';
+    document.getElementById('loadBtnA').textContent = lang === 'AR' ? '+ أغنية A' : '+ Track A';
+    document.getElementById('loadBtnB').textContent = lang === 'AR' ? '+ أغنية B' : '+ Track B';
+    ['A', 'B'].forEach(updatePlayBtn);
+  }
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ================= MOBILE AUDIO ENGINE =================
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AudioCtx();
+  const masterGain = ctx.createGain();
+  const destStream = ctx.createMediaStreamDestination();
+  masterGain.connect(ctx.destination);
+  masterGain.connect(destStream);
+
+  const decks = { A: createDeck('A'), B: createDeck('B') };
+  let playlist = [];
+  let playlistIdx = 0;
+  let autoDJ = false;
+  let mediaRecorder = null;
+  let chunks = [];
+
+  function createDeck(id) {
+    const audio = new Audio();
+    audio.preload = 'auto';
+    const src = ctx.createMediaElementSource(audio);
+    const gain = ctx.createGain();
+    const cfGain = ctx.createGain();
+
+    const low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 320;
+    const mid = ctx.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 1000;
+    const high = ctx.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 3200;
+    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 20000;
+
+    const delay = ctx.createDelay(1.0); delay.delayTime.value = 0.32;
+    const fb = ctx.createGain(); fb.gain.value = 0.42;
+    const echoWet = ctx.createGain(); echoWet.gain.value = 0;
+    delay.connect(fb); fb.connect(delay); delay.connect(echoWet); echoWet.connect(gain);
+
+    const flDelay = ctx.createDelay(0.05); flDelay.delayTime.value = 0.005;
+    const lfo = ctx.createOscillator(); lfo.frequency.value = 0.4;
+    const depth = ctx.createGain(); depth.gain.value = 0.003;
+    lfo.connect(depth); depth.connect(flDelay.delayTime); lfo.start();
+    const flWet = ctx.createGain(); flWet.gain.value = 0;
+    flDelay.connect(flWet); flWet.connect(gain);
+
+    src.connect(low); low.connect(mid); mid.connect(high); high.connect(filter);
+    filter.connect(gain); filter.connect(delay); filter.connect(flDelay);
+    gain.connect(cfGain); cfGain.connect(masterGain);
+
+    const d = {
+      id, audio, gain, cfGain, low, mid, high, filter,
+      echoWet, flWet, echoOn: false, flOn: false,
+      loopOn: false, loopStart: 0, angle: 0,
+      hasTrack: false, peaks: null, url: null, scratching: false
+    };
+
+    audio.addEventListener('play', () => updatePlayBtn(id));
+    audio.addEventListener('pause', () => updatePlayBtn(id));
+    audio.addEventListener('ended', () => {
+      d.loopOn = false;
+      document.getElementById('loopBtn' + id).classList.remove('active');
+      updatePlayBtn(id);
+      if (autoDJ && playlist.length > 0) handleAutoNext(id);
+    });
+
+    setupWaveTouch(d);
+    setupJogTouch(d);
+    return d;
+  }
+
+  function setupWaveTouch(d) {
+    const c = document.getElementById('wave' + d.id);
+    const seek = (clientX) => {
+      if (!d.hasTrack || !d.audio.duration) return;
+      const r = c.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+      d.audio.currentTime = ratio * d.audio.duration;
+      drawWave(d.id);
+    };
+    c.addEventListener('touchstart', e => { e.preventDefault(); seek(e.touches[0].clientX); }, { passive: false });
+    c.addEventListener('touchmove', e => { e.preventDefault(); seek(e.touches[0].clientX); }, { passive: false });
+    c.addEventListener('click', e => seek(e.clientX));
+  }
+
+  function setupJogTouch(d) {
+    const jog = document.getElementById('jog' + d.id);
+    let lastX = 0, wasPlaying = false;
+    jog.addEventListener('touchstart', e => {
+      if (!d.hasTrack) return;
+      e.preventDefault();
+      d.scratching = true;
+      lastX = e.touches[0].clientX;
+      wasPlaying = !d.audio.paused;
+      if (wasPlaying) d.audio.pause();
+    }, { passive: false });
+    jog.addEventListener('touchmove', e => {
+      if (!d.scratching || !d.hasTrack) return;
+      e.preventDefault();
+      const x = e.touches[0].clientX;
+      const dx = x - lastX;
+      lastX = x;
+      d.angle = (d.angle + dx * 2) % 360;
+      jog.style.transform = `rotate(${d.angle}deg)`;
+      const maxT = isFinite(d.audio.duration) ? d.audio.duration : Infinity;
+      d.audio.currentTime = Math.min(maxT, Math.max(0, d.audio.currentTime + dx * 0.025));
+      drawWave(d.id);
+    }, { passive: false });
+    jog.addEventListener('touchend', () => {
+      if (!d.scratching) return;
+      d.scratching = false;
+      if (wasPlaying) d.audio.play();
+    });
+  }
+
+  function updatePlayBtn(id) {
+    const b = document.getElementById('play' + id);
+    const paused = decks[id].audio.paused;
+    b.textContent = paused ? (lang === 'AR' ? 'تشغيل' : 'PLAY') : (lang === 'AR' ? 'إيقاف' : 'PAUSE');
+    b.classList.toggle('playing', !paused);
+  }
+
+  async function loadTrack(id, file) {
+    if (!file) return;
+    if (ctx.state === 'suspended') await ctx.resume();
+    const d = decks[id];
+    if (d.url) URL.revokeObjectURL(d.url);
+    d.url = URL.createObjectURL(file);
+    d.audio.pause();
+    d.audio.src = d.url;
+    d.audio.currentTime = 0;
+    d.hasTrack = true;
+    d.loopOn = false;
+    document.getElementById('loopBtn' + id).classList.remove('active');
+    document.getElementById('name' + id).textContent = file.name;
+    updatePlayBtn(id);
+
+    try {
+      const buf = await file.arrayBuffer();
+      const decoded = await ctx.decodeAudioData(buf.slice(0));
+      const ch = decoded.getChannelData(0);
+      const count = 110;
+      const block = Math.max(1, Math.floor(ch.length / count));
+      const peaks = [];
+      for (let i = 0; i < count; i++) {
+        let max = 0;
+        for (let j = i * block; j < Math.min(ch.length, (i + 1) * block); j++) {
+          const v = Math.abs(ch[j]);
+          if (v > max) max = v;
+        }
+        peaks.push(max);
+      }
+      d.peaks = peaks;
+    } catch { d.peaks = null; }
+    drawWave(id);
+  }
+
+  function drawWave(id) {
+    const d = decks[id];
+    const c = document.getElementById('wave' + id);
+    const g = c.getContext('2d');
+    const w = c.width, h = c.height;
+    const color = id === 'A' ? '#00e5ff' : '#ff2a6d';
+    const dim = id === 'A' ? 'rgba(0,229,255,0.25)' : 'rgba(255,42,109,0.25)';
+    const dur = d.audio.duration || 0;
+    const prog = dur > 0 ? Math.min(1, Math.max(0, d.audio.currentTime / dur)) : 0;
+
+    g.clearRect(0, 0, w, h);
+    if (d.peaks) {
+      const bw = w / d.peaks.length;
+      for (let i = 0; i < d.peaks.length; i++) {
+        const bh = Math.max(3, d.peaks[i] * (h - 4));
+        g.fillStyle = (i / d.peaks.length) <= prog ? color : dim;
+        g.fillRect(i * bw, (h - bh) / 2, Math.max(1.8, bw - 0.8), bh);
+      }
+    }
+    if (d.hasTrack) {
+      g.strokeStyle = '#fff'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(prog * w, 0); g.lineTo(prog * w, h); g.stroke();
+    }
+  }
+
+  async function togglePlay(id) {
+    if (ctx.state === 'suspended') await ctx.resume();
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    if (d.audio.paused) await d.audio.play();
+    else d.audio.pause();
+  }
+
+  function cueStop(id) {
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    d.audio.pause();
+    d.audio.currentTime = 0;
+    drawWave(id);
+  }
+
+  function toggleLoop4(id) {
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    d.loopOn = !d.loopOn;
+    if (d.loopOn) d.loopStart = d.audio.currentTime;
+    document.getElementById('loopBtn' + id).classList.toggle('active', d.loopOn);
+  }
+
+  function nudge(id, sec) {
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    const maxT = isFinite(d.audio.duration) ? d.audio.duration : Infinity;
+    d.audio.currentTime = Math.min(maxT, Math.max(0, d.audio.currentTime + sec));
+    drawWave(id);
+  }
+
+  function toggleEcho(id) {
+    const d = decks[id];
+    d.echoOn = !d.echoOn;
+    d.echoWet.gain.value = d.echoOn ? 0.55 : 0;
+    document.getElementById('echoBtn' + id).classList.toggle('fx-on', d.echoOn);
+  }
+
+  function toggleFlanger(id) {
+    const d = decks[id];
+    d.flOn = !d.flOn;
+    d.flWet.gain.value = d.flOn ? 0.65 : 0;
+    document.getElementById('flangeBtn' + id).classList.toggle('fx-on', d.flOn);
+  }
+
+  function setGain(id, v) { decks[id].gain.gain.value = parseFloat(v); document.getElementById('gVal' + id).textContent = Math.round(v * 100) + '%'; }
+  function setEQ(id, band, v) { decks[id][band].gain.value = parseFloat(v); document.getElementById(band[0] + 'Val' + id).textContent = v + 'dB'; }
+  function setFilter(id, v) { const n = parseFloat(v); decks[id].filter.frequency.value = n; document.getElementById('fVal' + id).textContent = n >= 1000 ? (n / 1000).toFixed(1) + 'k' : n; }
+  function setSpeed(id, v) { const n = parseFloat(v); decks[id].audio.playbackRate = n; document.getElementById('sVal' + id).textContent = Math.round(n * 100) + '%'; }
+
+  function updateCrossfader(val) {
+    const v = parseFloat(val);
+    document.getElementById('cf').value = v;
+    const pB = Math.round(v * 100);
+    document.getElementById('cfLabel').textContent = `A ${100 - pB}% | B ${pB}%`;
+    decks.A.cfGain.gain.value = Math.cos(v * 0.5 * Math.PI);
+    decks.B.cfGain.gain.value = Math.cos((1 - v) * 0.5 * Math.PI);
+  }
+  updateCrossfader(0.5);
+
+  function autoTransition(target) {
+    const start = parseFloat(document.getElementById('cf').value);
+    let step = 0;
+    const t = setInterval(() => {
+      step++;
+      updateCrossfader(start + ((target - start) * (step / 35)));
+      if (step >= 35) clearInterval(t);
+    }, 75);
+  }
+
+  function addAlbum(files) {
+    for (const f of files) playlist.push(f);
+    const box = document.getElementById('playlistBox');
+    box.innerHTML = '';
+    playlist.forEach((f, idx) => {
+      const row = document.createElement('div');
+      row.className = 'pl-row';
+      row.innerHTML = `<span>${idx + 1}. ${f.name}</span>
+        <div class="pl-acts">
+          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadFromPl('A',${idx})">A</button>
+          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadFromPl('B',${idx})">B</button>
+        </div>`;
+      box.appendChild(row);
+    });
+  }
+
+  function loadFromPl(deck, idx) { playlistIdx = idx; loadTrack(deck, playlist[idx]); }
+
+  function toggleAutoDJ() {
+    autoDJ = !autoDJ;
+    const b = document.getElementById('autoDjBtn');
+    b.textContent = 'Auto-DJ: ' + (autoDJ ? 'ON' : 'OFF');
+    b.classList.toggle('active', autoDJ);
+    if (autoDJ && playlist.length >= 2) {
+      loadTrack('A', playlist[0]);
+      loadTrack('B', playlist[1]);
+      playlistIdx = 1;
+      updateCrossfader(0);
+      togglePlay('A');
+    }
+  }
+
+  function handleAutoNext(finished) {
+    const next = finished === 'A' ? 'B' : 'A';
+    autoTransition(next === 'A' ? 0 : 1);
+    togglePlay(next);
+    playlistIdx = (playlistIdx + 1) % playlist.length;
+    loadTrack(finished, playlist[playlistIdx]);
+  }
+
+  function playSFX(type) {
+    if (ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.connect(g); g.connect(masterGain);
+    const now = ctx.currentTime;
+    if (type === 'horn') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(440, now); g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.6); osc.start(now); osc.stop(now + 0.6); }
+    else if (type === 'siren') { osc.type = 'triangle'; osc.frequency.setValueAtTime(600, now); osc.frequency.linearRampToValueAtTime(1200, now + 0.4); osc.frequency.linearRampToValueAtTime(600, now + 0.8); g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.85); osc.start(now); osc.stop(now + 0.85); }
+    else if (type === 'drop') { osc.type = 'sine'; osc.frequency.setValueAtTime(160, now); osc.frequency.exponentialRampToValueAtTime(32, now + 0.9); g.gain.setValueAtTime(0.55, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.95); osc.start(now); osc.stop(now + 0.95); }
+    else if (type === 'laser') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(1800, now); osc.frequency.exponentialRampToValueAtTime(120, now + 0.35); g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.36); osc.start(now); osc.stop(now + 0.36); }
+  }
+
+  function toggleRecord() {
+    const b = document.getElementById('recBtn');
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+      chunks = [];
+      mediaRecorder = new MediaRecorder(destStream.stream);
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' }));
+        a.download = 'Islam_Tarek_Mobile_Mix_' + Date.now() + '.webm';
+        a.click();
+      };
+      mediaRecorder.start();
+      b.textContent = '■ إيقاف';
+      b.classList.add('rec-active');
+    } else {
+      mediaRecorder.stop();
+      b.textContent = '● تسجيل';
+      b.classList.remove('rec-active');
+    }
+  }
+
+  function fmt(s) {
+    if (!s || !isFinite(s)) return '00:00';
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  }
+
+  let lastT = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.1, (now - lastT) / 1000);
+    lastT = now;
+    ['A', 'B'].forEach(id => {
+      const d = decks[id];
+      document.getElementById('cur' + id).textContent = fmt(d.audio.currentTime);
+      document.getElementById('dur' + id).textContent = fmt(d.audio.duration);
+      if (!d.audio.paused && !d.scratching) {
+        d.angle = (d.angle + 120 * d.audio.playbackRate * dt) % 360;
+        document.getElementById('jog' + id).style.transform = `rotate(${d.angle}deg)`;
+        if (d.loopOn && d.audio.currentTime >= d.loopStart + 4) d.audio.currentTime = d.loopStart;
+        drawWave(id);
+      }
+    });
+    requestAnimationFrame(loop);
+  }
+
+  // ================= INLINE OFFLINE PWA SERVICE WORKER =================
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const swCode = `
+      const CACHE = 'islam-tarek-dj-mob-v1';
+      self.addEventListener('install', e => {
+        e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+        self.skipWaiting();
+      });
+      self.addEventListener('fetch', e => {
+        e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+      });
+    `;
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+  }
+
+  initLock();
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'islam-tarek-prodj-v1';
+const CACHE_NAME = 'islam-tarek-pro-dj-v2.3';
 const ASSETS = [
   './',
   './index.html',

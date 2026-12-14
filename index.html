@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2.6 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v2.7 | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -181,13 +181,24 @@
   }
   .sig { font-size: 9.5px; color: var(--accent); font-weight: 700; }
   .top-btns { display: flex; gap: 5px; align-items: center; }
-  .head-actions { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+  .head-actions { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; align-items: center; }
   .head-actions button, .head-actions select {
     background: #182033; color: var(--text); border: 1px solid var(--border);
     padding: 5px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
   }
   button.active { background: var(--accent); color: #090b10; border-color: var(--accent); }
   button.rec-active { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+  #licenseBadge {
+    font-size: 10px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid #10b981;
+    color: #6ee7b7;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
 
   .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
   .tab-btn {
@@ -369,10 +380,10 @@
 
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2.6</h2>
+    <h2>PRO DJ MOBILE STUDIO v2.7</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
-      هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:
+      هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو التفعيل الشهري:
     </p>
     <div class="device-id-box">
       <div style="text-align:start;">
@@ -381,7 +392,7 @@
       </div>
       <button id="copyIdBtn" data-i18n="copyId" onclick="copyDeviceId()" style="border-color:#00e5ff; color:#00e5ff; padding:7px 11px;">نسخ الكود</button>
     </div>
-    <input type="text" class="key-input" id="activationKeyInput" placeholder="PRO-XXXX-XXXX-XXXX">
+    <input type="text" class="key-input" id="activationKeyInput" placeholder="PRO7-XXXX-XXXX">
     <button class="btn-unlock" data-i18n="unlockBtn" onclick="verifyActivation()">تفعيل وفتح الاستوديو</button>
     <div id="lockError" style="color:#f87171; font-size:12px; margin-top:8px; min-height:16px;"></div>
   </div>
@@ -404,7 +415,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2.6</h1>
+      <h1>PRO DJ MOBILE STUDIO v2.7</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -413,6 +424,7 @@
     </div>
   </div>
   <div class="head-actions">
+    <span id="licenseBadge"></span>
     <select id="skinSelect" onchange="changeSkin(this.value)">
       <option value="" data-i18n="skinClub">الثيم: كلوب برو</option>
       <option value="skin-lounge" data-i18n="skinLounge">الثيم: كافيه لاونج</option>
@@ -668,11 +680,13 @@
 
 <script>
   const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
+  const MAX_TIME_KEY = 'itdj_max_seen_ts';
   let isUnlocked = false;
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
   let waitingSw = null;
   let onlineTrackList = [];
+  let currentLicenseStatus = null;
 
   const I18N = {
     AR: {
@@ -683,12 +697,13 @@
       updateMsg: '🚀 يتوفر تحديث جديد للتطبيق!',
       updateNow: 'تحديث الآن',
       devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
-      lockDesc: 'هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على مفتاح التفعيل الخاص بموبايلك:',
+      lockDesc: 'هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو التفعيل الشهري:',
       devIdLabel: 'كود بصمة الموبايل (Device ID)',
       copyId: 'نسخ الكود',
       copied: 'تم النسخ ✓',
       unlockBtn: 'تفعيل وفتح الاستوديو',
       lockErr: 'مفتاح التفعيل غير صحيح! تواصل مع إسلام طارق (01019631902).',
+      trialExpired: '⏳ انتهت مدة الـ 7 أيام التجريبية! تواصل مع إسلام طارق (01019631902) لتفعيل الاشتراك الشهري.',
       skinClub: 'الثيم: كلوب برو',
       skinLounge: 'الثيم: كافيه لاونج',
       skinBattle: 'الثيم: باتل سكراتش',
@@ -743,12 +758,13 @@
       updateMsg: '🚀 New app update available!',
       updateNow: 'Update Now',
       devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
-      lockDesc: 'This version is hardware-locked to your phone. Send your Device ID to Islam Tarek (01019631902) to receive your personal Activation Key:',
+      lockDesc: 'This version is hardware-locked to your phone. Send your Device ID to Islam Tarek (01019631902) for a 7-day trial or monthly activation key:',
       devIdLabel: 'Mobile Device ID',
       copyId: 'Copy ID',
       copied: 'Copied ✓',
       unlockBtn: 'Activate & Open Studio',
       lockErr: 'Invalid Activation Key! Contact Islam Tarek (01019631902).',
+      trialExpired: '⏳ Your 7-day trial has expired! Contact Islam Tarek (01019631902) to activate the monthly plan.',
       skinClub: 'Theme: Club Pro',
       skinLounge: 'Theme: Cafe Lounge',
       skinBattle: 'Theme: Battle Scratch',
@@ -970,7 +986,6 @@
     ensureAudioReady();
     const d = decks[deckId];
 
-    // Switch to Decks tab first so user never sees lag
     switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
 
     d.audio.pause();
@@ -984,7 +999,6 @@
     d.baseBpm = 128;
     updateBpmBadge(deckId);
 
-    // Enable CORS so Web Audio EQ (Gain, High, Mid, Low, Filter, Echo, Flanger) works on Audius!
     d.corsMode = Boolean(item.supportsCors);
     if (d.corsMode) {
       d.audio.crossOrigin = 'anonymous';
@@ -996,7 +1010,6 @@
     d.audio.src = item.streamUrl;
     d.audio.load();
 
-    // Connect Web Audio graph right away if CORS is supported
     if (d.corsMode) {
       d.rebuildGraph();
     }
@@ -1010,7 +1023,6 @@
         document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
         updatePlayBtn(deckId);
       }).catch(() => {
-        // Fallback: if CORS blocked a specific redirect, retry without CORS so audio still plays
         if (d.corsMode) {
           d.corsMode = false;
           d.audio.removeAttribute('crossorigin');
@@ -1277,6 +1289,7 @@
     const recBtn = document.getElementById('recBtn');
     recBtn.textContent = isRecordingWav ? t.recStop : t.recStart;
 
+    if (currentLicenseStatus) updateLicenseBadge(currentLicenseStatus);
     renderBuiltInBeats();
     renderGuideContent();
     ['A', 'B'].forEach(updatePlayBtn);
@@ -1315,15 +1328,77 @@
     return `PRO-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
   }
 
+  function recordCurrentTime() {
+    const now = Date.now();
+    const prevMax = parseInt(localStorage.getItem(MAX_TIME_KEY) || '0', 10);
+    if (now > prevMax) {
+      localStorage.setItem(MAX_TIME_KEY, String(now));
+    }
+    return Math.max(now, prevMax);
+  }
+
+  async function validateTokenOrLegacy(devId, rawToken) {
+    const clean = rawToken.trim().toUpperCase();
+    if (!clean) return { valid: false };
+
+    const legacyExpected = await computeExpectedKey(devId);
+    if (clean === legacyExpected) {
+      return { valid: true, days: 0, exp: 0 };
+    }
+
+    const parts = clean.split('-');
+    if (parts.length !== 3) return { valid: false };
+
+    const [planTag, expHex, sig] = parts;
+    const expectedFullSig = await sha256Hex(`${devId.trim().toUpperCase()}::${planTag}::${expHex}::${SECRET_SALT}`);
+    if (sig !== expectedFullSig.slice(0, 12)) {
+      return { valid: false };
+    }
+
+    if (planTag === 'PROLIFE' || expHex === '0') {
+      return { valid: true, days: 0, exp: 0 };
+    }
+
+    const expMs = parseInt(expHex, 16);
+    if (!expMs || isNaN(expMs)) return { valid: false };
+
+    const effectiveNow = recordCurrentTime();
+    if (effectiveNow > expMs) {
+      return { valid: false, expired: true };
+    }
+
+    const daysLeft = Math.max(1, Math.ceil((expMs - effectiveNow) / (1000 * 60 * 60 * 24)));
+    return { valid: true, days: daysLeft, exp: expMs };
+  }
+
+  function updateLicenseBadge(status) {
+    currentLicenseStatus = status;
+    const badge = document.getElementById('licenseBadge');
+    if (!badge) return;
+    if (status.exp === 0) {
+      badge.textContent = lang === 'AR' ? 'PRO مدى الحياة ✓' : 'Lifetime PRO ✓';
+    } else {
+      badge.textContent = lang === 'AR'
+        ? `⏳ متبقي ${status.days} يوم`
+        : `⏳ ${status.days}d left`;
+    }
+  }
+
   async function initLock() {
     currentDeviceId = await computeMobileDeviceId();
     document.getElementById('deviceIdDisplay').textContent = currentDeviceId;
+    recordCurrentTime();
+
     const saved = localStorage.getItem('islam_dj_mob_key');
     if (saved) {
-      const expected = await computeExpectedKey(currentDeviceId);
-      if (saved.trim().toUpperCase() === expected) {
+      const check = await validateTokenOrLegacy(currentDeviceId, saved);
+      if (check.valid) {
         isUnlocked = true;
         document.getElementById('lockScreen').style.display = 'none';
+        updateLicenseBadge(check);
+      } else if (check.expired) {
+        localStorage.removeItem('islam_dj_mob_key');
+        document.getElementById('lockError').textContent = I18N[lang].trialExpired;
       }
     }
   }
@@ -1337,16 +1412,36 @@
 
   async function verifyActivation() {
     const entered = document.getElementById('activationKeyInput').value.trim().toUpperCase();
-    const expected = await computeExpectedKey(currentDeviceId);
-    if (entered === expected) {
+    const check = await validateTokenOrLegacy(currentDeviceId, entered);
+    if (check.valid) {
       localStorage.setItem('islam_dj_mob_key', entered);
       isUnlocked = true;
       document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('lockError').textContent = '';
+      updateLicenseBadge(check);
       ensureAudioReady();
+    } else if (check.expired) {
+      document.getElementById('lockError').textContent = I18N[lang].trialExpired;
     } else {
       document.getElementById('lockError').textContent = I18N[lang].lockErr;
     }
   }
+
+  setInterval(async () => {
+    if (!isUnlocked) return;
+    const saved = localStorage.getItem('islam_dj_mob_key');
+    if (!saved) return;
+    const check = await validateTokenOrLegacy(currentDeviceId, saved);
+    if (!check.valid) {
+      isUnlocked = false;
+      localStorage.removeItem('islam_dj_mob_key');
+      ['A', 'B'].forEach(id => { try { decks[id].audio.pause(); } catch (_) {} });
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('lockError').textContent = I18N[lang].trialExpired;
+    } else {
+      updateLicenseBadge(check);
+    }
+  }, 60000);
 
   function showInstallTip() { alert(I18N[lang].installTip); }
 
@@ -1441,7 +1536,6 @@
     let analyser = null, analyserBins = null;
     let echoWet = null, flWet = null, lfo = null, connectedAudio = null;
 
-    // On-demand scratch processor (created only while touching jog wheel to keep phone super fast)
     let scratchNode = null;
     let scratchFilter = null;
     let scratchGain = null;
@@ -2076,7 +2170,6 @@
     if (decks.A.cfGain) decks.A.cfGain.gain.value = gainA;
     if (decks.B.cfGain) decks.B.cfGain.gain.value = gainB;
 
-    // Fallback HTML5 volume only when Web Audio graph is NOT connected (e.g. non-CORS radio stream)
     if (!decks.A.isGraphConnected) decks.A.audio.volume = Math.min(1, gainA);
     else decks.A.audio.volume = 1;
 
@@ -2252,7 +2345,6 @@
       wavRightChunks = [];
       wavTotalSamples = 0;
 
-      // Create recorder node ONLY when recording starts so UI stays super fast
       wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
       wavRecNode.onaudioprocess = (e) => {
         if (!isRecordingWav) return;

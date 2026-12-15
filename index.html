@@ -849,7 +849,7 @@
 
 <div id="tab-playlist" class="section">
   <div class="box">
-    <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent); display:block; margin-bottom:4px;">⚡ مكتبة Audius السريعة (تشغيل فوري + تحكم كامل بالمكسر)</strong>
+    <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent); display:block; margin-bottom:4px;">⚡ مكتبة Audius السريعة (حتى 100 تراك + تحكم كامل بالمكسر)</strong>
     <p data-i18n="onlineLibHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
       اختر تصنيف أو ابحث بالاسم وحمّل على Deck A أو Deck B مع تحكم كامل في الـ High / Mid / Low / Filter:
     </p>
@@ -889,6 +889,134 @@
 </div>
 
 <script>
+  (() => {
+    class DjActiveSessionGuard {
+      constructor(options = {}) {
+        this.audioContext = options.audioContext || null;
+        this.wakeLock = null;
+        this.isActive = true; // شغال تلقائياً مادام التطبيق مفتوح
+        this.started = false;
+        this.heartbeatTimer = null;
+      }
+
+      attachAudioContext(ctxRef) {
+        if (!ctxRef) return;
+        this.audioContext = ctxRef;
+        this.resumeAudio();
+      }
+
+      detectGlobalAudioContext() {
+        if (this.audioContext) return this.audioContext;
+        if (typeof ctx !== 'undefined' && ctx && typeof ctx.resume === 'function') {
+          this.audioContext = ctx;
+          return ctx;
+        }
+        const candidates = [
+          window.ctx,
+          window.audioCtx,
+          window.audioContext,
+          window.djAudioContext,
+          window.mixerAudioContext
+        ];
+        for (const item of candidates) {
+          if (item && typeof item.resume === 'function' && 'state' in item) {
+            this.audioContext = item;
+            return item;
+          }
+        }
+        return null;
+      }
+
+      async keepScreenAwake() {
+        if (!this.isActive) return;
+        if (!('wakeLock' in navigator)) return;
+        if (document.visibilityState !== 'visible') return;
+
+        try {
+          if (this.wakeLock && !this.wakeLock.released) {
+            return;
+          }
+          this.wakeLock = await navigator.wakeLock.request('screen');
+          this.wakeLock.addEventListener('release', () => {
+            this.wakeLock = null;
+            if (this.isActive && document.visibilityState === 'visible') {
+              setTimeout(() => {
+                this.keepScreenAwake();
+              }, 250);
+            }
+          });
+        } catch (_) {}
+      }
+
+      async resumeAudio() {
+        const audioCtxRef = this.detectGlobalAudioContext();
+        if (!audioCtxRef) return;
+        try {
+          if (audioCtxRef.state === 'suspended' || audioCtxRef.state === 'interrupted') {
+            await audioCtxRef.resume();
+          }
+        } catch (_) {}
+      }
+
+      startHeartbeat() {
+        if (this.heartbeatTimer) clearInterval(this.heartbeatTimer);
+        this.heartbeatTimer = setInterval(() => {
+          if (!this.isActive) return;
+          if (document.visibilityState === 'visible') {
+            this.keepScreenAwake();
+            this.resumeAudio();
+          }
+        }, 15000);
+      }
+
+      init() {
+        if (this.started) return;
+        this.started = true;
+
+        this.keepScreenAwake();
+        this.resumeAudio();
+        this.startHeartbeat();
+
+        const wakeAndResume = async () => {
+          if (!this.isActive) return;
+          await this.resumeAudio();
+          await this.keepScreenAwake();
+        };
+
+        window.addEventListener('pointerdown', wakeAndResume, { passive: true });
+        window.addEventListener('touchstart', wakeAndResume, { passive: true });
+        window.addEventListener('click', wakeAndResume, { passive: true });
+        window.addEventListener('keydown', wakeAndResume, { passive: true });
+
+        document.addEventListener('visibilitychange', async () => {
+          if (document.visibilityState === 'visible' && this.isActive) {
+            await wakeAndResume();
+          }
+        });
+
+        window.addEventListener('focus', wakeAndResume);
+        window.addEventListener('pageshow', wakeAndResume);
+      }
+
+      async setSessionActive(active) {
+        this.isActive = Boolean(active);
+        if (this.isActive) {
+          await this.resumeAudio();
+          await this.keepScreenAwake();
+        } else if (this.wakeLock && !this.wakeLock.released) {
+          try {
+            await this.wakeLock.release();
+          } catch (_) {}
+          this.wakeLock = null;
+        }
+      }
+    }
+
+    const djSessionGuard = new DjActiveSessionGuard();
+    djSessionGuard.init();
+    window.djSessionGuard = djSessionGuard;
+  })();
+
   (function safeInitGuard() {
     const allowedHosts = ['islam-tarek-dj.github.io', 'moon-perfumes-eg.github.io', 'localhost', '127.0.0.1'];
     const host = (window.location.hostname || '').toLowerCase();
@@ -1105,7 +1233,7 @@
         return `Plans & Pricing:\n• 7 Days Free Trial\n• 1 Month: 500 EGP\n• 3 Months: 900 EGP\n• Lifetime: 2000 EGP\nPayment via InstaPay or Vodafone Cash to 01019631902, then send your Device ID (${devCodeText}) on WhatsApp to get your key.`;
       }
       if (q.includes('support') || q.includes('problem') || q.includes('issue') || q.includes('sound') || q.includes('error') || q.includes('whatsapp')) {
-        return `Support & Troubleshooting:\n• Playback continues across tabs/apps; if OS pauses audio, tap Play or lock-screen controls to resume.\n• Track won't load: check internet for Audius or load a local phone file / offline beat.\n• Activation / renewal issue: send your Device ID (${devCodeText}) to Islam Tarek on WhatsApp (01019631902).`;
+        return `Support & Troubleshooting:\n• Screen stays awake while active; playback continues across tabs/apps and resumes on return or lock-screen controls.\n• Track won't load: check internet for Audius or load a local phone file / offline beat.\n• Activation / renewal issue: send your Device ID (${devCodeText}) to Islam Tarek on WhatsApp (01019631902).`;
       }
       if (q.includes('mix') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('ai')) {
         return `AI Tools:\n• AI MIX & AI Drop Mix: auto-matches BPM and swaps bass smoothly between Deck A and Deck B.\n• AI Vocal: cuts bass and boosts vocals.\n• AI Beat: cuts mids/vocals and keeps the beat.\n• Hot Cues (CUE 1–4): AI marks intro, build-up, and drops automatically.`;
@@ -1121,7 +1249,7 @@
     }
 
     if (q.includes('دعم') || q.includes('مشكلة') || q.includes('مشاكل') || q.includes('صوت') || q.includes('واقف') || q.includes('مهنج') || q.includes('تفعيل') || q.includes('كود') || q.includes('واتساب') || q.includes('إسلام')) {
-      return `حل المشاكل والتواصل مع الدعم:\n• التشغيل مستمر عند التنقل بين التابات أو التطبيقات؛ ولو النظام أوقف الصوت اضغط تشغيل أو زر التشغيل من شريط القفل.\n• لو تراك أونلاين ما حملش: جرب تراك تاني من Audius أو شغّل ملف من موبايلك / مكتبة الأوفلاين.\n• لو في مشكلة في التفعيل أو التجديد: انسخ كود جهازك (${devCodeText}) وتواصل مع إسلام طارق على واتساب 01019631902.`;
+      return `حل المشاكل والتواصل مع الدعم:\n• الشاشة بتفضل نشطة مادام التطبيق مفتوح، والتشغيل مستمر عند التنقل بين التابات أو التطبيقات.\n• لو تراك أونلاين ما حملش: جرب تراك تاني من Audius أو شغّل ملف من موبايلك / مكتبة الأوفلاين.\n• لو في مشكلة في التفعيل أو التجديد: انسخ كود جهازك (${devCodeText}) وتواصل مع إسلام طارق على واتساب 01019631902.`;
     }
 
     if (q.includes('ai') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('دروب') || q.includes('ميكس')) {
@@ -2198,6 +2326,9 @@
         ctx = new AudioCtx();
         masterGain = ctx.createGain();
         masterGain.connect(ctx.destination);
+        if (window.djSessionGuard && typeof window.djSessionGuard.attachAudioContext === 'function') {
+          window.djSessionGuard.attachAudioContext(ctx);
+        }
 
         ['A', 'B'].forEach(id => {
           if (decks && decks[id] && decks[id].hasTrack) {
@@ -2474,6 +2605,7 @@
       d.wasPlayingBeforeBg = true;
       updatePlayBtn(id);
       syncMediaSession(id);
+      if (window.djSessionGuard) window.djSessionGuard.keepScreenAwake();
     });
     audio.addEventListener('pause', () => {
       if (!d.scratching) updatePlayBtn(id);
@@ -3198,6 +3330,7 @@
       });
     } else if (document.visibilityState === 'visible') {
       ensureAudioReady();
+      if (window.djSessionGuard) window.djSessionGuard.keepScreenAwake();
       ['A', 'B'].forEach(id => {
         const d = decks[id];
         if (d && d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused && !d.scratching) {

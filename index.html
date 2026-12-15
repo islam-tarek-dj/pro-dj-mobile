@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v2.9 | إسلام طارق | 01019631902</title>
+<title>Islam Tarek Pro DJ Mobile v3.0 AI | إسلام طارق | 01019631902</title>
 <style>
   :root {
     --bg: #07090f;
@@ -21,6 +21,7 @@
     --deck-b: #ff2a6d;
     --accent: #f59e0b;
     --success: #10b981;
+    --ai: #a855f7;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -44,7 +45,7 @@
 
   body {
     margin: 0;
-    padding: env(safe-area-inset-top, 6px) 8px 85px;
+    padding: env(safe-area-inset-top, 6px) 8px 92px;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -74,6 +75,28 @@
     font-size: 11px;
     font-weight: 800;
   }
+
+  /* Floating WhatsApp Chat Button */
+  .wa-float-btn {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 9000;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.28);
+    border-radius: 999px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(18, 140, 126, 0.55);
+  }
+  .wa-float-btn:active { transform: scale(0.95); }
+  .wa-float-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
 
   #lockScreen {
     position: fixed; inset: 0; z-index: 9999;
@@ -115,6 +138,12 @@
     width: 100%; padding: 12px; border-radius: 9px; border: none;
     background: linear-gradient(90deg, var(--deck-a), #38bdf8);
     color: #041018; font-weight: 800; font-size: 14px;
+  }
+  .btn-wa-lock {
+    width: 100%; padding: 10px; border-radius: 9px; border: none;
+    background: linear-gradient(90deg, #25d366, #128c7e);
+    color: #fff; font-weight: 800; font-size: 12.5px; margin-top: 8px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
 
   #guideModal {
@@ -187,6 +216,7 @@
     padding: 5px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
   }
   button.active { background: var(--accent); color: #090b10; border-color: var(--accent); }
+  button.ai-active { background: linear-gradient(90deg, #9333ea, #ec4899) !important; color: #fff !important; border-color: #c084fc !important; }
   button.rec-active { background: #ef4444; color: #fff; border-color: #ef4444; }
 
   #licenseBadge {
@@ -291,6 +321,18 @@
     background: rgba(255, 42, 109, 0.14); border-color: var(--deck-b); color: var(--deck-b);
   }
 
+  .ai-stem-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  }
+  .ai-stem-btn {
+    background: rgba(168, 85, 247, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    color: #e9d5ff;
+    padding: 5px 2px;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+
   .hotcues-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .hc-btn {
     padding: 6px 2px; font-size: 10px; font-weight: 800;
@@ -312,6 +354,8 @@
   .fx-on { background: #3b82f6 !important; border-color: #60a5fa !important; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
   .grid-2 button { padding: 6px 4px; font-size: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+  .grid-3 button { padding: 6px 3px; font-size: 10px; }
 
   .inline-mixer {
     background: var(--panel-2);
@@ -378,12 +422,18 @@
   <button onclick="applySwUpdate()" data-i18n="updateNow">تحديث الآن</button>
 </div>
 
+<!-- Floating Direct WhatsApp Chat Icon -->
+<a class="wa-float-btn" href="https://wa.me/201019631902?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20PRO%20DJ%20MOBILE%20STUDIO" target="_blank" rel="noopener">
+  <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.98 1.01 1.06-3.88-.27-.42A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
+  <span data-i18n="chatBtn">تواصل مع إسلام</span>
+</a>
+
 <div id="lockScreen">
   <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v2.9</h2>
+    <h2>PRO DJ MOBILE STUDIO v3.0 AI</h2>
     <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
-      هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو التفعيل الشهري:
+      هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو الاشتراك:
     </p>
     <div class="device-id-box">
       <div style="text-align:start;">
@@ -394,6 +444,10 @@
     </div>
     <input type="text" class="key-input" id="activationKeyInput" placeholder="PRO7-XXXX-XXXX">
     <button class="btn-unlock" data-i18n="unlockBtn" onclick="verifyActivation()">تفعيل وفتح الاستوديو</button>
+    <button class="btn-wa-lock" onclick="sendDeviceIdWhatsApp()">
+      <span>💬</span>
+      <span data-i18n="sendWaIdBtn">ابعت كود جهازك واتساب لإسلام طارق</span>
+    </button>
     <div style="margin-top:8px;">
       <button onclick="restoreActivationBackup()" data-i18n="restoreBackupBtn" style="width:100%; border-color:#334155; color:#94a3b8; font-size:11px; padding:7px;">استرجاع تفعيل محفوظ مسبقاً</button>
     </div>
@@ -418,7 +472,7 @@
 <header>
   <div class="head-top">
     <div>
-      <h1>PRO DJ MOBILE STUDIO v2.9</h1>
+      <h1>PRO DJ MOBILE STUDIO v3.0 AI</h1>
       <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
     </div>
     <div class="top-btns">
@@ -428,6 +482,7 @@
   </div>
   <div class="head-actions">
     <span id="licenseBadge"></span>
+    <button id="aiMixBtn" onclick="triggerAiSmartMix()" style="border-color:#c084fc; color:#e9d5ff; background:rgba(168,85,247,0.16);">✨ AI MIX</button>
     <select id="skinSelect" onchange="changeSkin(this.value)">
       <option value="" data-i18n="skinClub">الثيم: كلوب برو</option>
       <option value="skin-lounge" data-i18n="skinLounge">الثيم: كافيه لاونج</option>
@@ -485,6 +540,12 @@
         </div>
       </div>
 
+      <!-- AI Vocal / Beat Stem Buttons -->
+      <div class="ai-stem-row">
+        <button class="ai-stem-btn" id="aiVocalA" onclick="toggleAiStem('A', 'vocal')">🎤 AI Vocal</button>
+        <button class="ai-stem-btn" id="aiBeatA" onclick="toggleAiStem('A', 'beat')">🥁 AI Beat</button>
+      </div>
+
       <div class="hotcues-grid">
         <button class="hc-btn" id="hcA0" onclick="triggerHotCue('A',0)">CUE 1</button>
         <button class="hc-btn" id="hcA1" onclick="triggerHotCue('A',1)">CUE 2</button>
@@ -498,23 +559,23 @@
         <div class="inline-mixer-title" data-i18n="mixHeadA">🎚️ الصوت والمكسر A</div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="gainA">الصوت (Gain)</span><span id="gValA">100%</span></div>
-          <input type="range" min="0" max="1.5" step="0.05" value="1" oninput="setGain('A',this.value)">
+          <input type="range" id="gainSliderA" min="0" max="1.5" step="0.05" value="1" oninput="setGain('A',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="highA">عالي (High)</span><span id="hValA">0dB</span></div>
-          <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','high',this.value)">
+          <input type="range" id="highSliderA" min="-24" max="12" step="1" value="0" oninput="setEQ('A','high',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="midA">متوسط (Mid)</span><span id="mValA">0dB</span></div>
-          <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','mid',this.value)">
+          <input type="range" id="midSliderA" min="-24" max="12" step="1" value="0" oninput="setEQ('A','mid',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="lowA">بيز (Low)</span><span id="lValA">0dB</span></div>
-          <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('A','low',this.value)">
+          <input type="range" id="lowSliderA" min="-24" max="12" step="1" value="0" oninput="setEQ('A','low',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="filterA">فلتر (LPF/HPF)</span><span id="fValA">0%</span></div>
-          <input type="range" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('A',this.value)">
+          <input type="range" id="filterSliderA" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('A',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="speedA">السرعة (BPM)</span><span id="sValA">100%</span></div>
@@ -543,6 +604,12 @@
         </div>
       </div>
 
+      <!-- AI Vocal / Beat Stem Buttons -->
+      <div class="ai-stem-row">
+        <button class="ai-stem-btn" id="aiVocalB" onclick="toggleAiStem('B', 'vocal')">🎤 AI Vocal</button>
+        <button class="ai-stem-btn" id="aiBeatB" onclick="toggleAiStem('B', 'beat')">🥁 AI Beat</button>
+      </div>
+
       <div class="hotcues-grid">
         <button class="hc-btn" id="hcB0" onclick="triggerHotCue('B',0)">CUE 1</button>
         <button class="hc-btn" id="hcB1" onclick="triggerHotCue('B',1)">CUE 2</button>
@@ -556,23 +623,23 @@
         <div class="inline-mixer-title" data-i18n="mixHeadB">🎚️ الصوت والمكسر B</div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="gainB">الصوت (Gain)</span><span id="gValB">100%</span></div>
-          <input type="range" min="0" max="1.5" step="0.05" value="1" oninput="setGain('B',this.value)">
+          <input type="range" id="gainSliderB" min="0" max="1.5" step="0.05" value="1" oninput="setGain('B',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="highB">عالي (High)</span><span id="hValB">0dB</span></div>
-          <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','high',this.value)">
+          <input type="range" id="highSliderB" min="-24" max="12" step="1" value="0" oninput="setEQ('B','high',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="midB">متوسط (Mid)</span><span id="mValB">0dB</span></div>
-          <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','mid',this.value)">
+          <input type="range" id="midSliderB" min="-24" max="12" step="1" value="0" oninput="setEQ('B','mid',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="lowB">بيز (Low)</span><span id="lValB">0dB</span></div>
-          <input type="range" min="-24" max="12" step="1" value="0" oninput="setEQ('B','low',this.value)">
+          <input type="range" id="lowSliderB" min="-24" max="12" step="1" value="0" oninput="setEQ('B','low',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="filterB">فلتر (LPF/HPF)</span><span id="fValB">0%</span></div>
-          <input type="range" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('B',this.value)">
+          <input type="range" id="filterSliderB" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('B',this.value)">
         </div>
         <div class="sl-grp">
           <div class="sl-lbl"><span data-i18n="speedB">السرعة (BPM)</span><span id="sValB">100%</span></div>
@@ -589,9 +656,10 @@
       <span style="color:var(--deck-b)">DECK B ▶</span>
     </div>
     <input type="range" id="cf" dir="ltr" min="0" max="1" step="0.01" value="0.5" oninput="updateCrossfader(this.value)">
-    <div class="grid-2" style="margin-top:6px;">
-      <button data-i18n="fadeA" onclick="autoTransition(0)">◀ انتقال ناعم A</button>
-      <button data-i18n="fadeB" onclick="autoTransition(1)">انتقال ناعم B ▶</button>
+    <div class="grid-3" style="margin-top:6px;">
+      <button data-i18n="fadeA" onclick="autoTransition(0)">◀ انتقال A</button>
+      <button onclick="triggerAiSmartMix()" style="border-color:#c084fc; color:#e9d5ff; background:rgba(168,85,247,0.18);">✨ AI Drop Mix</button>
+      <button data-i18n="fadeB" onclick="autoTransition(1)">انتقال B ▶</button>
     </div>
   </div>
 </div>
@@ -609,6 +677,7 @@
         <button onclick="nudge('A',-5)">⏪ -5s</button>
         <button onclick="nudge('A',5)">+5s ⏩</button>
       </div>
+      <button onclick="applyAiAutoCues('A')" style="border-color:#c084fc; color:#e9d5ff;">✨ توزيع AI Cues A</button>
       <button data-i18n="clearCuesA" onclick="clearHotCues('A')" style="border-color:#ef4444; color:#fca5a5;">مسح نقاط Hot Cues A</button>
     </div>
 
@@ -622,6 +691,7 @@
         <button onclick="nudge('B',-5)">⏪ -5s</button>
         <button onclick="nudge('B',5)">+5s ⏩</button>
       </div>
+      <button onclick="applyAiAutoCues('B')" style="border-color:#c084fc; color:#e9d5ff;">✨ توزيع AI Cues B</button>
       <button data-i18n="clearCuesB" onclick="clearHotCues('B')" style="border-color:#ef4444; color:#fca5a5;">مسح نقاط Hot Cues B</button>
     </div>
   </div>
@@ -693,7 +763,7 @@
     if ('caches' in window) {
       caches.keys().then(keys => {
         keys.forEach(k => {
-          if (k !== 'pro-dj-mobile-v2.9.1') caches.delete(k);
+          if (k !== 'pro-dj-mobile-v3.0') caches.delete(k);
         });
       }).catch(() => {});
     }
@@ -711,20 +781,22 @@
   const I18N = {
     AR: {
       toggleBtn: 'English',
+      chatBtn: 'تواصل مع إسلام',
+      sendWaIdBtn: 'ابعت كود جهازك واتساب لإسلام طارق',
       guideBtn: '📖 الدليل',
       guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج',
       guideClose: 'إغلاق ✕',
       updateMsg: '🚀 يتوفر تحديث جديد للتطبيق!',
       updateNow: 'تحديث الآن',
       devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
-      lockDesc: 'هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو التفعيل الشهري:',
+      lockDesc: 'هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو الاشتراك:',
       devIdLabel: 'كود بصمة الموبايل (Device ID)',
       copyId: 'نسخ الكود',
       copied: 'تم النسخ ✓',
       unlockBtn: 'تفعيل وفتح الاستوديو',
       restoreBackupBtn: 'استرجاع تفعيل محفوظ مسبقاً',
       lockErr: 'مفتاح التفعيل غير صحيح! تواصل مع إسلام طارق (01019631902).',
-      trialExpired: '⏳ انتهت مدة الـ 7 أيام التجريبية! تواصل مع إسلام طارق (01019631902) لتفعيل الاشتراك الشهري.',
+      trialExpired: '⏳ انتهت مدة الاشتراك! تواصل مع إسلام طارق (01019631902) لتجديد التفعيل.',
       skinClub: 'الثيم: كلوب برو',
       skinLounge: 'الثيم: كافيه لاونج',
       skinBattle: 'الثيم: باتل سكراتش',
@@ -737,13 +809,13 @@
       loadA: '+ A',
       loadB: '+ B',
       pickTrack: 'اختر أغنية من موبايلك',
-      analyzing: 'جاري تحليل الموجة...',
-      loadedReady: 'جاهز للدمج والـ EQ والـ SYNC',
+      analyzing: 'جاري تحليل الموجة والـ AI...',
+      loadedReady: 'جاهز للدمج والـ AI والـ SYNC',
       loadFailed: 'تعذر قراءة الملف أو الرابط',
       play: 'تشغيل',
       pause: 'إيقاف',
-      fadeA: '◀ انتقال ناعم A',
-      fadeB: 'انتقال ناعم B ▶',
+      fadeA: '◀ انتقال A',
+      fadeB: 'انتقال B ▶',
       mixHeadA: '🎚️ الصوت والمكسر A',
       mixHeadB: '🎚️ الصوت والمكسر B',
       gainA: 'الصوت (Gain)',
@@ -773,20 +845,22 @@
     },
     EN: {
       toggleBtn: 'العربية',
+      chatBtn: 'Chat with Islam',
+      sendWaIdBtn: 'Send Device ID via WhatsApp',
       guideBtn: '📖 Guide',
-      guideTitle: '📖 App User Guide & Pro Mixing',
+      guideTitle: '📖 App User Guide & AI Pro Mixing',
       guideClose: 'Close ✕',
       updateMsg: '🚀 New app update available!',
       updateNow: 'Update Now',
       devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
-      lockDesc: 'This version is hardware-locked to your phone. Send your Device ID to Islam Tarek (01019631902) for a 7-day trial or monthly activation key:',
+      lockDesc: 'This version is hardware-locked to your phone. Send your Device ID to Islam Tarek (01019631902) for a 7-day trial or subscription:',
       devIdLabel: 'Mobile Device ID',
       copyId: 'Copy ID',
       copied: 'Copied ✓',
       unlockBtn: 'Activate & Open Studio',
       restoreBackupBtn: 'Restore Saved License Backup',
       lockErr: 'Invalid Activation Key! Contact Islam Tarek (01019631902).',
-      trialExpired: '⏳ Your 7-day trial has expired! Contact Islam Tarek (01019631902) to activate the monthly plan.',
+      trialExpired: '⏳ Your subscription has expired! Contact Islam Tarek (01019631902) to renew.',
       skinClub: 'Theme: Club Pro',
       skinLounge: 'Theme: Cafe Lounge',
       skinBattle: 'Theme: Battle Scratch',
@@ -794,18 +868,18 @@
       recStop: '■ Save WAV',
       installBtn: '📲 Install App',
       tabDecks: '🎛️ Decks & Mixer',
-      tabFx: '⚡ FX & Skip',
+      tabFx: '⚡ FX & AI Cues',
       tabPlaylist: '🎵 Album & Library',
       loadA: '+ A',
       loadB: '+ B',
       pickTrack: 'Choose song from phone',
-      analyzing: 'Analyzing waveform...',
-      loadedReady: 'Ready for Mix, EQ & SYNC',
+      analyzing: 'AI analyzing waveform...',
+      loadedReady: 'Ready for AI Mix, EQ & SYNC',
       loadFailed: 'Could not load file or stream',
       play: 'PLAY',
       pause: 'PAUSE',
-      fadeA: '◀ Smooth Fade A',
-      fadeB: 'Smooth Fade B ▶',
+      fadeA: '◀ Fade A',
+      fadeB: 'Fade B ▶',
       mixHeadA: '🎚️ Mixer & EQ A',
       mixHeadB: '🎚️ Mixer & EQ B',
       gainA: 'Gain',
@@ -834,6 +908,11 @@
       installTip: 'To install on Home Screen:\n• iPhone (Safari): Tap Share -> Add to Home Screen.\n• Android (Chrome): Tap Menu (⋮) -> Install App.'
     }
   };
+
+  function sendDeviceIdWhatsApp() {
+    const msg = `أهلاً يا إسلام، عايز أفعل تطبيق PRO DJ MOBILE STUDIO v3.0 AI\nكود جهازي هو:\n${currentDeviceId}`;
+    window.open(`https://wa.me/201019631902?text=${encodeURIComponent(msg)}`, '_blank');
+  }
 
   function copyActivationBackup() {
     const seed = localStorage.getItem('itdj_mobile_seed') || '';
@@ -869,6 +948,14 @@
     if (!box) return;
     if (lang === 'AR') {
       box.innerHTML = `
+        <div class="guide-sec guide-best">
+          <h4>✨ مميزات الذكاء الاصطناعي الجديدة (AI v3.0)</h4>
+          <ul>
+            <li><strong>✨ AI MIX / AI Drop Mix:</strong> يطابق سرعة الأغنيتين (BPM) تلقائياً، ويسحب البيز من الأغنية الحالية ويرفعه في الأغنية الجديدة بانتقال احترافي ناعم.</li>
+            <li><strong>🎤 AI Vocal و 🥁 AI Beat:</strong> أزرار عزل فوري لكل Deck؛ اضغط <strong>AI Vocal</strong> لعزل البيز وإبراز صوت المغني، أو <strong>AI Beat</strong> لكتم الغناء وترك الإيقاع للدمج.</li>
+            <li><strong>AI Smart Hot-Cues:</strong> بمجرد تحميل أي أغنية، الذكاء الاصطناعي بيحدد تلقائياً 4 نقاط (بداية الإيقاع، الدخول، الـ Build-up، وأقوى Drop) على أزرار CUE 1..4.</li>
+          </ul>
+        </div>
         <div class="guide-sec">
           <h4>1️⃣ شرح الأزرار والشرايط (واجهة الدمج والمكسر)</h4>
           <ul>
@@ -876,18 +963,7 @@
             <li><strong>+ A / + B:</strong> لتحميل أغنية من جهازك أو iCloud أو Google Drive على الأسطوانة المطلوبة.</li>
             <li><strong>Auto-BPM & SYNC:</strong> التطبيق يحسب سرعة الأغنية تلقائياً؛ اضغط <strong>SYNC A</strong> أو <strong>SYNC B</strong> لمطابقة سرعة الأغنيتين على بعض بضغطة واحدة.</li>
             <li><strong>قرص SCRATCH الدوار:</strong> المس القرص واسحب يمين وشمال لعمل سكراتش حي بصوت أسطوانة الفينيل الحقيقية.</li>
-            <li><strong>4 أزرار Hot Cues (CUE 1..4):</strong> أول ضغطة تحفظ اللحظة الحالية وتنور الزرار، وأي ضغطة بعدها ترجعك لنفس اللحظة فوراً.</li>
             <li><strong>شرايط الصوت والمكسر:</strong> Gain للصوت الأساسي، High/Mid/Low للتحكم في الترددات والبيز، وفلتر (LPF/HPF) لكتم العالي أو البيز قبل الدروب.</li>
-          </ul>
-        </div>
-        <div class="guide-sec guide-best">
-          <h4>🏆 أفضل طريقة للدمج الاحترافي بين أغنيتين</h4>
-          <ul>
-            <li><strong>الخطوة 1:</strong> شغّل الأغنية الأولى على <strong>Deck A</strong> واجعل الـ Crossfader ناحية اليسار (A 100%).</li>
-            <li><strong>الخطوة 2:</strong> حمّل الأغنية الثانية على <strong>Deck B</strong> واضغط <strong>SYNC B</strong> لمطابقة سرعتها مع A.</li>
-            <li><strong>الخطوة 3:</strong> اسحب شريط <strong>البيز (Low B)</strong> لليسار (-24dB) قبل تشغيل B حتى لا يتصادم البيز مع أغنية A.</li>
-            <li><strong>الخطوة 4:</strong> شغّل <strong>Deck B</strong> على بداية الإيقاع، واسحب الـ Crossfader تدريجياً للمنتصف.</li>
-            <li><strong>الخطوة 5 (تبديل البيز):</strong> في لحظة دخول الدروب، ارفع <strong>Low B</strong> لـ 0dB وفي نفس اللحظة اخفض <strong>Low A</strong>، ثم انقل الـ Crossfader بالكامل نحو B.</li>
           </ul>
         </div>
         <div class="guide-sec">
@@ -898,23 +974,20 @@
       `;
     } else {
       box.innerHTML = `
+        <div class="guide-sec guide-best">
+          <h4>✨ New AI Features (v3.0)</h4>
+          <ul>
+            <li><strong>✨ AI MIX / AI Drop Mix:</strong> Automatically syncs BPM between decks and performs a smooth bass-swap transition.</li>
+            <li><strong>🎤 AI Vocal & 🥁 AI Beat:</strong> Instant stem isolation per deck to isolate vocals or strip vocals for clean beat mixing.</li>
+            <li><strong>AI Smart Hot-Cues:</strong> Automatically detects Intro, Groove, Build-up, and main Drop upon track load.</li>
+          </ul>
+        </div>
         <div class="guide-sec">
           <h4>1️⃣ Decks, Sliders & Controls Guide</h4>
           <ul>
             <li><strong>Parallel Waveforms:</strong> Stacked full-width waveforms for Deck A and Deck B; tap or drag anywhere to seek instantly.</li>
-            <li><strong>Auto-BPM & SYNC:</strong> Automatically detects track tempo on load; tap <strong>SYNC A</strong> or <strong>SYNC B</strong> to match tempos immediately.</li>
             <li><strong>SCRATCH Jog Wheel:</strong> Touch and drag left/right on the platter for realistic vinyl scratch audio.</li>
             <li><strong>Mixer Sliders:</strong> Gain, 3-band EQ (High/Mid/Low), bipolar Filter (LPF/HPF), and Tempo slider per deck.</li>
-          </ul>
-        </div>
-        <div class="guide-sec guide-best">
-          <h4>🏆 Pro Bass-Swap Mixing Technique</h4>
-          <ul>
-            <li><strong>Step 1:</strong> Play Track 1 on <strong>Deck A</strong> with the Crossfader full left (A 100%).</li>
-            <li><strong>Step 2:</strong> Load Track 2 on <strong>Deck B</strong> and tap <strong>SYNC B</strong> to match BPMs.</li>
-            <li><strong>Step 3:</strong> Cut <strong>Low B</strong> bass down to -24dB before starting Deck B.</li>
-            <li><strong>Step 4:</strong> Press Play on <strong>Deck B</strong> on the downbeat and slide the Crossfader to the center.</li>
-            <li><strong>Step 5 (Bass Swap):</strong> On the phrase drop, bring <strong>Low B</strong> up to 0dB while cutting <strong>Low A</strong> down, then slide the Crossfader full right to B.</li>
           </ul>
         </div>
         <div class="guide-sec">
@@ -936,6 +1009,173 @@
 
   function closeGuide() {
     document.getElementById('guideModal').classList.remove('open');
+  }
+
+  /* AI Feature 1: Smart Hot-Cue Detection from Real Waveform Peaks & Brightness */
+  function applyAiAutoCues(id) {
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    const dur = d.audio.duration || (d.waveData && d.waveData.duration) || 0;
+    if (!dur || !isFinite(dur) || dur < 6) return;
+
+    let cueTimes = [
+      Math.min(dur * 0.08, 4),
+      dur * 0.28,
+      dur * 0.52,
+      dur * 0.74
+    ];
+
+    if (d.waveData && d.waveData.peaks && d.waveData.peaks.length >= 20) {
+      const peaks = d.waveData.peaks;
+      const n = peaks.length;
+
+      // 1. First beat entry (first bin > 0.35)
+      let introBin = 1;
+      for (let i = 1; i < Math.floor(n * 0.3); i++) {
+        if (peaks[i] > 0.35) { introBin = i; break; }
+      }
+
+      // 2. Main Drop (strongest energy jump in first 60%)
+      let bestDropBin = Math.floor(n * 0.32);
+      let maxJump = -1;
+      for (let i = Math.floor(n * 0.15); i < Math.floor(n * 0.65); i++) {
+        const jump = peaks[i] - (peaks[i - 2] || 0);
+        if (jump > maxJump && peaks[i] > 0.65) {
+          maxJump = jump;
+          bestDropBin = i;
+        }
+      }
+
+      // 3. Build-up right before drop
+      const buildBin = Math.max(introBin + 2, bestDropBin - Math.max(3, Math.floor(n * 0.07)));
+
+      // 4. Second climax / outro drop (highest peak after 65%)
+      let secondDropBin = Math.floor(n * 0.72);
+      let maxLate = -1;
+      for (let i = Math.floor(n * 0.65); i < n - 3; i++) {
+        if (peaks[i] > maxLate) {
+          maxLate = peaks[i];
+          secondDropBin = i;
+        }
+      }
+
+      cueTimes = [
+        (introBin / n) * dur,
+        (buildBin / n) * dur,
+        (bestDropBin / n) * dur,
+        (secondDropBin / n) * dur
+      ];
+    }
+
+    for (let i = 0; i < 4; i++) {
+      d.hotCues[i] = cueTimes[i];
+      const btn = document.getElementById(`hc${id}${i}`);
+      btn.className = `hc-btn set-${i + 1}`;
+      btn.textContent = fmt(cueTimes[i]);
+    }
+    drawRealWaveform(id);
+  }
+
+  /* AI Feature 2: AI Vocal / AI Beat Stem Isolation */
+  function toggleAiStem(id, mode) {
+    ensureAudioReady();
+    const d = decks[id];
+    const vocalBtn = document.getElementById('aiVocal' + id);
+    const beatBtn = document.getElementById('aiBeat' + id);
+
+    if (d.aiStemMode === mode) {
+      d.aiStemMode = 'normal';
+      vocalBtn.classList.remove('ai-active');
+      beatBtn.classList.remove('ai-active');
+      setEQ(id, 'low', 0); document.getElementById('lowSlider' + id).value = 0;
+      setEQ(id, 'mid', 0); document.getElementById('midSlider' + id).value = 0;
+      setEQ(id, 'high', 0); document.getElementById('highSlider' + id).value = 0;
+      setBipolarFilter(id, 0); document.getElementById('filterSlider' + id).value = 0;
+      return;
+    }
+
+    d.aiStemMode = mode;
+    vocalBtn.classList.toggle('ai-active', mode === 'vocal');
+    beatBtn.classList.toggle('ai-active', mode === 'beat');
+
+    if (mode === 'vocal') {
+      // Isolate vocal presence: cut sub-bass, boost vocal mid/presence, gentle HPF
+      setEQ(id, 'low', -24); document.getElementById('lowSlider' + id).value = -24;
+      setEQ(id, 'mid', 8); document.getElementById('midSlider' + id).value = 8;
+      setEQ(id, 'high', 4); document.getElementById('highSlider' + id).value = 4;
+      setBipolarFilter(id, 28); document.getElementById('filterSlider' + id).value = 28;
+    } else if (mode === 'beat') {
+      // Isolate beat/bass: boost sub-bass & hi-hats, scoop vocal midrange
+      setEQ(id, 'low', 6); document.getElementById('lowSlider' + id).value = 6;
+      setEQ(id, 'mid', -22); document.getElementById('midSlider' + id).value = -22;
+      setEQ(id, 'high', 5); document.getElementById('highSlider' + id).value = 5;
+      setBipolarFilter(id, 0); document.getElementById('filterSlider' + id).value = 0;
+    }
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
+  }
+
+  /* AI Feature 3: One-Tap AI Smart Bass-Swap Drop Transition */
+  function triggerAiSmartMix() {
+    ensureAudioReady();
+    if (!decks.A.hasTrack || !decks.B.hasTrack) {
+      alert(lang === 'AR'
+        ? 'حمّل أغنية على Deck A وأغنية على Deck B الأول عشان الـ AI يدمجهم!'
+        : 'Load tracks on both Deck A and Deck B first for AI Mix!');
+      return;
+    }
+
+    const fromId = cfValue <= 0.5 ? 'A' : 'B';
+    const toId = fromId === 'A' ? 'B' : 'A';
+    const targetCf = toId === 'A' ? 0 : 1;
+
+    // 1. Auto-sync target deck BPM to match active deck
+    syncBpm(toId);
+
+    // 2. Cut incoming bass so basslines don't clash during build
+    setEQ(toId, 'low', -24);
+    document.getElementById('lowSlider' + toId).value = -24;
+
+    // 3. Start incoming track if paused
+    if (decks[toId].audio.paused) {
+      decks[toId].rebuildGraph();
+      decks[toId].audio.play().catch(() => {});
+    }
+
+    const btn = document.getElementById('aiMixBtn');
+    if (btn) btn.classList.add('ai-active');
+
+    // 4. Smoothly sweep crossfader + execute Bass Swap halfway through
+    let swapped = false;
+    const startVal = cfValue;
+    const startTime = performance.now();
+    const durationMs = 3600;
+
+    if (cfAnimId) cancelAnimationFrame(cfAnimId);
+
+    function aiStep(now) {
+      const t = Math.min(1, (now - startTime) / durationMs);
+      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      updateCrossfader(startVal + (targetCf - startVal) * ease, false);
+
+      if (!swapped && t >= 0.52) {
+        swapped = true;
+        setEQ(toId, 'low', 0);
+        document.getElementById('lowSlider' + toId).value = 0;
+        setEQ(fromId, 'low', -20);
+        document.getElementById('lowSlider' + fromId).value = -20;
+      }
+
+      if (t < 1) {
+        cfAnimId = requestAnimationFrame(aiStep);
+      } else {
+        cfAnimId = null;
+        setEQ(fromId, 'low', 0);
+        document.getElementById('lowSlider' + fromId).value = 0;
+        if (btn) btn.classList.remove('ai-active');
+      }
+    }
+
+    cfAnimId = requestAnimationFrame(aiStep);
   }
 
   /* Fast Audius Search with Full CORS Web Audio Mixer Routing & Colored Waveform */
@@ -1201,6 +1441,7 @@
           updateBpmBadge(deckId);
         }
         drawRealWaveform(deckId);
+        applyAiAutoCues(deckId);
       }
     }).catch(() => {});
 
@@ -1211,6 +1452,7 @@
         d.wasPlayingBeforeBg = true;
         document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
         updatePlayBtn(deckId);
+        applyAiAutoCues(deckId);
       }).catch(() => {
         if (d.url !== currentStreamUrl) return;
         if (d.corsMode) {
@@ -1911,6 +2153,7 @@
     const d = {
       id, audio,
       corsMode: true,
+      aiStemMode: 'normal',
       get isGraphConnected() { return connectedAudio === audio; },
       get cfGain() { return cfGain; },
       get userSpeed() { return userSpeed; },
@@ -1959,6 +2202,7 @@
     audio.addEventListener('loadedmetadata', () => {
       document.getElementById('dur' + id).textContent = fmt(audio.duration);
       drawRealWaveform(id);
+      if (d.hotCues.every(c => c === null)) applyAiAutoCues(id);
     });
     audio.addEventListener('ended', () => {
       d.loopOn = false;
@@ -2151,6 +2395,7 @@
         }
         document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
         drawRealWaveform(id);
+        applyAiAutoCues(id);
       }
     } catch (_) {
       if (d.url === nextUrl) {
@@ -2501,6 +2746,7 @@
     }
 
     setTimeout(() => {
+      syncBpm(next);
       if (decks[next].audio.paused) togglePlay(next);
       autoTransition(next === 'A' ? 0 : 1, 2500, () => {
         decks[finished].audio.pause();

@@ -46,7 +46,7 @@
 
   body {
     margin: 0;
-    padding: env(safe-area-inset-top, 6px) 8px 92px;
+    padding: env(safe-area-inset-top, 6px) 8px 84px;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -79,55 +79,55 @@
 
   .wa-float-btn {
     position: fixed;
-    bottom: 16px;
-    left: 16px;
+    bottom: 14px;
+    left: 14px;
     z-index: 9000;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     background: linear-gradient(135deg, #25d366, #128c7e);
     color: #fff;
     border: 1.5px solid rgba(255,255,255,0.28);
-    border-radius: 999px;
-    padding: 9px 14px;
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-size: 12px;
-    font-weight: 800;
+    justify-content: center;
     text-decoration: none;
-    box-shadow: 0 10px 26px rgba(18, 140, 126, 0.55);
+    box-shadow: 0 8px 22px rgba(18, 140, 126, 0.52);
   }
-  .wa-float-btn:active { transform: scale(0.95); }
-  .wa-float-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+  .wa-float-btn:active { transform: scale(0.92); }
+  .wa-float-btn svg { width: 22px; height: 22px; fill: #fff; }
 
   .ai-chat-fab {
     position: fixed;
-    bottom: 64px;
-    left: 16px;
+    bottom: 68px;
+    left: 14px;
     z-index: 9001;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    padding: 0;
     background: linear-gradient(135deg, #7c5cff, #4f46e5);
     color: #fff;
-    border: 1.5px solid rgba(255,255,255,0.25);
-    border-radius: 999px;
-    padding: 9px 14px;
+    border: 1.5px solid rgba(255,255,255,0.26);
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    box-shadow: 0 10px 26px rgba(124, 92, 255, 0.5);
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 8px 22px rgba(124, 92, 255, 0.5);
   }
-  .ai-chat-fab:active { transform: scale(0.95); }
+  .ai-chat-fab:active { transform: scale(0.92); }
 
   .ai-chat-modal {
     position: fixed;
-    bottom: 114px;
-    left: 16px;
-    width: min(360px, calc(100vw - 32px));
-    height: 430px;
+    bottom: 124px;
+    left: 14px;
+    width: min(360px, calc(100vw - 28px));
+    height: 440px;
     background: var(--panel);
     border: 1px solid var(--border);
     border-top: 3px solid var(--accent-chat);
     border-radius: 16px;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82);
     display: none;
     flex-direction: column;
     overflow: hidden;
@@ -177,11 +177,12 @@
     gap: 8px;
   }
   .msg {
-    max-width: 86%;
+    max-width: 88%;
     padding: 8px 11px;
     border-radius: 12px;
     font-size: 12px;
-    line-height: 1.55;
+    line-height: 1.6;
+    white-space: pre-line;
     user-select: text;
     -webkit-user-select: text;
   }
@@ -546,10 +547,7 @@
   <button onclick="applySwUpdate()" data-i18n="updateNow">تحديث الآن</button>
 </div>
 
-<button id="aiChatFab" class="ai-chat-fab" type="button" onclick="toggleAiChat()">
-  <span>🤖</span>
-  <span data-i18n="aiChatBtn">مساعد AI</span>
-</button>
+<button id="aiChatFab" class="ai-chat-fab" type="button" onclick="toggleAiChat()" aria-label="مساعد AI" title="مساعد AI">🤖</button>
 
 <section id="aiChatModal" class="ai-chat-modal" aria-label="مساعد البرنامج">
   <div class="chat-header">
@@ -558,13 +556,13 @@
   </div>
 
   <div class="quick-questions">
-    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('إيه هو AI MIX؟')">إيه هو AI MIX؟</button>
-    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('إزاي أستخدم SYNC و LOOP؟')">SYNC و LOOP</button>
-    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('تفعيل الباقة والدعم')">الباقات والدعم</button>
+    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('أسعار الباقات والدفع')">أسعار الباقات</button>
+    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('إيه هو AI MIX و AI Vocal و AI Beat؟')">أدوات AI</button>
+    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('عندي مشكلة في الصوت أو التفعيل والدعم')">الدعم وحل المشاكل</button>
   </div>
 
   <div id="chatMessages" class="chat-messages">
-    <div class="msg bot" data-i18n="aiWelcome">أهلًا بك في Pro DJ Mobile Studio! اسألني عن أي أداة في البرنامج أو طريقة الاستخدام.</div>
+    <div class="msg bot" data-i18n="aiWelcome">أهلًا بك في Pro DJ Mobile Studio! اسألني عن أسعار الباقات، أدوات الميكس والـ AI، أو حل أي مشكلة والتواصل مع الدعم (01019631902).</div>
   </div>
 
   <form id="chatForm" class="chat-input-row" onsubmit="handleChatSubmit(event)">
@@ -573,9 +571,8 @@
   </form>
 </section>
 
-<a class="wa-float-btn" href="https://wa.me/201019631902?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20PRO%20DJ%20MOBILE%20STUDIO" target="_blank" rel="noopener">
+<a class="wa-float-btn" aria-label="واتساب إسلام طارق" title="واتساب 01019631902" href="https://wa.me/201019631902?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20PRO%20DJ%20MOBILE%20STUDIO" target="_blank" rel="noopener">
   <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.98 1.01 1.06-3.88-.27-.42A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
-  <span data-i18n="chatBtn">تواصل مع إسلام</span>
 </a>
 
 <div id="lockScreen">
@@ -910,7 +907,7 @@
 
   const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
   const MAX_TIME_KEY = 'itdj_max_seen_ts';
-  const AI_API_ENDPOINT = '/api/dj-assistant'; // ضع هنا رابط Cloudflare Worker أو الـ Backend الخاص بك
+  const AI_API_ENDPOINT = '';
   let isUnlocked = false;
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
@@ -922,10 +919,8 @@
   const I18N = {
     AR: {
       toggleBtn: 'English',
-      chatBtn: 'تواصل مع إسلام',
-      aiChatBtn: 'مساعد AI',
       aiChatTitle: '🤖 مساعد Pro DJ Studio',
-      aiWelcome: 'أهلًا بك في Pro DJ Mobile Studio! اسألني عن أي أداة في البرنامج أو طريقة الاستخدام.',
+      aiWelcome: 'أهلًا بك في Pro DJ Mobile Studio! اسألني عن أسعار الباقات، أدوات الميكس والـ AI، أو حل أي مشكلة والتواصل مع الدعم (01019631902).',
       sendBtn: 'إرسال',
       sendWaIdBtn: 'ابعت كود جهازك واتساب لإسلام طارق',
       guideBtn: '📖 الدليل',
@@ -990,10 +985,8 @@
     },
     EN: {
       toggleBtn: 'العربية',
-      chatBtn: 'Chat with Islam',
-      aiChatBtn: 'AI Chat',
       aiChatTitle: '🤖 Pro DJ Studio AI Assistant',
-      aiWelcome: 'Welcome to Pro DJ Mobile Studio! Ask me anything about the app tools or how to mix.',
+      aiWelcome: 'Welcome to Pro DJ Mobile Studio! Ask about pricing plans, AI/mixing tools, troubleshooting, or support (01019631902).',
       sendBtn: 'Send',
       sendWaIdBtn: 'Send Device ID via WhatsApp',
       guideBtn: '📖 Guide',
@@ -1105,36 +1098,47 @@
 
   function getLocalAssistantReply(question) {
     const q = question.toLowerCase();
+    const devCodeText = currentDeviceId || 'ITDJ-XXXX-XXXX-XXXX';
+
     if (lang === 'EN') {
-      if (q.includes('mix') || q.includes('cue') || q.includes('eq') || q.includes('ai')) {
-        return 'AI MIX enables smart frequency & cue assistance, while AI Vocal / AI Beat isolate vocals or drums per deck.';
+      if (q.includes('price') || q.includes('plan') || q.includes('sub') || q.includes('pay') || q.includes('cost')) {
+        return `Plans & Pricing:\n• 7 Days Free Trial\n• 1 Month: 500 EGP\n• 3 Months: 900 EGP\n• Lifetime: 2000 EGP\nPayment via InstaPay or Vodafone Cash to 01019631902, then send your Device ID (${devCodeText}) on WhatsApp to get your key.`;
       }
-      if (q.includes('sync') || q.includes('loop') || q.includes('bpm')) {
-        return 'Use SYNC to match deck tempo/BPM, and LOOP 4s to repeat a 4-second phrase smoothly.';
+      if (q.includes('support') || q.includes('problem') || q.includes('issue') || q.includes('sound') || q.includes('error') || q.includes('whatsapp')) {
+        return `Support & Troubleshooting:\n• No sound / muted after background: tap PLAY or tap anywhere on the screen to resume audio.\n• Track won't load: check internet for Audius or load a local phone file / offline beat.\n• Activation / renewal issue: send your Device ID (${devCodeText}) to Islam Tarek on WhatsApp (01019631902).`;
       }
-      if (q.includes('plan') || q.includes('sub') || q.includes('support') || q.includes('whatsapp')) {
-        return 'Check your license badge or contact Islam Tarek via WhatsApp for subscriptions, renewals, and support.';
+      if (q.includes('mix') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('ai')) {
+        return `AI Tools:\n• AI MIX & AI Drop Mix: auto-matches BPM and swaps bass smoothly between Deck A and Deck B.\n• AI Vocal: cuts bass and boosts vocals.\n• AI Beat: cuts mids/vocals and keeps the beat.\n• Hot Cues (CUE 1–4): AI marks intro, build-up, and drops automatically.`;
       }
-      return 'Ask me about AI MIX, AI Vocal/Beat, SYNC, LOOP 4s, Hot Cues, Auto-DJ, or subscriptions.';
+      if (q.includes('sync') || q.includes('loop') || q.includes('scratch') || q.includes('wav')) {
+        return `Deck Controls:\n• SYNC A / SYNC B: matches tempo (BPM) between decks.\n• LOOP 4s: repeats a 4-second loop.\n• SCRATCH: drag left/right on the platter for vinyl scratch.\n• ● Rec WAV: records your live mix as a WAV file.`;
+      }
+      return `I can help with:\n1) Plans & pricing (7 days free, 500 EGP / 1m, 900 EGP / 3m, 2000 EGP lifetime)\n2) AI MIX, AI Vocal/Beat, SYNC, LOOP 4s & WAV recording\n3) Troubleshooting & WhatsApp support (01019631902).`;
     }
 
-    if (q.includes('mix') || q.includes('ميكس') || q.includes('تردد') || q.includes('cue') || q.includes('ai')) {
-      return 'زر AI MIX بيفعّل الدمج الذكي للترددات ونقاط الـ CUE تلقائياً، ومعاك أزرار AI Vocal و AI Beat لعزل الصوت أو الإيقاع لكل Deck.';
+    if (q.includes('باقة') || q.includes('باقات') || q.includes('سعر') || q.includes('أسعار') || q.includes('اشتراك') || q.includes('دفع') || q.includes('انستا') || q.includes('فودافون')) {
+      return `الباقات والأسعار:\n• تجربة مجانية: 7 أيام\n• شهر واحد: 500 EGP\n• 3 شهور: 900 EGP\n• مدى الحياة: 2000 EGP\nالدفع عبر InstaPay أو Vodafone Cash على رقم 01019631902، وبعدها ابعت كود جهازك (${devCodeText}) على واتساب لاستلام كود التفعيل.`;
     }
-    if (q.includes('sync') || q.includes('loop') || q.includes('سرعة') || q.includes('لوب') || q.includes('bpm')) {
-      return 'استخدم SYNC لمطابقة سرعة التراكين، وLOOP 4s لتكرار مقطع موسيقي بسلاسة أثناء الميكس.';
+
+    if (q.includes('دعم') || q.includes('مشكلة') || q.includes('مشاكل') || q.includes('صوت') || q.includes('واقف') || q.includes('مهنج') || q.includes('تفعيل') || q.includes('كود') || q.includes('واتساب') || q.includes('إسلام')) {
+      return `حل المشاكل والتواصل مع الدعم:\n• لو الصوت وقف بعد الخروج من التطبيق: اضغط تشغيل (Play) أو المس الشاشة لتفعيل الصوت فوراً.\n• لو تراك أونلاين ما حملش: جرب تراك تاني من Audius أو شغّل ملف من موبايلك / مكتبة الأوفلاين.\n• لو في مشكلة في التفعيل أو التجديد: انسخ كود جهازك (${devCodeText}) وتواصل مع إسلام طارق على واتساب 01019631902.`;
     }
-    if (q.includes('باقة') || q.includes('اشتراك') || q.includes('دعم') || q.includes('واتساب') || q.includes('كود')) {
-      return 'تقدر تتواصل مباشرة مع إسلام طارق عبر زر واتساب داخل التطبيق لتفعيل الكود أو تجديد الباقة أو طلب الدعم الفني.';
+
+    if (q.includes('ai') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('دروب') || q.includes('ميكس')) {
+      return `أدوات الذكاء الاصطناعي:\n• AI MIX و AI Drop Mix: بيطابق سرعة التراكين ويعمل انتقال بيز ناعم بين Deck A و Deck B.\n• AI Vocal: بيكتم البيز ويبرز صوت الغناء.\n• AI Beat: بيكتم طبقات الصوت المتوسطة ويركز على الإيقاع.\n• Hot Cues (CUE 1–4): بيحدد نقاط الدخول والـ Build-up والـ Drop تلقائياً.`;
     }
-    return 'تقدر تسألني عن AI MIX، AI Vocal/Beat، SYNC، LOOP 4s، Hot Cues، Auto-DJ، أو الباقات والدعم.';
+
+    if (q.includes('sync') || q.includes('loop') || q.includes('لوب') || q.includes('سكراتش') || q.includes('wav') || q.includes('تسجيل') || q.includes('أغاني') || q.includes('مكتبة')) {
+      return `شرح أدوات الدمج:\n• SYNC A / SYNC B: بيطابق سرعة الأغنية (BPM) مع الأسطوانة التانية.\n• LOOP 4s: بيكرر مقطع 4 ثواني باستمرار.\n• SCRATCH: اسحب يمين وشمال على القرص الدوار لعمل سكراتش.\n• ● تسجيل WAV: بيسجل الميكس بتاعك وينزله كملف WAV على جهازك.\n• الألبوم والمكتبة: تقدر تشغّل من Audius أو مكتبة الأوفلاين أو تضيف أغاني من موبايلك.`;
+    }
+
+    return `أقدر أساعدك في:\n1) أسعار الباقات (7 أيام مجانية، شهر 500 EGP، 3 شهور 900 EGP، مدى الحياة 2000 EGP)\n2) شرح AI MIX، AI Vocal/Beat، SYNC، LOOP 4s وتسجيل WAV\n3) حل أي مشكلة والتواصل مع إسلام طارق على واتساب 01019631902.`;
   }
 
   async function askAiAssistant(userText) {
-    if (!navigator.onLine) {
-      return getLocalAssistantReply(userText) + (lang === 'AR'
-        ? ' (أنت حالياً بدون إنترنت، فتم عرض الرد السريع المحلي).'
-        : ' (You are currently offline, showing quick local help).');
+    const localReply = getLocalAssistantReply(userText);
+    if (!AI_API_ENDPOINT || !navigator.onLine) {
+      return localReply;
     }
 
     const box = document.getElementById('chatMessages');
@@ -1151,6 +1155,7 @@
         body: JSON.stringify({
           message: userText,
           lang,
+          deviceId: currentDeviceId,
           app: 'Pro DJ Mobile Studio v3.0 AI',
           aiMixActive: isAiMixEnabled
         })
@@ -1158,10 +1163,10 @@
       if (!response.ok) throw new Error('Bad response');
       const data = await response.json();
       loadingMsg.remove();
-      return data.reply || getLocalAssistantReply(userText);
+      return data.reply || localReply;
     } catch (_) {
       loadingMsg.remove();
-      return getLocalAssistantReply(userText);
+      return localReply;
     }
   }
 

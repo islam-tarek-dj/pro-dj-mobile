@@ -34,7 +34,7 @@
     --deck-a: #00ffcc; --deck-b: #ff0055; --accent: #ffe600;
   }
 
-- {
+  * {
     box-sizing: border-box;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
     user-select: none;
@@ -682,11 +682,11 @@
 </div>
 
 <script>
-  /* Domain Lock: يحمي الكود من النسخ على دومين آخر */
+  /* Domain Lock: محمي على رابط islam-tarek-dj.github.io الخاص بـ إسلام طارق */
   (function enforceDomainLock() {
-    const allowedHosts = ['moon-perfumes-eg.github.io', 'localhost', '127.0.0.1'];
+    const allowedHosts = ['islam-tarek-dj.github.io', 'localhost', '127.0.0.1'];
     const host = (window.location.hostname || '').toLowerCase();
-    if (host && !allowedHosts.includes(host)) {
+    if (host && !allowedHosts.includes(host) && !host.endsWith('.islam-tarek-dj.github.io')) {
       document.body.innerHTML = '<div style="padding:32px;text-align:center;color:#f87171;font-family:sans-serif;"><h2>⚠️ نسخة غير مصرح بتشغيلها على هذا الرابط</h2><p>PRO DJ MOBILE STUDIO — By Islam Tarek (01019631902)</p></div>';
       throw new Error('Unauthorized domain');
     }

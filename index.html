@@ -22,6 +22,7 @@
     --accent: #f59e0b;
     --success: #10b981;
     --ai: #a855f7;
+    --accent-chat: #7c5cff;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -76,7 +77,6 @@
     font-weight: 800;
   }
 
-  /* Floating WhatsApp Chat Button */
   .wa-float-btn {
     position: fixed;
     bottom: 16px;
@@ -97,6 +97,133 @@
   }
   .wa-float-btn:active { transform: scale(0.95); }
   .wa-float-btn svg { width: 18px; height: 18px; fill: #fff; flex-shrink: 0; }
+
+  .ai-chat-fab {
+    position: fixed;
+    bottom: 64px;
+    left: 16px;
+    z-index: 9001;
+    background: linear-gradient(135deg, #7c5cff, #4f46e5);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 10px 26px rgba(124, 92, 255, 0.5);
+  }
+  .ai-chat-fab:active { transform: scale(0.95); }
+
+  .ai-chat-modal {
+    position: fixed;
+    bottom: 114px;
+    left: 16px;
+    width: min(360px, calc(100vw - 32px));
+    height: 430px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent-chat);
+    border-radius: 16px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9500;
+  }
+  .ai-chat-modal.open { display: flex; }
+
+  .chat-header {
+    padding: 10px 13px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .chat-header-title { font-weight: 800; font-size: 13px; color: #e9d5ff; }
+  .chat-close {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 2px 6px;
+  }
+  .quick-questions {
+    display: flex;
+    gap: 5px;
+    padding: 8px 10px 4px;
+    flex-wrap: wrap;
+    background: var(--panel-2);
+  }
+  .quick-q-btn {
+    background: #182033;
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    border-radius: 999px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .chat-messages {
+    flex: 1;
+    padding: 10px 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .msg {
+    max-width: 86%;
+    padding: 8px 11px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.55;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .msg.bot {
+    align-self: flex-start;
+    background: #1b2336;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .msg.user {
+    align-self: flex-end;
+    background: var(--accent-chat);
+    color: #fff;
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 6px;
+    padding: 9px 10px;
+    border-top: 1px solid var(--border);
+    background: var(--panel-2);
+  }
+  .chat-input-row input {
+    flex: 1;
+    background: #0d121f;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 12.5px;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .chat-input-row button {
+    background: var(--accent-chat);
+    border: none;
+    border-radius: 10px;
+    padding: 8px 13px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+  }
 
   #lockScreen {
     position: fixed; inset: 0; z-index: 9999;
@@ -182,9 +309,7 @@
     line-height: 1.75;
     color: #e2e8f0;
   }
-  .guide-body * {
-    touch-action: pan-y !important;
-  }
+  .guide-body * { touch-action: pan-y !important; }
   .guide-sec {
     background: var(--panel-2); border: 1px solid var(--border);
     border-radius: 10px; padding: 11px 13px;
@@ -217,6 +342,7 @@
   }
   button.active { background: var(--accent); color: #090b10; border-color: var(--accent); }
   button.ai-active { background: linear-gradient(90deg, #9333ea, #ec4899) !important; color: #fff !important; border-color: #c084fc !important; }
+  button.ai-analyzing { transform: scale(0.97); box-shadow: 0 0 14px rgba(192, 132, 252, 0.7); }
   button.rec-active { background: #ef4444; color: #fff; border-color: #ef4444; }
 
   #licenseBadge {
@@ -321,9 +447,7 @@
     background: rgba(255, 42, 109, 0.14); border-color: var(--deck-b); color: var(--deck-b);
   }
 
-  .ai-stem-row {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-  }
+  .ai-stem-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .ai-stem-btn {
     background: rgba(168, 85, 247, 0.14);
     border: 1px solid rgba(168, 85, 247, 0.55);
@@ -422,7 +546,33 @@
   <button onclick="applySwUpdate()" data-i18n="updateNow">تحديث الآن</button>
 </div>
 
-<!-- Floating Direct WhatsApp Chat Icon -->
+<button id="aiChatFab" class="ai-chat-fab" type="button" onclick="toggleAiChat()">
+  <span>🤖</span>
+  <span data-i18n="aiChatBtn">مساعد AI</span>
+</button>
+
+<section id="aiChatModal" class="ai-chat-modal" aria-label="مساعد البرنامج">
+  <div class="chat-header">
+    <span class="chat-header-title" data-i18n="aiChatTitle">🤖 مساعد Pro DJ Studio</span>
+    <button class="chat-close" type="button" onclick="toggleAiChat()" aria-label="إغلاق">&times;</button>
+  </div>
+
+  <div class="quick-questions">
+    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('إيه هو AI MIX؟')">إيه هو AI MIX؟</button>
+    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('إزاي أستخدم SYNC و LOOP؟')">SYNC و LOOP</button>
+    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('تفعيل الباقة والدعم')">الباقات والدعم</button>
+  </div>
+
+  <div id="chatMessages" class="chat-messages">
+    <div class="msg bot" data-i18n="aiWelcome">أهلًا بك في Pro DJ Mobile Studio! اسألني عن أي أداة في البرنامج أو طريقة الاستخدام.</div>
+  </div>
+
+  <form id="chatForm" class="chat-input-row" onsubmit="handleChatSubmit(event)">
+    <input id="chatInput" type="text" placeholder="اكتب سؤالك هنا..." autocomplete="off" />
+    <button type="submit" data-i18n="sendBtn">إرسال</button>
+  </form>
+</section>
+
 <a class="wa-float-btn" href="https://wa.me/201019631902?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20PRO%20DJ%20MOBILE%20STUDIO" target="_blank" rel="noopener">
   <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.98 1.01 1.06-3.88-.27-.42A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
   <span data-i18n="chatBtn">تواصل مع إسلام</span>
@@ -455,7 +605,6 @@
   </div>
 </div>
 
-<!-- Full Scrollable User Guide Modal -->
 <div id="guideModal" onclick="if(event.target===this) closeGuide()">
   <div class="guide-card">
     <div class="guide-head">
@@ -482,7 +631,7 @@
   </div>
   <div class="head-actions">
     <span id="licenseBadge"></span>
-    <button id="aiMixBtn" onclick="triggerAiSmartMix()" style="border-color:#c084fc; color:#e9d5ff; background:rgba(168,85,247,0.16);">✨ AI MIX</button>
+    <button id="aiMixBtn" onclick="toggleAiMixMode()" style="border-color:#c084fc; color:#e9d5ff; background:rgba(168,85,247,0.16);">✨ AI MIX: OFF</button>
     <select id="skinSelect" onchange="changeSkin(this.value)">
       <option value="" data-i18n="skinClub">الثيم: كلوب برو</option>
       <option value="skin-lounge" data-i18n="skinLounge">الثيم: كافيه لاونج</option>
@@ -500,7 +649,6 @@
   <button class="tab-btn" data-i18n="tabPlaylist" onclick="switchTab('playlist', this)">🎵 الألبوم والمكتبة</button>
 </div>
 
-<!-- PAGE 1: PARALLEL FULL-WIDTH WAVEFORMS + DECKS & SLIDER MIXER SIDE BY SIDE -->
 <div id="tab-decks" class="section active">
   <div class="parallel-waves">
     <div class="pw-row">
@@ -520,7 +668,6 @@
   </div>
 
   <div class="decks-grid">
-    <!-- DECK A + SLIDER MIXER A -->
     <div class="deck-card a">
       <div class="deck-head">
         <strong>DECK A</strong>
@@ -540,7 +687,6 @@
         </div>
       </div>
 
-      <!-- AI Vocal / Beat Stem Buttons -->
       <div class="ai-stem-row">
         <button class="ai-stem-btn" id="aiVocalA" onclick="toggleAiStem('A', 'vocal')">🎤 AI Vocal</button>
         <button class="ai-stem-btn" id="aiBeatA" onclick="toggleAiStem('A', 'beat')">🥁 AI Beat</button>
@@ -584,7 +730,6 @@
       </div>
     </div>
 
-    <!-- DECK B + SLIDER MIXER B -->
     <div class="deck-card b">
       <div class="deck-head">
         <strong>DECK B</strong>
@@ -604,7 +749,6 @@
         </div>
       </div>
 
-      <!-- AI Vocal / Beat Stem Buttons -->
       <div class="ai-stem-row">
         <button class="ai-stem-btn" id="aiVocalB" onclick="toggleAiStem('B', 'vocal')">🎤 AI Vocal</button>
         <button class="ai-stem-btn" id="aiBeatB" onclick="toggleAiStem('B', 'beat')">🥁 AI Beat</button>
@@ -664,7 +808,6 @@
   </div>
 </div>
 
-<!-- PAGE 2: EFFECTS, HOT CUE CLEAR, SKIP & LIVE DJ PADS -->
 <div id="tab-fx" class="section">
   <div class="decks-grid">
     <div class="deck-card a">
@@ -707,7 +850,6 @@
   </div>
 </div>
 
-<!-- PAGE 3: FAST AUDIUS STREAM + OFFLINE LIBRARY + PHONE ALBUM -->
 <div id="tab-playlist" class="section">
   <div class="box">
     <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent); display:block; margin-bottom:4px;">⚡ مكتبة Audius السريعة (تشغيل فوري + تحكم كامل بالمكسر)</strong>
@@ -728,7 +870,6 @@
     <div id="onlineTracksBox" style="max-height:230px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
   </div>
 
-  <!-- Offline Built-in Beats -->
   <div class="box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
       <strong data-i18n="beatsTitle" style="font-size:12.5px; color:#00e5ff;">مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)</strong>
@@ -736,7 +877,6 @@
     <div id="builtInBeatsBox"></div>
   </div>
 
-  <!-- Phone & iCloud Album -->
   <div class="box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
       <strong data-i18n="albumTitle" style="font-size:12.5px;">أغاني موبايلك و iCloud (Auto-DJ)</strong>
@@ -752,7 +892,6 @@
 </div>
 
 <script>
-  /* Auto-Clean Old Cache & Safe Domain Guard */
   (function safeInitGuard() {
     const allowedHosts = ['islam-tarek-dj.github.io', 'moon-perfumes-eg.github.io', 'localhost', '127.0.0.1'];
     const host = (window.location.hostname || '').toLowerCase();
@@ -771,17 +910,23 @@
 
   const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
   const MAX_TIME_KEY = 'itdj_max_seen_ts';
+  const AI_API_ENDPOINT = '/api/dj-assistant'; // ضع هنا رابط Cloudflare Worker أو الـ Backend الخاص بك
   let isUnlocked = false;
   let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
   let currentDeviceId = '';
   let waitingSw = null;
   let onlineTrackList = [];
   let currentLicenseStatus = null;
+  let isAiMixEnabled = false;
 
   const I18N = {
     AR: {
       toggleBtn: 'English',
       chatBtn: 'تواصل مع إسلام',
+      aiChatBtn: 'مساعد AI',
+      aiChatTitle: '🤖 مساعد Pro DJ Studio',
+      aiWelcome: 'أهلًا بك في Pro DJ Mobile Studio! اسألني عن أي أداة في البرنامج أو طريقة الاستخدام.',
+      sendBtn: 'إرسال',
       sendWaIdBtn: 'ابعت كود جهازك واتساب لإسلام طارق',
       guideBtn: '📖 الدليل',
       guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج',
@@ -846,6 +991,10 @@
     EN: {
       toggleBtn: 'العربية',
       chatBtn: 'Chat with Islam',
+      aiChatBtn: 'AI Chat',
+      aiChatTitle: '🤖 Pro DJ Studio AI Assistant',
+      aiWelcome: 'Welcome to Pro DJ Mobile Studio! Ask me anything about the app tools or how to mix.',
+      sendBtn: 'Send',
       sendWaIdBtn: 'Send Device ID via WhatsApp',
       guideBtn: '📖 Guide',
       guideTitle: '📖 App User Guide & AI Pro Mixing',
@@ -909,6 +1058,133 @@
     }
   };
 
+  function updateAiMixButtonUI() {
+    const btn = document.getElementById('aiMixBtn');
+    if (!btn) return;
+    btn.textContent = isAiMixEnabled ? '✨ AI MIX: ON' : '✨ AI MIX: OFF';
+    btn.classList.toggle('ai-active', isAiMixEnabled);
+  }
+
+  function triggerTrackAnalysisFeedback() {
+    if (!isAiMixEnabled) return;
+    const btn = document.getElementById('aiMixBtn');
+    if (!btn) return;
+    btn.classList.add('ai-analyzing');
+    setTimeout(() => btn.classList.remove('ai-analyzing'), 350);
+  }
+
+  function toggleAiMixMode() {
+    isAiMixEnabled = !isAiMixEnabled;
+    updateAiMixButtonUI();
+    if (isAiMixEnabled) {
+      triggerTrackAnalysisFeedback();
+      if (decks.A.hasTrack && decks.A.hotCues.every(c => c === null)) applyAiAutoCues('A');
+      if (decks.B.hasTrack && decks.B.hotCues.every(c => c === null)) applyAiAutoCues('B');
+    }
+  }
+
+  function toggleAiChat() {
+    const modal = document.getElementById('aiChatModal');
+    if (!modal) return;
+    modal.classList.toggle('open');
+    if (modal.classList.contains('open')) {
+      const inp = document.getElementById('chatInput');
+      if (inp) inp.focus();
+    }
+  }
+
+  function appendChatMessage(text, sender = 'bot') {
+    const box = document.getElementById('chatMessages');
+    if (!box) return;
+    const div = document.createElement('div');
+    div.className = `msg ${sender}`;
+    div.textContent = text;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function getLocalAssistantReply(question) {
+    const q = question.toLowerCase();
+    if (lang === 'EN') {
+      if (q.includes('mix') || q.includes('cue') || q.includes('eq') || q.includes('ai')) {
+        return 'AI MIX enables smart frequency & cue assistance, while AI Vocal / AI Beat isolate vocals or drums per deck.';
+      }
+      if (q.includes('sync') || q.includes('loop') || q.includes('bpm')) {
+        return 'Use SYNC to match deck tempo/BPM, and LOOP 4s to repeat a 4-second phrase smoothly.';
+      }
+      if (q.includes('plan') || q.includes('sub') || q.includes('support') || q.includes('whatsapp')) {
+        return 'Check your license badge or contact Islam Tarek via WhatsApp for subscriptions, renewals, and support.';
+      }
+      return 'Ask me about AI MIX, AI Vocal/Beat, SYNC, LOOP 4s, Hot Cues, Auto-DJ, or subscriptions.';
+    }
+
+    if (q.includes('mix') || q.includes('ميكس') || q.includes('تردد') || q.includes('cue') || q.includes('ai')) {
+      return 'زر AI MIX بيفعّل الدمج الذكي للترددات ونقاط الـ CUE تلقائياً، ومعاك أزرار AI Vocal و AI Beat لعزل الصوت أو الإيقاع لكل Deck.';
+    }
+    if (q.includes('sync') || q.includes('loop') || q.includes('سرعة') || q.includes('لوب') || q.includes('bpm')) {
+      return 'استخدم SYNC لمطابقة سرعة التراكين، وLOOP 4s لتكرار مقطع موسيقي بسلاسة أثناء الميكس.';
+    }
+    if (q.includes('باقة') || q.includes('اشتراك') || q.includes('دعم') || q.includes('واتساب') || q.includes('كود')) {
+      return 'تقدر تتواصل مباشرة مع إسلام طارق عبر زر واتساب داخل التطبيق لتفعيل الكود أو تجديد الباقة أو طلب الدعم الفني.';
+    }
+    return 'تقدر تسألني عن AI MIX، AI Vocal/Beat، SYNC، LOOP 4s، Hot Cues، Auto-DJ، أو الباقات والدعم.';
+  }
+
+  async function askAiAssistant(userText) {
+    if (!navigator.onLine) {
+      return getLocalAssistantReply(userText) + (lang === 'AR'
+        ? ' (أنت حالياً بدون إنترنت، فتم عرض الرد السريع المحلي).'
+        : ' (You are currently offline, showing quick local help).');
+    }
+
+    const box = document.getElementById('chatMessages');
+    const loadingMsg = document.createElement('div');
+    loadingMsg.className = 'msg bot';
+    loadingMsg.textContent = lang === 'AR' ? 'جاري التفكير...' : 'Thinking...';
+    box.appendChild(loadingMsg);
+    box.scrollTop = box.scrollHeight;
+
+    try {
+      const response = await fetch(AI_API_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userText,
+          lang,
+          app: 'Pro DJ Mobile Studio v3.0 AI',
+          aiMixActive: isAiMixEnabled
+        })
+      });
+      if (!response.ok) throw new Error('Bad response');
+      const data = await response.json();
+      loadingMsg.remove();
+      return data.reply || getLocalAssistantReply(userText);
+    } catch (_) {
+      loadingMsg.remove();
+      return getLocalAssistantReply(userText);
+    }
+  }
+
+  async function sendQuickQuestion(qText) {
+    const modal = document.getElementById('aiChatModal');
+    if (modal && !modal.classList.contains('open')) modal.classList.add('open');
+    appendChatMessage(qText, 'user');
+    const reply = await askAiAssistant(qText);
+    appendChatMessage(reply, 'bot');
+  }
+
+  async function handleChatSubmit(event) {
+    event.preventDefault();
+    const input = document.getElementById('chatInput');
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+    appendChatMessage(text, 'user');
+    input.value = '';
+    const reply = await askAiAssistant(text);
+    appendChatMessage(reply, 'bot');
+  }
+
   function sendDeviceIdWhatsApp() {
     const msg = `أهلاً يا إسلام، عايز أفعل تطبيق PRO DJ MOBILE STUDIO v3.0 AI\nكود جهازي هو:\n${currentDeviceId}`;
     window.open(`https://wa.me/201019631902?text=${encodeURIComponent(msg)}`, '_blank');
@@ -954,6 +1230,7 @@
             <li><strong>✨ AI MIX / AI Drop Mix:</strong> يطابق سرعة الأغنيتين (BPM) تلقائياً، ويسحب البيز من الأغنية الحالية ويرفعه في الأغنية الجديدة بانتقال احترافي ناعم.</li>
             <li><strong>🎤 AI Vocal و 🥁 AI Beat:</strong> أزرار عزل فوري لكل Deck؛ اضغط <strong>AI Vocal</strong> لعزل البيز وإبراز صوت المغني، أو <strong>AI Beat</strong> لكتم الغناء وترك الإيقاع للدمج.</li>
             <li><strong>AI Smart Hot-Cues:</strong> بمجرد تحميل أي أغنية، الذكاء الاصطناعي بيحدد تلقائياً 4 نقاط (بداية الإيقاع، الدخول، الـ Build-up، وأقوى Drop) على أزرار CUE 1..4.</li>
+            <li><strong>🤖 مساعد AI:</strong> أيقونة شات للمساعدة في شرح أدوات التطبيق والرد على الأسئلة فوراً.</li>
           </ul>
         </div>
         <div class="guide-sec">
@@ -980,6 +1257,7 @@
             <li><strong>✨ AI MIX / AI Drop Mix:</strong> Automatically syncs BPM between decks and performs a smooth bass-swap transition.</li>
             <li><strong>🎤 AI Vocal & 🥁 AI Beat:</strong> Instant stem isolation per deck to isolate vocals or strip vocals for clean beat mixing.</li>
             <li><strong>AI Smart Hot-Cues:</strong> Automatically detects Intro, Groove, Build-up, and main Drop upon track load.</li>
+            <li><strong>🤖 AI Chat:</strong> Built-in assistant button to help explain controls and answer questions.</li>
           </ul>
         </div>
         <div class="guide-sec">
@@ -1011,7 +1289,6 @@
     document.getElementById('guideModal').classList.remove('open');
   }
 
-  /* AI Feature 1: Smart Hot-Cue Detection from Real Waveform Peaks & Brightness */
   function applyAiAutoCues(id) {
     const d = decks[id];
     if (!d.hasTrack) return;
@@ -1029,13 +1306,11 @@
       const peaks = d.waveData.peaks;
       const n = peaks.length;
 
-      // 1. First beat entry (first bin > 0.35)
       let introBin = 1;
       for (let i = 1; i < Math.floor(n * 0.3); i++) {
         if (peaks[i] > 0.35) { introBin = i; break; }
       }
 
-      // 2. Main Drop (strongest energy jump in first 60%)
       let bestDropBin = Math.floor(n * 0.32);
       let maxJump = -1;
       for (let i = Math.floor(n * 0.15); i < Math.floor(n * 0.65); i++) {
@@ -1046,10 +1321,8 @@
         }
       }
 
-      // 3. Build-up right before drop
       const buildBin = Math.max(introBin + 2, bestDropBin - Math.max(3, Math.floor(n * 0.07)));
 
-      // 4. Second climax / outro drop (highest peak after 65%)
       let secondDropBin = Math.floor(n * 0.72);
       let maxLate = -1;
       for (let i = Math.floor(n * 0.65); i < n - 3; i++) {
@@ -1076,7 +1349,6 @@
     drawRealWaveform(id);
   }
 
-  /* AI Feature 2: AI Vocal / AI Beat Stem Isolation */
   function toggleAiStem(id, mode) {
     ensureAudioReady();
     const d = decks[id];
@@ -1099,13 +1371,11 @@
     beatBtn.classList.toggle('ai-active', mode === 'beat');
 
     if (mode === 'vocal') {
-      // Isolate vocal presence: cut sub-bass, boost vocal mid/presence, gentle HPF
       setEQ(id, 'low', -24); document.getElementById('lowSlider' + id).value = -24;
       setEQ(id, 'mid', 8); document.getElementById('midSlider' + id).value = 8;
       setEQ(id, 'high', 4); document.getElementById('highSlider' + id).value = 4;
       setBipolarFilter(id, 28); document.getElementById('filterSlider' + id).value = 28;
     } else if (mode === 'beat') {
-      // Isolate beat/bass: boost sub-bass & hi-hats, scoop vocal midrange
       setEQ(id, 'low', 6); document.getElementById('lowSlider' + id).value = 6;
       setEQ(id, 'mid', -22); document.getElementById('midSlider' + id).value = -22;
       setEQ(id, 'high', 5); document.getElementById('highSlider' + id).value = 5;
@@ -1114,7 +1384,6 @@
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
   }
 
-  /* AI Feature 3: One-Tap AI Smart Bass-Swap Drop Transition */
   function triggerAiSmartMix() {
     ensureAudioReady();
     if (!decks.A.hasTrack || !decks.B.hasTrack) {
@@ -1128,23 +1397,18 @@
     const toId = fromId === 'A' ? 'B' : 'A';
     const targetCf = toId === 'A' ? 0 : 1;
 
-    // 1. Auto-sync target deck BPM to match active deck
     syncBpm(toId);
-
-    // 2. Cut incoming bass so basslines don't clash during build
     setEQ(toId, 'low', -24);
     document.getElementById('lowSlider' + toId).value = -24;
 
-    // 3. Start incoming track if paused
     if (decks[toId].audio.paused) {
       decks[toId].rebuildGraph();
       decks[toId].audio.play().catch(() => {});
     }
 
     const btn = document.getElementById('aiMixBtn');
-    if (btn) btn.classList.add('ai-active');
+    if (btn) btn.classList.add('ai-analyzing');
 
-    // 4. Smoothly sweep crossfader + execute Bass Swap halfway through
     let swapped = false;
     const startVal = cfValue;
     const startTime = performance.now();
@@ -1171,14 +1435,13 @@
         cfAnimId = null;
         setEQ(fromId, 'low', 0);
         document.getElementById('lowSlider' + fromId).value = 0;
-        if (btn) btn.classList.remove('ai-active');
+        if (btn) btn.classList.remove('ai-analyzing');
       }
     }
 
     cfAnimId = requestAnimationFrame(aiStep);
   }
 
-  /* Fast Audius Search with Full CORS Web Audio Mixer Routing & Colored Waveform */
   const AUDIUS_HOSTS = [
     'https://discoveryprovider.audius.co',
     'https://discoveryprovider2.audius.co',
@@ -1397,6 +1660,7 @@
     const item = onlineTrackList[idx];
     if (!item || !item.streamUrl) return;
     ensureAudioReady();
+    triggerTrackAnalysisFeedback();
     const d = decks[deckId];
 
     switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
@@ -1718,6 +1982,9 @@
     document.getElementById('guideModalTitle').textContent = t.guideTitle;
     document.getElementById('guideCloseBtn').textContent = t.guideClose;
 
+    const chatInp = document.getElementById('chatInput');
+    if (chatInp) chatInp.placeholder = lang === 'AR' ? 'اكتب سؤالك هنا...' : 'Type your question...';
+
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const k = el.getAttribute('data-i18n');
       if (t[k]) {
@@ -1729,6 +1996,7 @@
     const recBtn = document.getElementById('recBtn');
     recBtn.textContent = isRecordingWav ? t.recStop : t.recStart;
 
+    updateAiMixButtonUI();
     if (currentLicenseStatus) updateLicenseBadge(currentLicenseStatus);
     renderBuiltInBeats();
     renderGuideContent();
@@ -2286,274 +2554,232 @@
       d.audio.currentTime = ratio * d.audio.duration;
       drawRealWaveform(d.id);
     };
-    c.addEventListener('touchstart', e => { e.preventDefault(); dragging = true; seek(e.touches[0].clientX); }, { passive: false });
-    c.addEventListener('touchmove', e => { if (!dragging) return; e.preventDefault(); seek(e.touches[0].clientX); }, { passive: false });
-    c.addEventListener('touchend', () => { dragging = false; });
-    c.addEventListener('click', e => seek(e.clientX));
+    c.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      try { c.setPointerCapture(e.pointerId); } catch (_) {}
+      dragging = true;
+      seek(e.clientX);
+    }, { passive: false });
+    c.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      e.preventDefault();
+      seek(e.clientX);
+    }, { passive: false });
+    const endSeek = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      try { c.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+    c.addEventListener('pointerup', endSeek);
+    c.addEventListener('pointercancel', endSeek);
   }
 
   function setupJogTouch(d) {
     const jog = document.getElementById('jog' + d.id);
-    let lastX = 0;
-    let lastMoveTime = 0;
-    let wasPlaying = false;
-
-    const beginScratch = (clientX) => {
-      if (!d.hasTrack) return;
+    let lastX = 0, lastT = 0, wasPlaying = false;
+    jog.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      ensureAudioReady();
+      d.rebuildGraph();
+      try { jog.setPointerCapture(e.pointerId); } catch (_) {}
       d.scratching = true;
       jog.classList.add('scratch-active');
-      lastX = clientX;
-      lastMoveTime = performance.now();
+      lastX = e.clientX;
+      lastT = performance.now();
       wasPlaying = !d.audio.paused;
       if (wasPlaying) d.audio.pause();
       d.startVinylScratch();
       try { if (navigator.vibrate) navigator.vibrate(10); } catch (_) {}
-    };
+    }, { passive: false });
 
-    const updateScratch = (clientX) => {
-      if (!d.scratching || !d.hasTrack) return;
+    jog.addEventListener('pointermove', (e) => {
+      if (!d.scratching) return;
+      e.preventDefault();
       const now = performance.now();
-      const dx = clientX - lastX;
-      const dtSec = (now - lastMoveTime) / 1000;
-      lastX = clientX;
-      lastMoveTime = now;
-
-      d.angle = (d.angle + dx * 2.4) % 360;
+      const dx = e.clientX - lastX;
+      const dtSec = (now - lastT) / 1000;
+      lastX = e.clientX;
+      lastT = now;
+      d.angle = (d.angle + dx * 2.2) % 360;
       jog.style.transform = `rotate(${d.angle}deg)`;
       d.moveVinylScratch(dx, dtSec);
       drawRealWaveform(d.id);
-    };
+    }, { passive: false });
 
-    const endScratch = () => {
+    const release = (e) => {
       if (!d.scratching) return;
       d.scratching = false;
       jog.classList.remove('scratch-active');
+      try { jog.releasePointerCapture(e.pointerId); } catch (_) {}
       d.stopVinylScratch();
       if (wasPlaying) {
         d.audio.play().catch(() => {});
-      } else {
-        updatePlayBtn(d.id);
       }
+      updatePlayBtn(d.id);
     };
-
-    jog.addEventListener('touchstart', e => { e.preventDefault(); beginScratch(e.touches[0].clientX); }, { passive: false });
-    jog.addEventListener('touchmove', e => { if (!d.scratching) return; e.preventDefault(); updateScratch(e.touches[0].clientX); }, { passive: false });
-    jog.addEventListener('touchend', endScratch);
-    jog.addEventListener('touchcancel', endScratch);
-
-    jog.addEventListener('mousedown', e => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      beginScratch(e.clientX);
-      const onMouseMove = (ev) => updateScratch(ev.clientX);
-      const onMouseUp = () => {
-        window.removeEventListener('mousemove', onMouseMove);
-        window.removeEventListener('mouseup', onMouseUp);
-        endScratch();
-      };
-      window.addEventListener('mousemove', onMouseMove);
-      window.addEventListener('mouseup', onMouseUp);
-    });
+    jog.addEventListener('pointerup', release);
+    jog.addEventListener('pointercancel', release);
   }
 
-  function updatePlayBtn(id) {
-    const b = document.getElementById('play' + id);
-    const paused = decks[id].audio.paused;
-    b.textContent = paused ? I18N[lang].play : I18N[lang].pause;
-    b.classList.toggle('playing', !paused);
+  function createBuiltInBeatWavBlob(style, bpm) {
+    const sampleRate = 22050;
+    const seconds = 16;
+    const totalSamples = sampleRate * seconds;
+    const buf = new ArrayBuffer(44 + totalSamples * 2);
+    const view = new DataView(buf);
+
+    function writeStr(off, s) {
+      for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+    }
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + totalSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, totalSamples * 2, true);
+
+    const beatLen = 60 / bpm;
+    let phaseSub = 0, phaseLead = 0, phaseHat = 0;
+
+    for (let i = 0; i < totalSamples; i++) {
+      const t = i / sampleRate;
+      const beatPos = (t % beatLen) / beatLen;
+      const step16 = Math.floor(t / (beatLen / 4)) % 16;
+
+      const kickEnv = Math.exp(-beatPos * 14);
+      const kickFreq = 46 + kickEnv * 92;
+      const kick = Math.sin(2 * Math.PI * kickFreq * beatPos * beatLen) * kickEnv * 0.75;
+
+      const isOffbeat = (step16 % 2 === 1);
+      const bassFreq = (style.includes('anyma') || style.includes('melodic'))
+        ? (step16 >= 8 ? 55 : 49)
+        : 52;
+      phaseSub += bassFreq / sampleRate;
+      const subEnv = isOffbeat ? Math.exp(-beatPos * 5.5) * 0.45 : 0.14;
+      const bass = Math.sin(2 * Math.PI * phaseSub) * subEnv;
+
+      const arpNotes = [110, 130.81, 164.81, 196, 220, 196, 164.81, 130.81];
+      const arpFreq = arpNotes[step16 % arpNotes.length] * (style.includes('anyma') ? 2 : 1);
+      phaseLead += arpFreq / sampleRate;
+      const saw = 2 * (phaseLead - Math.floor(phaseLead + 0.5));
+      const padEnv = 0.18 + 0.12 * Math.sin(t * 1.4);
+      const synth = saw * padEnv * (style.includes('techno') ? 0.55 : 0.75);
+
+      phaseHat += 6400 / sampleRate;
+      const hatGate = (step16 % 2 === 1) ? Math.exp(-beatPos * 28) * 0.12 : 0;
+      const hat = Math.sin(2 * Math.PI * phaseHat) * hatGate;
+
+      let sample = kick + bass + synth + hat;
+      sample = Math.max(-0.95, Math.min(0.95, sample));
+      view.setInt16(44 + i * 2, sample * 32767, true);
+    }
+
+    return new Blob([buf], { type: 'audio/wav' });
   }
 
-  async function attachTrackSource(d, id, blobOrFile, labelText, knownBpm = null) {
+  function loadBuiltInBeat(deckId, idx) {
+    const b = BUILTIN_BEATS[idx];
+    if (!b) return;
     ensureAudioReady();
+    triggerTrackAnalysisFeedback();
+    const d = decks[deckId];
+    const title = lang === 'AR' ? b.ar : b.en;
+    const blob = createBuiltInBeatWavBlob(b.style, b.bpm);
+    const file = new File([blob], `${b.id}.wav`, { type: 'audio/wav' });
+    loadTrack(deckId, file, title, b.bpm);
+    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
+  }
+
+  function loadTrack(id, fileOrBlob, customName = null, presetBpm = null) {
+    ensureAudioReady();
+    triggerTrackAnalysisFeedback();
+    const d = decks[id];
+
     cleanupDeckResources(d, id);
-    d.corsMode = true;
-    d.audio.removeAttribute('crossorigin');
-    const nextUrl = URL.createObjectURL(blobOrFile);
-    d.url = nextUrl;
-    d.audio.src = nextUrl;
-    d.audio.volume = 1;
-    d.audio.currentTime = 0;
+    const loadCtrl = new AbortController();
+    d.loadAbortCtrl = loadCtrl;
+
+    const newBlobUrl = URL.createObjectURL(fileOrBlob);
+    d.url = newBlobUrl;
     d.hasTrack = true;
     d.waveData = null;
     d.loopOn = false;
     clearHotCues(id);
     document.getElementById('loopBtn' + id).classList.remove('active');
-    document.getElementById('name' + id).textContent = labelText;
+    document.getElementById('name' + id).textContent = customName || fileOrBlob.name || `Deck ${id}`;
     document.getElementById('status' + id).textContent = I18N[lang].analyzing;
-    updatePlayBtn(id);
+
+    d.corsMode = true;
+    d.audio.removeAttribute('crossorigin');
+    d.audio.src = newBlobUrl;
+    d.audio.load();
     d.rebuildGraph();
     syncMediaSession(id);
+    applyCrossfaderGains(cfValue);
 
-    try {
-      const wave = await extractRealWaveformData(blobOrFile, id, 140);
-      if (d.url === nextUrl) {
-        d.waveData = wave;
-        d.baseBpm = knownBpm || wave.detectedBpm || 126;
-        updateBpmBadge(id);
-        if (wave.duration && isFinite(wave.duration)) {
-          document.getElementById('dur' + id).textContent = fmt(wave.duration);
-        }
-        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
-        drawRealWaveform(id);
-        applyAiAutoCues(id);
+    extractRealWaveformData(fileOrBlob, id, 140).then(wave => {
+      if (d.url !== newBlobUrl || loadCtrl.signal.aborted) {
+        if (wave && wave.offCanvas) { wave.offCanvas.width = 0; wave.offCanvas.height = 0; }
+        return;
       }
-    } catch (_) {
-      if (d.url === nextUrl) {
-        d.baseBpm = knownBpm || 126;
-        updateBpmBadge(id);
-        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
-        drawRealWaveform(id);
-      }
-    }
-  }
+      d.waveData = wave;
+      d.baseBpm = presetBpm || wave.detectedBpm || 126;
+      updateBpmBadge(id);
+      drawRealWaveform(id);
+      applyAiAutoCues(id);
+    }).catch(() => {
+      if (d.url !== newBlobUrl || loadCtrl.signal.aborted) return;
+      d.baseBpm = presetBpm || 126;
+      updateBpmBadge(id);
+    });
 
-  function loadTrack(id, file) {
-    if (!file) return;
-    const d = decks[id];
-    const statusEl = document.getElementById('status' + id);
-    try {
-      attachTrackSource(d, id, file, file.name, null);
-    } catch (_) {
-      statusEl.textContent = I18N[lang].loadFailed;
-    }
-  }
-
-  function generateStudioBeatWav(beat) {
-    const sr = 22050;
-    const duration = 24;
-    const total = sr * duration;
-    const samples = new Float32Array(total);
-    const beatDur = 60 / beat.bpm;
-    const stepDur = beatDur / 4;
-
-    const scaleFreqs = beat.style === 'anyma_dark' || beat.style === 'anyma_arp'
-      ? [55.0, 58.27, 65.41, 73.42, 82.41, 65.41, 58.27, 55.0]
-      : beat.style === 'melodic_techno'
-      ? [61.74, 65.41, 73.42, 87.31, 98.0, 87.31, 73.42, 65.41]
-      : [55.0, 55.0, 61.74, 65.41, 73.42, 65.41, 61.74, 55.0];
-
-    for (let i = 0; i < total; i++) {
-      const t = i / sr;
-      const step = Math.floor(t / stepDur) % 16;
-      const st = t % stepDur;
-      let val = 0;
-
-      if (step % 4 === 0 && st < 0.16) {
-        const env = Math.exp(-st * 22);
-        const f0 = beat.style === 'rg_techno' ? 165 : 140;
-        const f1 = beat.style === 'rg_techno' ? 45 : 48;
-        const freq = f0 * Math.exp(-st * 26) + f1;
-        val += Math.sin(2 * Math.PI * freq * st) * env * 0.68;
-      }
-
-      if ((step === 4 || step === 12) && st < 0.11) {
-        const env = Math.exp(-st * 36);
-        const noise = (Math.sin(i * 19.37) * 43758.5453) % 1;
-        val += noise * env * 0.34;
-      }
-
-      if (step % 4 === 2 && st < 0.085) {
-        const env = Math.exp(-st * 42);
-        const n1 = (Math.sin(i * 78.233) * 19283.33) % 1;
-        const n2 = (Math.cos(i * 41.19) * 29183.17) % 1;
-        val += (n1 * 0.5 + n2 * 0.5) * env * 0.22;
-      } else if (step % 2 === 1 && st < 0.03) {
-        const env = Math.exp(-st * 85);
-        const n = (Math.sin(i * 91.7) * 15432.1) % 1;
-        val += n * env * 0.11;
-      }
-
-      const barIdx = Math.floor(t / beatDur) % scaleFreqs.length;
-      const root = scaleFreqs[barIdx];
-      const arpMults = beat.style === 'anyma_arp' ? [1, 2, 3, 2, 4, 2, 3, 2] : [1, 1, 2, 1];
-      const arpNote = root * arpMults[step % arpMults.length];
-      const gate = (beat.style === 'anyma_arp' || beat.style === 'rg_house_acid')
-        ? Math.max(0, 1 - (st / stepDur))
-        : (0.45 + 0.55 * Math.cos((t % beatDur) / beatDur * Math.PI));
-
-      const saw = 2 * ((arpNote * t) % 1) - 1;
-      const sub = Math.sin(2 * Math.PI * root * t);
-      const filterSweep = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(2 * Math.PI * 0.125 * t));
-
-      if (beat.style === 'rg_house_acid') {
-        val += (saw * 0.24 * gate * filterSweep) + (sub * 0.28);
-      } else if (beat.style === 'anyma_dark' || beat.style === 'anyma_arp' || beat.style === 'melodic_techno') {
-        const pad = Math.sin(2 * Math.PI * (root * 3) * t) * 0.12 * filterSweep;
-        val += (saw * 0.18 * gate) + (sub * 0.30) + pad;
-      } else {
-        val += (saw * 0.16 * gate * filterSweep) + (sub * 0.32);
-      }
-
-      samples[i] = Math.max(-0.95, Math.min(0.95, val));
-    }
-
-    return encodeWavBuffer(samples, samples, sr);
-  }
-
-  function encodeWavBuffer(leftSamples, rightSamples, sampleRate) {
-    const len = leftSamples.length;
-    const buffer = new ArrayBuffer(44 + len * 4);
-    const view = new DataView(buffer);
-    const writeStr = (off, s) => { for (let k = 0; k < s.length; k++) view.setUint8(off + k, s.charCodeAt(k)); };
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + len * 4, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 2, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 4, true);
-    view.setUint16(32, 4, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, 'data');
-    view.setUint32(40, len * 4, true);
-    let offset = 44;
-    for (let i = 0; i < len; i++, offset += 4) {
-      const l = Math.max(-1, Math.min(1, leftSamples[i]));
-      const r = Math.max(-1, Math.min(1, rightSamples[i]));
-      view.setInt16(offset, l * 32767, true);
-      view.setInt16(offset + 2, r * 32767, true);
-    }
-    return new Blob([buffer], { type: 'audio/wav' });
-  }
-
-  function loadBuiltInBeat(deckId, beatIdx, keepLoop = true, switchToDecks = true) {
-    ensureAudioReady();
-    const beat = BUILTIN_BEATS[beatIdx];
-    const wavBlob = generateStudioBeatWav(beat);
-    const d = decks[deckId];
-    attachTrackSource(d, deckId, wavBlob, `${lang === 'AR' ? beat.ar : beat.en}`, beat.bpm);
-    d.loopOn = keepLoop;
-    d.loopStart = 0;
-    document.getElementById('loopBtn' + deckId).classList.toggle('active', keepLoop);
-    if (switchToDecks) {
-      switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-    }
-  }
-
-  async function togglePlay(id) {
-    ensureAudioReady();
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    d.rebuildGraph();
-    if (d.audio.paused) {
-      try {
-        await d.audio.play();
+    const playPromise = d.audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        if (d.url !== newBlobUrl) return;
         d.wasPlayingBeforeBg = true;
-      } catch (_) {
-        try {
-          d.audio.load();
-          await d.audio.play();
-          d.wasPlayingBeforeBg = true;
-        } catch (err2) {
-          document.getElementById('status' + id).textContent = I18N[lang].loadFailed;
-        }
-      }
+        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
+        updatePlayBtn(id);
+        applyAiAutoCues(id);
+      }).catch(() => {
+        if (d.url !== newBlobUrl) return;
+        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
+        updatePlayBtn(id);
+      });
+    }
+  }
+
+  function togglePlay(id) {
+    ensureAudioReady();
+    const d = decks[id];
+    if (!d.hasTrack) { triggerFilePick(id); return; }
+    if (d.audio.paused) {
+      d.rebuildGraph();
+      syncMediaSession(id);
+      d.audio.play().then(() => {
+        d.wasPlayingBeforeBg = true;
+        updatePlayBtn(id);
+      }).catch(() => {});
     } else {
       d.audio.pause();
       d.wasPlayingBeforeBg = false;
+      updatePlayBtn(id);
     }
+  }
+
+  function updatePlayBtn(id) {
+    const d = decks[id];
+    const btn = document.getElementById('play' + id);
+    const playing = d.hasTrack && (!d.audio.paused || d.scratching);
+    btn.textContent = playing ? I18N[lang].pause : I18N[lang].play;
+    btn.classList.toggle('playing', playing);
   }
 
   function cueStop(id) {
@@ -2561,7 +2787,15 @@
     if (!d.hasTrack) return;
     d.audio.pause();
     d.wasPlayingBeforeBg = false;
-    d.audio.currentTime = 0;
+    d.audio.currentTime = d.hotCues[0] !== null ? d.hotCues[0] : 0;
+    updatePlayBtn(id);
+    drawRealWaveform(id);
+  }
+
+  function nudge(id, sec) {
+    const d = decks[id];
+    if (!d.hasTrack) return;
+    d.audio.currentTime = Math.max(0, Math.min((d.audio.duration || 9999), d.audio.currentTime + sec));
     drawRealWaveform(id);
   }
 
@@ -2573,337 +2807,356 @@
     document.getElementById('loopBtn' + id).classList.toggle('active', d.loopOn);
   }
 
-  function nudge(id, sec) {
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    const maxT = isFinite(d.audio.duration) ? d.audio.duration : Infinity;
-    d.audio.currentTime = Math.min(maxT, Math.max(0, d.audio.currentTime + sec));
-    drawRealWaveform(id);
+  function setGain(id, val) {
+    const v = parseFloat(val);
+    decks[id].setUserGain(v);
+    document.getElementById('gVal' + id).textContent = Math.round(v * 100) + '%';
+  }
+
+  function setEQ(id, band, val) {
+    const v = parseFloat(val);
+    decks[id].setUserEQ(band, v);
+    const map = { high: 'hVal', mid: 'mVal', low: 'lVal' };
+    document.getElementById(map[band] + id).textContent = (v > 0 ? '+' : '') + v + 'dB';
+  }
+
+  function setBipolarFilter(id, val) {
+    const v = parseFloat(val);
+    decks[id].setBipolarFilter(v);
+    const el = document.getElementById('fVal' + id);
+    if (v === 0) el.textContent = '0%';
+    else if (v < 0) el.textContent = `LPF ${Math.abs(v)}%`;
+    else el.textContent = `HPF +${v}%`;
+  }
+
+  function setSpeed(id, val) {
+    const v = parseFloat(val);
+    decks[id].setUserSpeed(v);
+    document.getElementById('sVal' + id).textContent = Math.round(v * 100) + '%';
   }
 
   function toggleEcho(id) {
-    const d = decks[id];
-    d.setEcho(!d.echoOn);
-    document.getElementById('echoBtn' + id).classList.toggle('fx-on', d.echoOn);
+    ensureAudioReady(); decks[id].rebuildGraph();
+    const on = !decks[id].echoOn;
+    decks[id].setEcho(on);
+    document.getElementById('echoBtn' + id).classList.toggle('fx-on', on);
   }
 
   function toggleFlanger(id) {
-    const d = decks[id];
-    d.setFlanger(!d.flOn);
-    document.getElementById('flangeBtn' + id).classList.toggle('fx-on', d.flOn);
+    ensureAudioReady(); decks[id].rebuildGraph();
+    const on = !decks[id].flOn;
+    decks[id].setFlanger(on);
+    document.getElementById('flangeBtn' + id).classList.toggle('fx-on', on);
   }
-
-  function setGain(id, v) { decks[id].setUserGain(parseFloat(v)); document.getElementById('gVal' + id).textContent = Math.round(v * 100) + '%'; }
-  function setEQ(id, band, v) { decks[id].setUserEQ(band, parseFloat(v)); document.getElementById(band[0] + 'Val' + id).textContent = v + 'dB'; }
-  function setBipolarFilter(id, v) {
-    const n = parseInt(v, 10);
-    decks[id].setBipolarFilter(n);
-    const lbl = n === 0 ? '0%' : (n < 0 ? `LPF ${Math.abs(n)}%` : `HPF ${n}%`);
-    document.getElementById('fVal' + id).textContent = lbl;
-  }
-  function setSpeed(id, v) { const n = parseFloat(v); decks[id].setUserSpeed(n); document.getElementById('sVal' + id).textContent = Math.round(n * 100) + '%'; }
 
   function applyCrossfaderGains(v) {
     const gainA = Math.cos(v * 0.5 * Math.PI);
-    const gainB = Math.cos((1 - v) * 0.5 * Math.PI);
-    if (decks.A.cfGain) decks.A.cfGain.gain.value = gainA;
-    if (decks.B.cfGain) decks.B.cfGain.gain.value = gainB;
+    const gainB = Math.sin(v * 0.5 * Math.PI);
 
-    if (!decks.A.isGraphConnected) decks.A.audio.volume = Math.min(1, gainA);
-    else decks.A.audio.volume = 1;
+    if (decks.A.isGraphConnected && decks.A.cfGain) {
+      decks.A.cfGain.gain.value = gainA;
+      decks.A.audio.volume = 1;
+    } else {
+      decks.A.audio.volume = Math.min(1, gainA);
+    }
 
-    if (!decks.B.isGraphConnected) decks.B.audio.volume = Math.min(1, gainB);
-    else decks.B.audio.volume = 1;
+    if (decks.B.isGraphConnected && decks.B.cfGain) {
+      decks.B.cfGain.gain.value = gainB;
+      decks.B.audio.volume = 1;
+    } else {
+      decks.B.audio.volume = Math.min(1, gainB);
+    }
   }
 
-  function updateCrossfader(val, cancelAnim = true) {
-    if (cancelAnim && cfAnimId) {
+  function updateCrossfader(val, cancelRunningAnim = true) {
+    if (cancelRunningAnim && cfAnimId) {
       cancelAnimationFrame(cfAnimId);
       cfAnimId = null;
     }
-    const v = Math.min(1, Math.max(0, parseFloat(val)));
+    const v = parseFloat(val);
     cfValue = v;
     document.getElementById('cf').value = v;
-    const pB = Math.round(v * 100);
-    document.getElementById('cfLabel').textContent = `A ${100 - pB}% | B ${pB}%`;
     applyCrossfaderGains(v);
+    const pctB = Math.round(v * 100);
+    const pctA = 100 - pctB;
+    document.getElementById('cfLabel').textContent = `A ${pctA}% | B ${pctB}%`;
   }
-  updateCrossfader(0.5);
 
-  function autoTransition(targetVal, durationMs = 2400, onComplete = null) {
+  function autoTransition(target) {
     ensureAudioReady();
-    if (cfAnimId) {
-      cancelAnimationFrame(cfAnimId);
-      cfAnimId = null;
-    }
-    const targetDeckId = targetVal === 0 ? 'A' : 'B';
-    const targetDeck = decks[targetDeckId];
-    if (targetDeck.hasTrack && targetDeck.audio.paused) {
-      targetDeck.rebuildGraph();
-      targetDeck.audio.play().catch(() => {});
-    }
-
+    if (cfAnimId) cancelAnimationFrame(cfAnimId);
     const startVal = cfValue;
     const startTime = performance.now();
+    const durationMs = 1800;
 
     function step(now) {
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / durationMs);
+      const t = Math.min(1, (now - startTime) / durationMs);
       const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      const nextVal = startVal + (targetVal - startVal) * ease;
-      updateCrossfader(nextVal, false);
-
+      updateCrossfader(startVal + (target - startVal) * ease, false);
       if (t < 1) {
         cfAnimId = requestAnimationFrame(step);
       } else {
         cfAnimId = null;
-        if (typeof onComplete === 'function') onComplete();
       }
     }
-
     cfAnimId = requestAnimationFrame(step);
   }
 
+  function playSFX(type) {
+    ensureAudioReady();
+    if (!ctx || !masterGain) return;
+    const now = ctx.currentTime;
+    try { if (navigator.vibrate) navigator.vibrate(25); } catch (_) {}
+
+    if (type === 'horn') {
+      [440, 554.37, 659.25].forEach(freq => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.14, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(g); g.connect(masterGain);
+        osc.start(now); osc.stop(now + 0.56);
+      });
+    } else if (type === 'siren') {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.linearRampToValueAtTime(1180, now + 0.35);
+      osc.frequency.linearRampToValueAtTime(520, now + 0.7);
+      g.gain.setValueAtTime(0.24, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.76);
+    } else if (type === 'drop') {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150, now);
+      osc.frequency.exponentialRampToValueAtTime(34, now + 0.65);
+      g.gain.setValueAtTime(0.45, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.72);
+    } else if (type === 'laser') {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(1800, now);
+      osc.frequency.exponentialRampToValueAtTime(180, now + 0.32);
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now); osc.stop(now + 0.35);
+    }
+  }
+
   function addAlbum(files) {
+    if (!files || !files.length) return;
     for (const f of files) playlist.push(f);
+    renderPlaylist();
+    if (autoDJ && !decks.A.hasTrack && playlist.length > 0) {
+      playlistIdx = 0;
+      loadTrack('A', playlist[0]);
+    }
+  }
+
+  function renderPlaylist() {
     const box = document.getElementById('playlistBox');
+    if (!playlist.length) {
+      box.innerHTML = `<div style="color:var(--muted); font-size:11.5px; text-align:center; padding:12px;">${I18N[lang].emptyAlbum}</div>`;
+      return;
+    }
     box.innerHTML = '';
     playlist.forEach((f, idx) => {
       const row = document.createElement('div');
       row.className = 'pl-row';
       row.innerHTML = `<span>${idx + 1}. ${f.name}</span>
         <div class="pl-acts">
-          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadFromPl('A',${idx})">A</button>
-          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadFromPl('B',${idx})">B</button>
+          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadTrack('A', playlist[${idx}])">A</button>
+          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadTrack('B', playlist[${idx}])">B</button>
         </div>`;
       box.appendChild(row);
     });
   }
 
-  function loadFromPl(deck, idx) {
-    playlistIdx = idx;
-    loadTrack(deck, playlist[idx]);
-    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-  }
-
-  let builtInAutoIdx = 0;
-
   function toggleAutoDJ() {
-    ensureAudioReady();
     autoDJ = !autoDJ;
-    const b = document.getElementById('autoDjBtn');
-    b.textContent = 'Auto-DJ: ' + (autoDJ ? 'ON' : 'OFF');
-    b.classList.toggle('active', autoDJ);
-
-    if (!autoDJ) {
-      autoTransitionLock = false;
-      return;
+    const btn = document.getElementById('autoDjBtn');
+    btn.textContent = autoDJ ? 'Auto-DJ: ON' : 'Auto-DJ: OFF';
+    btn.classList.toggle('active', autoDJ);
+    if (autoDJ && playlist.length > 0 && !decks.A.hasTrack && !decks.B.hasTrack) {
+      playlistIdx = 0;
+      loadTrack('A', playlist[0]);
     }
-
-    if (playlist.length > 0) {
-      if (!decks.A.hasTrack) loadTrack('A', playlist[0]);
-      if (playlist.length >= 2 && !decks.B.hasTrack) {
-        loadTrack('B', playlist[1]);
-        playlistIdx = 1;
-      }
-      if (decks.A.audio.paused && decks.B.audio.paused) {
-        updateCrossfader(0);
-        setTimeout(() => togglePlay('A'), 180);
-      }
-      return;
-    }
-
-    if (decks.A.hasTrack || decks.B.hasTrack) {
-      if (!decks.A.hasTrack) loadBuiltInBeat('A', 0, false, false);
-      if (!decks.B.hasTrack) loadBuiltInBeat('B', 1, false, false);
-      if (decks.A.audio.paused && decks.B.audio.paused) {
-        updateCrossfader(0);
-        setTimeout(() => togglePlay('A'), 180);
-      }
-      return;
-    }
-
-    builtInAutoIdx = 1;
-    loadBuiltInBeat('A', 0, false, true);
-    loadBuiltInBeat('B', 1, false, true);
-    updateCrossfader(0);
-    setTimeout(() => togglePlay('A'), 220);
   }
 
-  function handleAutoNext(finished) {
-    if (!autoDJ || autoTransitionLock) return;
-    autoTransitionLock = true;
-    const next = finished === 'A' ? 'B' : 'A';
-
-    if (!decks[next].hasTrack) {
-      if (playlist.length > 0) {
-        playlistIdx = (playlistIdx + 1) % playlist.length;
-        loadTrack(next, playlist[playlistIdx]);
-      } else {
-        builtInAutoIdx = (builtInAutoIdx + 1) % BUILTIN_BEATS.length;
-        loadBuiltInBeat(next, builtInAutoIdx, false, false);
-      }
-    }
-
-    setTimeout(() => {
-      syncBpm(next);
-      if (decks[next].audio.paused) togglePlay(next);
-      autoTransition(next === 'A' ? 0 : 1, 2500, () => {
-        decks[finished].audio.pause();
-        decks[finished].audio.currentTime = 0;
-        if (playlist.length > 1) {
-          playlistIdx = (playlistIdx + 1) % playlist.length;
-          loadTrack(finished, playlist[playlistIdx]);
-        } else if (playlist.length === 0) {
-          builtInAutoIdx = (builtInAutoIdx + 1) % BUILTIN_BEATS.length;
-          loadBuiltInBeat(finished, builtInAutoIdx, false, false);
-        }
-        autoTransitionLock = false;
-      });
-    }, 150);
+  function handleAutoNext(endedId) {
+    if (!playlist.length) return;
+    playlistIdx = (playlistIdx + 1) % playlist.length;
+    const nextDeck = endedId === 'A' ? 'B' : 'A';
+    loadTrack(nextDeck, playlist[playlistIdx]);
+    autoTransition(nextDeck === 'B' ? 1 : 0);
+    autoTransitionLock = false;
   }
 
-  function playSFX(type) {
-    ensureAudioReady();
-    if (!ctx || !masterGain) return;
-    const osc = ctx.createOscillator(), g = ctx.createGain();
-    osc.connect(g); g.connect(masterGain);
-    const now = ctx.currentTime;
-    if (type === 'horn') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(440, now); g.gain.setValueAtTime(0.28, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.6); osc.start(now); osc.stop(now + 0.6); }
-    else if (type === 'siren') { osc.type = 'triangle'; osc.frequency.setValueAtTime(600, now); osc.frequency.linearRampToValueAtTime(1200, now + 0.4); osc.frequency.linearRampToValueAtTime(600, now + 0.8); g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.85); osc.start(now); osc.stop(now + 0.85); }
-    else if (type === 'drop') { osc.type = 'sine'; osc.frequency.setValueAtTime(160, now); osc.frequency.exponentialRampToValueAtTime(32, now + 0.9); g.gain.setValueAtTime(0.55, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.95); osc.start(now); osc.stop(now + 0.95); }
-    else if (type === 'laser') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(1800, now); osc.frequency.exponentialRampToValueAtTime(120, now + 0.35); g.gain.setValueAtTime(0.25, now); g.gain.exponentialRampToValueAtTime(0.01, now + 0.36); osc.start(now); osc.stop(now + 0.36); }
+  function encodeWavBlob(leftCh, rightCh, sampleRate) {
+    const len = Math.min(leftCh.length, rightCh.length);
+    const buffer = new ArrayBuffer(44 + len * 4);
+    const view = new DataView(buffer);
+
+    function writeString(offset, str) {
+      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+    }
+
+    writeString(0, 'RIFF');
+    view.setUint32(4, 36 + len * 4, true);
+    writeString(8, 'WAVE');
+    writeString(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 2, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 4, true);
+    view.setUint16(32, 4, true);
+    view.setUint16(34, 16, true);
+    writeString(36, 'data');
+    view.setUint32(40, len * 4, true);
+
+    let offset = 44;
+    for (let i = 0; i < len; i++) {
+      const l = Math.max(-1, Math.min(1, leftCh[i]));
+      const r = Math.max(-1, Math.min(1, rightCh[i]));
+      view.setInt16(offset, l < 0 ? l * 0x8000 : l * 0x7FFF, true);
+      view.setInt16(offset + 2, r < 0 ? r * 0x8000 : r * 0x7FFF, true);
+      offset += 4;
+    }
+
+    return new Blob([buffer], { type: 'audio/wav' });
+  }
+
+  function flattenFloatChunks(chunks) {
+    const total = chunks.reduce((acc, arr) => acc + arr.length, 0);
+    const out = new Float32Array(total);
+    let pos = 0;
+    for (const arr of chunks) {
+      out.set(arr, pos);
+      pos += arr.length;
+    }
+    return out;
   }
 
   function toggleRecord() {
     ensureAudioReady();
-    const b = document.getElementById('recBtn');
-    if (!ctx || !masterGain) return;
-
+    const btn = document.getElementById('recBtn');
     if (!isRecordingWav) {
+      if (!ctx || !masterGain) return;
+      wavLeftChunks = [];
+      wavRightChunks = [];
+      wavTotalSamples = 0;
+      wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
+      wavRecNode.onaudioprocess = (ev) => {
+        if (!isRecordingWav) return;
+        const maxSamples = ctx.sampleRate * 600;
+        if (wavTotalSamples >= maxSamples) return;
+        const inL = ev.inputBuffer.getChannelData(0);
+        const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
+        wavLeftChunks.push(new Float32Array(inL));
+        wavRightChunks.push(new Float32Array(inR));
+        wavTotalSamples += inL.length;
+      };
+      masterGain.connect(wavRecNode);
+      wavRecNode.connect(ctx.destination);
+      isRecordingWav = true;
+      btn.textContent = I18N[lang].recStop;
+      btn.classList.add('rec-active');
+    } else {
+      isRecordingWav = false;
+      btn.textContent = I18N[lang].recStart;
+      btn.classList.remove('rec-active');
+      if (wavRecNode) {
+        try { masterGain.disconnect(wavRecNode); } catch (_) {}
+        try { wavRecNode.disconnect(); } catch (_) {}
+        wavRecNode.onaudioprocess = null;
+        wavRecNode = null;
+      }
+      const leftFlat = flattenFloatChunks(wavLeftChunks);
+      const rightFlat = flattenFloatChunks(wavRightChunks);
       wavLeftChunks = [];
       wavRightChunks = [];
       wavTotalSamples = 0;
 
-      wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
-      wavRecNode.onaudioprocess = (e) => {
-        if (!isRecordingWav) return;
-        const L = e.inputBuffer.getChannelData(0);
-        const R = e.inputBuffer.numberOfChannels > 1 ? e.inputBuffer.getChannelData(1) : L;
-        wavLeftChunks.push(new Float32Array(L));
-        wavRightChunks.push(new Float32Array(R));
-        wavTotalSamples += L.length;
-      };
-      masterGain.connect(wavRecNode);
-      wavRecNode.connect(ctx.destination);
-
-      isRecordingWav = true;
-      b.textContent = I18N[lang].recStop;
-      b.classList.add('rec-active');
-    } else {
-      isRecordingWav = false;
-      if (wavRecNode) {
-        try { masterGain.disconnect(wavRecNode); wavRecNode.disconnect(); } catch (_) {}
-        wavRecNode = null;
-      }
-      b.textContent = I18N[lang].recStart;
-      b.classList.remove('rec-active');
-
-      if (wavTotalSamples > 0) {
-        const leftMerged = new Float32Array(wavTotalSamples);
-        const rightMerged = new Float32Array(wavTotalSamples);
-        let pos = 0;
-        for (let i = 0; i < wavLeftChunks.length; i++) {
-          leftMerged.set(wavLeftChunks[i], pos);
-          rightMerged.set(wavRightChunks[i], pos);
-          pos += wavLeftChunks[i].length;
-        }
-        const wavBlob = encodeWavBuffer(leftMerged, rightMerged, ctx.sampleRate);
-        const downloadUrl = URL.createObjectURL(wavBlob);
+      if (leftFlat.length > 0 && ctx) {
+        const wavBlob = encodeWavBlob(leftFlat, rightFlat, ctx.sampleRate);
+        const url = URL.createObjectURL(wavBlob);
         const a = document.createElement('a');
-        a.href = downloadUrl;
-        a.download = 'Islam_Tarek_Mix_' + Date.now() + '.wav';
+        a.href = url;
+        a.download = `IslamTarek_DJ_Mix_${Date.now()}.wav`;
         a.click();
-        setTimeout(() => { try { URL.revokeObjectURL(downloadUrl); } catch (_) {} }, 15000);
-        wavLeftChunks = [];
-        wavRightChunks = [];
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
       }
     }
   }
 
   function fmt(s) {
-    if (!s || !isFinite(s)) return '00:00';
-    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    if (!s || isNaN(s) || !isFinite(s)) return '00:00';
+    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') {
-      ensureAudioReady();
+  let lastUiTick = 0;
+  function loopUI(now = 0) {
+    if (now - lastUiTick >= 65) {
+      lastUiTick = now;
       ['A', 'B'].forEach(id => {
         const d = decks[id];
-        if (d.hasTrack) d.rebuildGraph();
-        if (d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused) d.audio.play().catch(() => {});
-        updatePlayBtn(id);
-        drawRealWaveform(id);
-      });
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    drawRealWaveform('A');
-    drawRealWaveform('B');
-  });
-
-  let lastT = performance.now();
-  function loop(now) {
-    const dt = Math.min(0.1, (now - lastT) / 1000);
-    lastT = now;
-    ['A', 'B'].forEach(id => {
-      const d = decks[id];
-      if (!d.hasTrack) return;
-      const dur = d.audio.duration;
-      document.getElementById('cur' + id).textContent = fmt(d.audio.currentTime);
-      document.getElementById('dur' + id).textContent = fmt(dur);
-      document.getElementById('vu' + id).style.width = d.getVuLevel() + '%';
-
-      if (!d.audio.paused && !d.scratching) {
-        d.angle = (d.angle + 120 * d.audio.playbackRate * dt) % 360;
-        document.getElementById('jog' + id).style.transform = `rotate(${d.angle}deg)`;
-        if (d.loopOn && d.audio.currentTime >= d.loopStart + 4 && d.audio.duration > 10) {
-          if (d.loopStart > 0) d.audio.currentTime = d.loopStart;
-        }
-        if (autoDJ && !autoTransitionLock && !d.loopOn && dur && isFinite(dur) && dur > 8 && (dur - d.audio.currentTime) <= 5) {
-          handleAutoNext(id);
-        }
-        if (d.waveData) {
+        if (d.hasTrack) {
+          if (d.loopOn && !d.audio.paused && d.audio.currentTime >= d.loopStart + 4) {
+            d.audio.currentTime = d.loopStart;
+          }
+          if (autoDJ && !autoTransitionLock && !d.audio.paused && d.audio.duration && isFinite(d.audio.duration)) {
+            const rem = d.audio.duration - d.audio.currentTime;
+            if (rem > 0 && rem <= 5.5) {
+              autoTransitionLock = true;
+              handleAutoNext(id);
+            }
+          }
+          document.getElementById('cur' + id).textContent = fmt(d.audio.currentTime);
+          document.getElementById('dur' + id).textContent = fmt(d.audio.duration);
           drawRealWaveform(id);
         }
-      }
-    });
-    requestAnimationFrame(loop);
+        document.getElementById('vu' + id).style.width = d.getVuLevel() + '%';
+      });
+    }
+    requestAnimationFrame(loopUI);
   }
 
   function applySwUpdate() {
     if (waitingSw) {
       waitingSw.postMessage({ type: 'SKIP_WAITING' });
-    } else {
-      window.location.reload(true);
     }
+    document.getElementById('updateBanner').style.display = 'none';
   }
 
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').then(reg => {
+  window.addEventListener('DOMContentLoaded', () => {
+    applyLanguage();
+    initLock();
+    requestAnimationFrame(loopUI);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+        reg.update().catch(() => {});
         if (reg.waiting) {
           waitingSw = reg.waiting;
           document.getElementById('updateBanner').style.display = 'flex';
         }
         reg.addEventListener('updatefound', () => {
-          const newWorker = reg.installing;
-          if (!newWorker) return;
-          newWorker.addEventListener('statechange', () => {
-            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-              waitingSw = newWorker;
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              waitingSw = nw;
               document.getElementById('updateBanner').style.display = 'flex';
             }
           });
@@ -2912,19 +3165,32 @@
 
       let refreshing = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!refreshing) {
-          refreshing = true;
-          window.location.reload();
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      ['A', 'B'].forEach(id => {
+        const d = decks[id];
+        if (d && d.hasTrack) {
+          d.wasPlayingBeforeBg = !d.audio.paused;
         }
       });
-    });
-  }
-
-  drawRealWaveform('A');
-  drawRealWaveform('B');
-  applyLanguage();
-  initLock();
-  requestAnimationFrame(loop);
+    } else if (document.visibilityState === 'visible') {
+      ensureAudioReady();
+      ['A', 'B'].forEach(id => {
+        const d = decks[id];
+        if (d && d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused && !d.scratching) {
+          d.audio.play().catch(() => {});
+        }
+        drawRealWaveform(id);
+      });
+    }
+  });
 </script>
 </body>
 </html>

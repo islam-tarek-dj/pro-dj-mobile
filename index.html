@@ -394,6 +394,9 @@
     </div>
     <input type="text" class="key-input" id="activationKeyInput" placeholder="PRO7-XXXX-XXXX">
     <button class="btn-unlock" data-i18n="unlockBtn" onclick="verifyActivation()">تفعيل وفتح الاستوديو</button>
+    <div style="margin-top:8px;">
+      <button onclick="restoreActivationBackup()" data-i18n="restoreBackupBtn" style="width:100%; border-color:#334155; color:#94a3b8; font-size:11px; padding:7px;">استرجاع تفعيل محفوظ مسبقاً</button>
+    </div>
     <div id="lockError" style="color:#f87171; font-size:12px; margin-top:8px; min-height:16px;"></div>
   </div>
 </div>
@@ -679,6 +682,16 @@
 </div>
 
 <script>
+  /* Domain Lock: يحمي الكود من النسخ على دومين آخر */
+  (function enforceDomainLock() {
+    const allowedHosts = ['moon-perfumes-eg.github.io', 'localhost', '127.0.0.1'];
+    const host = (window.location.hostname || '').toLowerCase();
+    if (host && !allowedHosts.includes(host)) {
+      document.body.innerHTML = '<div style="padding:32px;text-align:center;color:#f87171;font-family:sans-serif;"><h2>⚠️ نسخة غير مصرح بتشغيلها على هذا الرابط</h2><p>PRO DJ MOBILE STUDIO — By Islam Tarek (01019631902)</p></div>';
+      throw new Error('Unauthorized domain');
+    }
+  })();
+
   const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
   const MAX_TIME_KEY = 'itdj_max_seen_ts';
   let isUnlocked = false;
@@ -702,6 +715,7 @@
       copyId: 'نسخ الكود',
       copied: 'تم النسخ ✓',
       unlockBtn: 'تفعيل وفتح الاستوديو',
+      restoreBackupBtn: 'استرجاع تفعيل محفوظ مسبقاً',
       lockErr: 'مفتاح التفعيل غير صحيح! تواصل مع إسلام طارق (01019631902).',
       trialExpired: '⏳ انتهت مدة الـ 7 أيام التجريبية! تواصل مع إسلام طارق (01019631902) لتفعيل الاشتراك الشهري.',
       skinClub: 'الثيم: كلوب برو',
@@ -763,6 +777,7 @@
       copyId: 'Copy ID',
       copied: 'Copied ✓',
       unlockBtn: 'Activate & Open Studio',
+      restoreBackupBtn: 'Restore Saved License Backup',
       lockErr: 'Invalid Activation Key! Contact Islam Tarek (01019631902).',
       trialExpired: '⏳ Your 7-day trial has expired! Contact Islam Tarek (01019631902) to activate the monthly plan.',
       skinClub: 'Theme: Club Pro',
@@ -813,6 +828,35 @@
     }
   };
 
+  function copyActivationBackup() {
+    const seed = localStorage.getItem('itdj_mobile_seed') || '';
+    const key = localStorage.getItem('islam_dj_mob_key') || '';
+    if (!seed || !key) return;
+    const backupCode = btoa(JSON.stringify({ s: seed, k: key }));
+    navigator.clipboard.writeText(backupCode);
+    alert(lang === 'AR'
+      ? '✅ تم نسخ كود النسخة الاحتياطية لتفعيلك! احفظه في الملاحظات أو واتساب عشان تقدر ترجّع تفعيلك في أي وقت.'
+      : '✅ License backup code copied! Save it in Notes or WhatsApp so you can restore your activation anytime.');
+  }
+
+  async function restoreActivationBackup() {
+    const raw = prompt(lang === 'AR'
+      ? 'الصق كود النسخة الاحتياطية المحفوظ عندك:'
+      : 'Paste your saved license backup code:');
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(atob(raw.trim()));
+      if (!parsed || !parsed.s || !parsed.k) throw new Error('Invalid');
+      localStorage.setItem('itdj_mobile_seed', parsed.s);
+      currentDeviceId = await computeMobileDeviceId();
+      document.getElementById('deviceIdDisplay').textContent = currentDeviceId;
+      document.getElementById('activationKeyInput').value = parsed.k;
+      await verifyActivation();
+    } catch (_) {
+      alert(lang === 'AR' ? '❌ كود النسخة الاحتياطية غير صالح.' : '❌ Invalid backup code.');
+    }
+  }
+
   function renderGuideContent() {
     const box = document.getElementById('guideBodyContent');
     if (!box) return;
@@ -839,6 +883,11 @@
             <li><strong>الخطوة 5 (تبديل البيز):</strong> في لحظة دخول الدروب، ارفع <strong>Low B</strong> لـ 0dB وفي نفس اللحظة اخفض <strong>Low A</strong>، ثم انقل الـ Crossfader بالكامل نحو B.</li>
           </ul>
         </div>
+        <div class="guide-sec">
+          <h4>🔐 حماية التفعيل (نسخة احتياطية)</h4>
+          <p style="margin:0 0 8px; color:#94a3b8; font-size:11.5px;">احفظ نسخة من تفعيلك لاسترجاعها بسهولة لو مسحت بيانات المتصفح:</p>
+          <button onclick="copyActivationBackup()" style="width:100%; border-color:#00e5ff; color:#00e5ff;">📋 نسخ بيانات التفعيل الاحتياطية</button>
+        </div>
       `;
     } else {
       box.innerHTML = `
@@ -860,6 +909,11 @@
             <li><strong>Step 4:</strong> Press Play on <strong>Deck B</strong> on the downbeat and slide the Crossfader to the center.</li>
             <li><strong>Step 5 (Bass Swap):</strong> On the phrase drop, bring <strong>Low B</strong> up to 0dB while cutting <strong>Low A</strong> down, then slide the Crossfader full right to B.</li>
           </ul>
+        </div>
+        <div class="guide-sec">
+          <h4>🔐 License Backup</h4>
+          <p style="margin:0 0 8px; color:#94a3b8; font-size:11.5px;">Save a backup of your activation in case you clear browser data:</p>
+          <button onclick="copyActivationBackup()" style="width:100%; border-color:#00e5ff; color:#00e5ff;">📋 Copy License Backup Code</button>
         </div>
       `;
     }

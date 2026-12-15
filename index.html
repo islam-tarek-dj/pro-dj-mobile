@@ -1,3346 +1,1116 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#07090f">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="apple-mobile-web-app-title" content="Pro DJ Studio">
-<title>Islam Tarek Pro DJ Mobile v3.0 AI | إسلام طارق | 01019631902</title>
-<style>
-  :root {
-    --bg: #07090f;
-    --panel: #111624;
-    --panel-2: #0a0e18;
-    --border: #232d45;
-    --deck-a: #00e5ff;
-    --deck-b: #ff2a6d;
-    --accent: #f59e0b;
-    --success: #10b981;
-    --ai: #a855f7;
-    --accent-chat: #7c5cff;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRO DJ MOBILE STUDIO v3 — إسلام طارق</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: #101522;
+      --panel-2: #171e30;
+      --gold: #f5b942;
+      --gold-dim: rgba(245, 185, 66, 0.16);
+      --gold-border: rgba(245, 185, 66, 0.38);
+      --cyan: #25d0ff;
+      --green: #22c55e;
+      --danger: #ff5c5c;
+      --text: #f3f6fc;
+      --muted: #98a2b3;
+    }
 
-  body.skin-lounge {
-    --bg: #0c0e12; --panel: #151921; --panel-2: #101319;
-    --deck-a: #38bdf8; --deck-b: #fb923c; --accent: #a78bfa;
-  }
-  body.skin-battle {
-    --bg: #08050a; --panel: #140c1a; --panel-2: #0d0712;
-    --deck-a: #00ffcc; --deck-b: #ff0055; --accent: #ffe600;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  * {
-    box-sizing: border-box;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-  }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #192238 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+      line-height: 1.55;
+    }
 
-  body {
-    margin: 0;
-    padding: env(safe-area-inset-top, 6px) 8px 84px;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
 
-  #updateBanner {
-    display: none;
-    background: linear-gradient(90deg, #0284c7, #10b981);
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-  #updateBanner button {
-    background: #fff;
-    color: #041018;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 7px;
-    font-size: 11px;
-    font-weight: 800;
-  }
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
 
-  .wa-float-btn {
-    position: fixed;
-    bottom: 14px;
-    left: 14px;
-    z-index: 9000;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #25d366, #128c7e);
-    color: #fff;
-    border: 1.5px solid rgba(255,255,255,0.28);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    box-shadow: 0 8px 22px rgba(18, 140, 126, 0.52);
-  }
-  .wa-float-btn:active { transform: scale(0.92); }
-  .wa-float-btn svg { width: 22px; height: 22px; fill: #fff; }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--gold);
+    }
 
-  .ai-chat-fab {
-    position: fixed;
-    bottom: 68px;
-    left: 14px;
-    z-index: 9001;
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    padding: 0;
-    background: linear-gradient(135deg, #7c5cff, #4f46e5);
-    color: #fff;
-    border: 1.5px solid rgba(255,255,255,0.26);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    box-shadow: 0 8px 22px rgba(124, 92, 255, 0.5);
-  }
-  .ai-chat-fab:active { transform: scale(0.92); }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
 
-  .ai-chat-modal {
-    position: fixed;
-    bottom: 124px;
-    left: 14px;
-    width: min(360px, calc(100vw - 28px));
-    height: 440px;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--accent-chat);
-    border-radius: 16px;
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    z-index: 9500;
-  }
-  .ai-chat-modal.open { display: flex; }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
 
-  .chat-header {
-    padding: 10px 13px;
-    background: var(--panel-2);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .chat-header-title { font-weight: 800; font-size: 13px; color: #e9d5ff; }
-  .chat-close {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-size: 18px;
-    padding: 2px 6px;
-  }
-  .quick-questions {
-    display: flex;
-    gap: 5px;
-    padding: 8px 10px 4px;
-    flex-wrap: wrap;
-    background: var(--panel-2);
-  }
-  .quick-q-btn {
-    background: #182033;
-    border: 1px solid var(--border);
-    color: #cbd5e1;
-    border-radius: 999px;
-    padding: 4px 9px;
-    font-size: 10.5px;
-    font-weight: 700;
-  }
-  .chat-messages {
-    flex: 1;
-    padding: 10px 12px;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .msg {
-    max-width: 88%;
-    padding: 8px 11px;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.6;
-    white-space: pre-line;
-    user-select: text;
-    -webkit-user-select: text;
-  }
-  .msg.bot {
-    align-self: flex-start;
-    background: #1b2336;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .msg.user {
-    align-self: flex-end;
-    background: var(--accent-chat);
-    color: #fff;
-  }
-  .chat-input-row {
-    display: flex;
-    gap: 6px;
-    padding: 9px 10px;
-    border-top: 1px solid var(--border);
-    background: var(--panel-2);
-  }
-  .chat-input-row input {
-    flex: 1;
-    background: #0d121f;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 10px;
-    color: #fff;
-    font-size: 12.5px;
-    outline: none;
-    user-select: text;
-    -webkit-user-select: text;
-  }
-  .chat-input-row button {
-    background: var(--accent-chat);
-    border: none;
-    border-radius: 10px;
-    padding: 8px 13px;
-    color: #fff;
-    font-weight: 800;
-    font-size: 12px;
-  }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
 
-  #lockScreen {
-    position: fixed; inset: 0; z-index: 9999;
-    background: radial-gradient(circle at top, #172038 0%, #05070c 85%);
-    display: flex; align-items: center; justify-content: center; padding: 16px;
-  }
-  .lock-card {
-    width: 100%; max-width: 420px; background: var(--panel);
-    border: 1px solid var(--border); border-top: 3px solid var(--accent);
-    border-radius: 16px; padding: 20px; text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.85);
-  }
-  .lock-card h2 {
-    margin: 0 0 6px; font-size: 19px;
-    background: linear-gradient(90deg, var(--deck-a), #ffffff, var(--deck-b));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .dev-badge {
-    display: inline-block; font-size: 10.5px; color: var(--accent);
-    border: 1px solid rgba(245,158,11,0.45); background: rgba(245,158,11,0.08);
-    padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 700;
-  }
-  .device-id-box {
-    background: #060911; border: 1px dashed #00e5ff; border-radius: 10px;
-    padding: 10px; margin-bottom: 12px; display: flex;
-    justify-content: space-between; align-items: center; gap: 8px;
-  }
-  .device-id-code {
-    font-family: monospace; font-size: 13.5px; font-weight: 800;
-    color: #00e5ff; direction: ltr; user-select: text;
-  }
-  .key-input, .url-input {
-    width: 100%; padding: 10px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--panel-2); color: #fff; font-size: 13px;
-    user-select: text; -webkit-user-select: text;
-  }
-  .key-input { font-family: monospace; text-align: center; margin-bottom: 10px; direction: ltr; }
-  .btn-unlock {
-    width: 100%; padding: 12px; border-radius: 9px; border: none;
-    background: linear-gradient(90deg, var(--deck-a), #38bdf8);
-    color: #041018; font-weight: 800; font-size: 14px;
-  }
-  .btn-wa-lock {
-    width: 100%; padding: 10px; border-radius: 9px; border: none;
-    background: linear-gradient(90deg, #25d366, #128c7e);
-    color: #fff; font-weight: 800; font-size: 12.5px; margin-top: 8px;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
+    .btn:hover {
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
 
-  #guideModal {
-    position: fixed; inset: 0; z-index: 9998;
-    background: rgba(3, 5, 10, 0.92);
-    display: none; align-items: center; justify-content: center;
-    padding: 12px;
-  }
-  #guideModal.open { display: flex; }
-  .guide-card {
-    width: 100%; max-width: 540px; height: 84vh; max-height: 84vh;
-    background: var(--panel); border: 1px solid var(--border);
-    border-top: 3px solid var(--deck-a); border-radius: 16px;
-    display: flex; flex-direction: column; overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.9);
-  }
-  .guide-head {
-    padding: 12px 14px; background: var(--panel-2);
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    flex-shrink: 0;
-  }
-  .guide-head h3 { margin: 0; font-size: 14px; color: var(--deck-a); }
-  .guide-body {
-    flex: 1 1 auto;
-    min-height: 0;
-    padding: 14px;
-    overflow-y: scroll;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y !important;
-    overscroll-behavior: contain;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    font-size: 12.5px;
-    line-height: 1.75;
-    color: #e2e8f0;
-  }
-  .guide-body * { touch-action: pan-y !important; }
-  .guide-sec {
-    background: var(--panel-2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 11px 13px;
-  }
-  .guide-sec h4 { margin: 0 0 6px; font-size: 13px; color: var(--accent); }
-  .guide-sec ul { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; }
-  .guide-best {
-    border-color: rgba(16, 185, 129, 0.45);
-    background: rgba(16, 185, 129, 0.08);
-  }
-  .guide-best h4 { color: #34d399; }
+    .btn-gold {
+      background: var(--gold);
+      color: #080a0f;
+      border-color: var(--gold);
+    }
 
-  header {
-    background: var(--panel); border: 1px solid var(--border);
-    border-top: 3px solid var(--accent); border-radius: 12px;
-    padding: 7px 9px; display: flex; flex-direction: column; gap: 5px;
-  }
-  .head-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .head-top h1 {
-    margin: 0; font-size: 13.5px; font-weight: 800;
-    background: linear-gradient(90deg, var(--deck-a), #fff, var(--deck-b));
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .sig { font-size: 9.5px; color: var(--accent); font-weight: 700; }
-  .top-btns { display: flex; gap: 5px; align-items: center; }
-  .head-actions { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; align-items: center; }
-  .head-actions button, .head-actions select {
-    background: #182033; color: var(--text); border: 1px solid var(--border);
-    padding: 5px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
-  }
-  button.active { background: var(--accent); color: #090b10; border-color: var(--accent); }
-  button.ai-active { background: linear-gradient(90deg, #9333ea, #ec4899) !important; color: #fff !important; border-color: #c084fc !important; }
-  button.ai-analyzing { transform: scale(0.97); box-shadow: 0 0 14px rgba(192, 132, 252, 0.7); }
-  button.rec-active { background: #ef4444; color: #fff; border-color: #ef4444; }
+    .btn-ai {
+      background: linear-gradient(135deg, #f5b942, #ff8a2b);
+      color: #090b10;
+      border: none;
+    }
 
-  #licenseBadge {
-    font-size: 10px;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid #10b981;
-    color: #6ee7b7;
-    padding: 4px 8px;
-    border-radius: 8px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
+    .btn.is-active,
+    .btn.active {
+      outline: 2px solid var(--cyan);
+      box-shadow: 0 0 16px rgba(37, 208, 255, 0.45);
+    }
 
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-  .tab-btn {
-    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-    padding: 9px 4px; border-radius: 10px; font-weight: 800; font-size: 11px;
-  }
-  .tab-btn.active { background: var(--deck-a); color: #041018; border-color: var(--deck-a); }
+    /* AI Mix Bar (Top & Bottom) */
+    .ai-mix-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.14), rgba(37, 208, 255, 0.1));
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+    }
 
-  .section { display: none; flex-direction: column; gap: 8px; }
-  .section.active { display: flex; }
+    .ai-mix-status {
+      font-size: 13px;
+      color: var(--text);
+    }
 
-  .parallel-waves {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 7px 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    direction: ltr;
-  }
-  .pw-row { display: flex; flex-direction: column; gap: 2px; }
-  .pw-meta {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 10px; font-weight: 800;
-  }
-  .pw-title {
-    max-width: 58%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .wave-canvas {
-    width: 100%; height: 38px; display: block;
-    border-radius: 6px; background: #060911;
-    border: 1px solid #1e293b; touch-action: none;
-  }
+    .ai-mix-status strong {
+      color: var(--gold);
+    }
 
-  .decks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; direction: ltr; }
-  .deck-card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
-  }
-  .deck-card.a { border-top: 3px solid var(--deck-a); }
-  .deck-card.b { border-top: 3px solid var(--deck-b); }
+    /* Main Decks Grid */
+    .decks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
 
-  .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-  .deck-head strong { font-size: 12px; }
-  .a .deck-head strong { color: var(--deck-a); }
-  .b .deck-head strong { color: var(--deck-b); }
+    @media (max-width: 860px) {
+      .decks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-  .bpm-pill {
-    font-family: monospace; font-size: 10px; font-weight: 800;
-    background: #070b14; border: 1px solid var(--border);
-    padding: 2px 6px; border-radius: 6px; color: var(--accent);
-  }
+    .deck-card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 16px;
+    }
 
-  .load-btn {
-    background: #1b253b; border: 1px solid #324369; color: #fff;
-    padding: 4px 7px; border-radius: 7px; font-size: 10px; font-weight: 800;
-  }
+    .deck-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
 
-  .vu-wrap {
-    height: 6px; width: 100%; background: #060911;
-    border-radius: 4px; overflow: hidden; border: 1px solid #1e293b;
-  }
-  .vu-fill {
-    height: 100%; width: 0%;
-    background: linear-gradient(90deg, #10b981 0%, #10b981 65%, #f59e0b 85%, #ef4444 100%);
-  }
+    .deck-name {
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--gold);
+    }
 
-  .jog-row { display: flex; align-items: center; justify-content: space-around; gap: 6px; }
-  .jog {
-    width: 72px; height: 72px; border-radius: 50%; flex-shrink: 0;
-    background: repeating-radial-gradient(circle, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 6px),
-                radial-gradient(circle, #1e293b 22%, #090d16 26%, #111827 72%, #040609 100%);
-    border: 2.5px solid var(--deck-a); position: relative;
-    display: flex; align-items: center; justify-content: center; touch-action: none;
-    cursor: grab; will-change: transform;
-  }
-  .b .jog { border-color: var(--deck-b); }
-  .jog.scratch-active { box-shadow: 0 0 18px var(--deck-a); border-color: #ffffff; }
-  .b .jog.scratch-active { box-shadow: 0 0 18px var(--deck-b); border-color: #ffffff; }
-  .jog-mark { position: absolute; top: 4px; width: 3.5px; height: 22%; background: #fff; border-radius: 2px; }
-  .jog-lbl { font-size: 7.5px; font-weight: 800; color: var(--muted); text-align: center; pointer-events: none; }
+    .bpm-pill {
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
 
-  .side-ctrls { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-  .sync-btn {
-    background: rgba(0, 229, 255, 0.14); border: 1px solid var(--deck-a);
-    color: var(--deck-a); padding: 6px 4px; font-size: 10px;
-  }
-  .b .sync-btn {
-    background: rgba(255, 42, 109, 0.14); border-color: var(--deck-b); color: var(--deck-b);
-  }
+    canvas.wave-canvas {
+      width: 100%;
+      height: 76px;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      display: block;
+      margin-bottom: 12px;
+    }
 
-  .ai-stem-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-  .ai-stem-btn {
-    background: rgba(168, 85, 247, 0.14);
-    border: 1px solid rgba(168, 85, 247, 0.55);
-    color: #e9d5ff;
-    padding: 5px 2px;
-    font-size: 9.5px;
-    font-weight: 800;
-  }
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
 
-  .hotcues-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-  .hc-btn {
-    padding: 6px 2px; font-size: 10px; font-weight: 800;
-    background: #0d1322; border: 1px solid #283552; color: #94a3b8;
-  }
-  .hc-btn.set-1 { background: rgba(16, 185, 129, 0.22); border-color: #10b981; color: #6ee7b7; }
-  .hc-btn.set-2 { background: rgba(59, 130, 246, 0.22); border-color: #3b82f6; color: #93c5fd; }
-  .hc-btn.set-3 { background: rgba(245, 158, 11, 0.22); border-color: #f59e0b; color: #fcd34d; }
-  .hc-btn.set-4 { background: rgba(236, 72, 153, 0.22); border-color: #ec4899; color: #f9a8d4; }
+    .eq-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 10px;
+      border-radius: 12px;
+    }
 
-  button {
-    border: 1px solid #2a3655; background: #182033; color: #fff;
-    padding: 8px 5px; border-radius: 8px; font-weight: 800; font-size: 11px;
-  }
-  button:active { transform: scale(0.97); filter: brightness(1.2); }
-  .btn-play { background: var(--success); border-color: var(--success); color: #04130d; font-size: 12px; padding: 8px 4px; }
-  .btn-play.playing { background: var(--accent); border-color: var(--accent); color: #120d02; }
-  .btn-cue { background: rgba(245,158,11,0.18); border-color: var(--accent); color: #fbbf24; }
-  .fx-on { background: #3b82f6 !important; border-color: #60a5fa !important; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .grid-2 button { padding: 6px 4px; font-size: 10px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
-  .grid-3 button { padding: 6px 3px; font-size: 10px; }
+    .slider-box label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
 
-  .inline-mixer {
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 6px 7px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .inline-mixer-title {
-    font-size: 9.5px; font-weight: 800; color: var(--accent); text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    padding-bottom: 3px; margin-bottom: 1px;
-  }
-  .sl-grp { display: flex; flex-direction: column; gap: 0px; }
-  .sl-lbl {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 9.5px; color: var(--muted); font-weight: 700;
-  }
-  .sl-lbl span:last-child { color: #e2e8f0; font-family: monospace; font-size: 9.5px; }
-  .inline-mixer input[type=range] {
-    width: 100%; height: 22px; accent-color: var(--deck-a);
-    touch-action: none; margin: 0; direction: ltr;
-  }
-  .b .inline-mixer input[type=range] { accent-color: var(--deck-b); }
+    .slider-box input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+    }
 
-  .box {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 12px; padding: 9px;
-  }
-  .cf-head { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; margin-bottom: 4px; direction: ltr; }
-  .cf-ratio { font-size: 10px; color: var(--accent); background: #070a12; padding: 2px 8px; border-radius: 6px; font-family: monospace; }
-  input[type=range] { width: 100%; height: 30px; accent-color: var(--deck-a); touch-action: none; margin: 0; direction: ltr; }
-  #cf { accent-color: #ffffff; }
+    /* Mixer + FX + Pads */
+    .studio-tools {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
 
-  .sfx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .sfx-btn { background: linear-gradient(135deg, #1b2640, #0e1424); border-color: #3b82f6; padding: 13px 6px; font-size: 12px; }
+    @media (max-width: 960px) {
+      .studio-tools {
+        grid-template-columns: 1fr;
+      }
+    }
 
-  .genre-pills { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 6px; }
-  .genre-pill {
-    background: #141c2e; border: 1px solid #2b3a5c; color: #cbd5e1;
-    padding: 5px 10px; border-radius: 999px; font-size: 10.5px; white-space: nowrap;
-  }
-  .genre-pill.active { background: var(--deck-a); color: #041018; border-color: var(--deck-a); }
+    .tool-box {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 16px;
+    }
 
-  .pl-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    padding: 8px 4px; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 11.5px;
-  }
-  .pl-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pl-acts { display: flex; gap: 5px; flex-shrink: 0; direction: ltr; }
-  .pl-acts button { padding: 6px 10px; font-size: 10.5px; }
-  .bpm-tag {
-    font-size: 9.5px; color: var(--accent); background: rgba(245,158,11,0.12);
-    padding: 1px 6px; border-radius: 5px; margin-inline-start: 4px; font-family: monospace;
-  }
-</style>
+    .tool-box h3 {
+      font-size: 15px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .pads-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .pad-btn {
+      padding: 12px 6px;
+      border-radius: 10px;
+      border: 1px solid rgba(37, 208, 255, 0.35);
+      background: rgba(37, 208, 255, 0.09);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .pad-btn:active,
+    .pad-btn.hit {
+      background: var(--cyan);
+      color: #07090f;
+    }
+
+    /* Protection Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0, 0, 0, 0.82);
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      max-width: 720px;
+      margin: 24px auto;
+      background: var(--panel);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .legal-alert {
+      background: rgba(255, 92, 92, 0.1);
+      border: 1px solid rgba(255, 92, 92, 0.4);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      color: #ffd0d0;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold-dim);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    /* Floating AI Auto-Reply Button & Drawer */
+    .ai-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 9990;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--gold), #ff922b);
+      color: #080a0f;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(245, 185, 66, 0.4);
+    }
+
+    .ai-drawer {
+      display: none;
+      position: fixed;
+      bottom: 78px;
+      left: 20px;
+      width: min(410px, calc(100vw - 32px));
+      max-height: 78vh;
+      z-index: 9995;
+      background: var(--panel);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      overflow: hidden;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .ai-drawer.open {
+      display: flex;
+    }
+
+    .ai-drawer-head {
+      background: #161d2f;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ai-quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .chip-btn {
+      font-size: 11.5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-dim);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .ai-messages {
+      padding: 12px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      max-width: 92%;
+      white-space: pre-line;
+    }
+
+    .msg-bot {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      align-self: flex-start;
+    }
+
+    .msg-user {
+      background: var(--gold);
+      color: #080a0f;
+      font-weight: 700;
+      align-self: flex-end;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0c101a;
+    }
+
+    .ai-input-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-
-<div id="updateBanner">
-  <span data-i18n="updateMsg">🚀 يتوفر تحديث جديد للتطبيق!</span>
-  <button onclick="applySwUpdate()" data-i18n="updateNow">تحديث الآن</button>
-</div>
-
-<button id="aiChatFab" class="ai-chat-fab" type="button" onclick="toggleAiChat()" aria-label="مساعد AI" title="مساعد AI">🤖</button>
-
-<section id="aiChatModal" class="ai-chat-modal" aria-label="مساعد البرنامج">
-  <div class="chat-header">
-    <span class="chat-header-title" data-i18n="aiChatTitle">🤖 مساعد Pro DJ Studio</span>
-    <button class="chat-close" type="button" onclick="toggleAiChat()" aria-label="إغلاق">&times;</button>
-  </div>
-
-  <div class="quick-questions">
-    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('أسعار الباقات والدفع')">أسعار الباقات</button>
-    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('إيه هو AI MIX و AI Vocal و AI Beat؟')">أدوات AI</button>
-    <button class="quick-q-btn" type="button" onclick="sendQuickQuestion('عندي مشكلة في الصوت أو التفعيل والدعم')">الدعم وحل المشاكل</button>
-  </div>
-
-  <div id="chatMessages" class="chat-messages">
-    <div class="msg bot" data-i18n="aiWelcome">أهلًا بك في Pro DJ Mobile Studio! اسألني عن أسعار الباقات، أدوات الميكس والـ AI، أو حل أي مشكلة والتواصل مع الدعم (01019631902).</div>
-  </div>
-
-  <form id="chatForm" class="chat-input-row" onsubmit="handleChatSubmit(event)">
-    <input id="chatInput" type="text" placeholder="اكتب سؤالك هنا..." autocomplete="off" />
-    <button type="submit" data-i18n="sendBtn">إرسال</button>
-  </form>
-</section>
-
-<a class="wa-float-btn" aria-label="واتساب إسلام طارق" title="واتساب 01019631902" href="https://wa.me/201019631902?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D8%A7%D9%83%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20PRO%20DJ%20MOBILE%20STUDIO" target="_blank" rel="noopener">
-  <svg viewBox="0 0 32 32"><path d="M16 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.71A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.6c-2.01 0-3.98-.54-5.7-1.56l-.41-.24-3.98 1.01 1.06-3.88-.27-.42A10.55 10.55 0 0 1 5.4 16C5.4 10.16 10.16 5.4 16 5.4S26.6 10.16 26.6 16 21.84 26.6 16 26.6zm5.81-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.56-1.58-.95-.84-1.58-1.88-1.77-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.35-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.07 1.3 3.28c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.88-.77 2.14-1.51.26-.74.26-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg>
-</a>
-
-<div id="lockScreen">
-  <div class="lock-card">
-    <h2>PRO DJ MOBILE STUDIO v3.0 AI</h2>
-    <div class="dev-badge" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
-    <p data-i18n="lockDesc" style="font-size:12px; color:#94a3b8; margin:0 0 12px;">
-      هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو الاشتراك:
-    </p>
-    <div class="device-id-box">
-      <div style="text-align:start;">
-        <div data-i18n="devIdLabel" style="font-size:10px; color:#94a3b8;">كود بصمة الموبايل (Device ID)</div>
-        <div class="device-id-code" id="deviceIdDisplay">...</div>
-      </div>
-      <button id="copyIdBtn" data-i18n="copyId" onclick="copyDeviceId()" style="border-color:#00e5ff; color:#00e5ff; padding:7px 11px;">نسخ الكود</button>
-    </div>
-    <input type="text" class="key-input" id="activationKeyInput" placeholder="PRO7-XXXX-XXXX">
-    <button class="btn-unlock" data-i18n="unlockBtn" onclick="verifyActivation()">تفعيل وفتح الاستوديو</button>
-    <button class="btn-wa-lock" onclick="sendDeviceIdWhatsApp()">
-      <span>💬</span>
-      <span data-i18n="sendWaIdBtn">ابعت كود جهازك واتساب لإسلام طارق</span>
-    </button>
-    <div style="margin-top:8px;">
-      <button onclick="restoreActivationBackup()" data-i18n="restoreBackupBtn" style="width:100%; border-color:#334155; color:#94a3b8; font-size:11px; padding:7px;">استرجاع تفعيل محفوظ مسبقاً</button>
-    </div>
-    <div id="lockError" style="color:#f87171; font-size:12px; margin-top:8px; min-height:16px;"></div>
-  </div>
-</div>
-
-<div id="guideModal" onclick="if(event.target===this) closeGuide()">
-  <div class="guide-card">
-    <div class="guide-head">
-      <h3 id="guideModalTitle">📖 دليل إرشاد التطبيق واحتراف الدمج</h3>
-      <div style="display:flex; gap:6px;">
-        <button id="guideLangSwitch" onclick="toggleLang()" style="padding:5px 9px; border-color:#00e5ff; color:#00e5ff; font-size:11px;">English</button>
-        <button id="guideCloseBtn" onclick="closeGuide()" style="padding:5px 10px; border-color:#ef4444; color:#fca5a5; font-size:11px;">إغلاق ✕</button>
-      </div>
-    </div>
-    <div class="guide-body" id="guideBodyContent"></div>
-  </div>
-</div>
-
-<header>
-  <div class="head-top">
-    <div>
-      <h1>PRO DJ MOBILE STUDIO v3.0 AI</h1>
-      <div class="sig" data-i18n="devBadge">By Islam Tarek | إسلام طارق | 01019631902</div>
-    </div>
-    <div class="top-btns">
-      <button id="guideBtn" data-i18n="guideBtn" onclick="openGuide()" style="padding:5px 8px; border-color:#f59e0b; color:#fbbf24;">📖 الدليل</button>
-      <button id="lockLangBtn" data-i18n="toggleBtn" onclick="toggleLang()" style="padding:5px 8px; border-color:#00e5ff; color:#00e5ff;">English</button>
-    </div>
-  </div>
-  <div class="head-actions">
-    <span id="licenseBadge"></span>
-    <button id="aiMixBtn" onclick="toggleAiMixMode()" style="border-color:#c084fc; color:#e9d5ff; background:rgba(168,85,247,0.16);">✨ AI MIX: OFF</button>
-    <select id="skinSelect" onchange="changeSkin(this.value)">
-      <option value="" data-i18n="skinClub">الثيم: كلوب برو</option>
-      <option value="skin-lounge" data-i18n="skinLounge">الثيم: كافيه لاونج</option>
-      <option value="skin-battle" data-i18n="skinBattle">الثيم: باتل سكراتش</option>
-    </select>
-    <button id="autoDjBtn" onclick="toggleAutoDJ()">Auto-DJ: OFF</button>
-    <button id="recBtn" data-i18n="recStart" onclick="toggleRecord()">● تسجيل WAV</button>
-    <button data-i18n="installBtn" onclick="showInstallTip()" style="border-color:#10b981; color:#6ee7b7;">📲 تثبيت كتطبيق</button>
-  </div>
-</header>
-
-<div class="tabs">
-  <button class="tab-btn active" data-i18n="tabDecks" onclick="switchTab('decks', this)">🎛️ الدمج والمكسر</button>
-  <button class="tab-btn" data-i18n="tabFx" onclick="switchTab('fx', this)">⚡ المؤثرات واللوبس</button>
-  <button class="tab-btn" data-i18n="tabPlaylist" onclick="switchTab('playlist', this)">🎵 الألبوم والمكتبة</button>
-</div>
-
-<div id="tab-decks" class="section active">
-  <div class="parallel-waves">
-    <div class="pw-row">
-      <div class="pw-meta">
-        <span class="pw-title" style="color:var(--deck-a)">A: <span id="nameA" data-i18n="pickTrack">اختر أغنية من موبايلك</span></span>
-        <span style="font-family:monospace; color:var(--muted);"><span id="curA">00:00</span> / <span id="durA">00:00</span></span>
-      </div>
-      <canvas class="wave-canvas" id="waveA" height="38"></canvas>
-    </div>
-    <div class="pw-row">
-      <div class="pw-meta">
-        <span class="pw-title" style="color:var(--deck-b)">B: <span id="nameB" data-i18n="pickTrack">اختر أغنية من موبايلك</span></span>
-        <span style="font-family:monospace; color:var(--muted);"><span id="curB">00:00</span> / <span id="durB">00:00</span></span>
-      </div>
-      <canvas class="wave-canvas" id="waveB" height="38"></canvas>
-    </div>
-  </div>
-
-  <div class="decks-grid">
-    <div class="deck-card a">
-      <div class="deck-head">
-        <strong>DECK A</strong>
-        <span class="bpm-pill" id="bpmA">-- BPM</span>
-        <input type="file" id="fileA" accept="*/*" hidden onchange="handleFileInput('A', this)">
-        <button class="load-btn" data-i18n="loadA" onclick="triggerFilePick('A')">+ A</button>
-      </div>
-      <div class="vu-wrap"><div class="vu-fill" id="vuA"></div></div>
-      <div style="font-size:9px; color:var(--muted); min-height:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="statusA"></div>
-
-      <div class="jog-row">
-        <div class="jog" id="jogA"><div class="jog-mark"></div><div class="jog-lbl">SCRATCH<br>A</div></div>
-        <div class="side-ctrls">
-          <button class="sync-btn" onclick="syncBpm('A')">SYNC A</button>
-          <button class="btn-cue" onclick="cueStop('A')">CUE</button>
-          <button id="loopBtnA" onclick="toggleLoop4('A')">LOOP 4s</button>
-        </div>
-      </div>
-
-      <div class="ai-stem-row">
-        <button class="ai-stem-btn" id="aiVocalA" onclick="toggleAiStem('A', 'vocal')">🎤 AI Vocal</button>
-        <button class="ai-stem-btn" id="aiBeatA" onclick="toggleAiStem('A', 'beat')">🥁 AI Beat</button>
-      </div>
-
-      <div class="hotcues-grid">
-        <button class="hc-btn" id="hcA0" onclick="triggerHotCue('A',0)">CUE 1</button>
-        <button class="hc-btn" id="hcA1" onclick="triggerHotCue('A',1)">CUE 2</button>
-        <button class="hc-btn" id="hcA2" onclick="triggerHotCue('A',2)">CUE 3</button>
-        <button class="hc-btn" id="hcA3" onclick="triggerHotCue('A',3)">CUE 4</button>
-      </div>
-
-      <button class="btn-play" id="playA" onclick="togglePlay('A')">تشغيل</button>
-
-      <div class="inline-mixer">
-        <div class="inline-mixer-title" data-i18n="mixHeadA">🎚️ الصوت والمكسر A</div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="gainA">الصوت (Gain)</span><span id="gValA">100%</span></div>
-          <input type="range" id="gainSliderA" min="0" max="1.5" step="0.05" value="1" oninput="setGain('A',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="highA">عالي (High)</span><span id="hValA">0dB</span></div>
-          <input type="range" id="highSliderA" min="-24" max="12" step="1" value="0" oninput="setEQ('A','high',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="midA">متوسط (Mid)</span><span id="mValA">0dB</span></div>
-          <input type="range" id="midSliderA" min="-24" max="12" step="1" value="0" oninput="setEQ('A','mid',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="lowA">بيز (Low)</span><span id="lValA">0dB</span></div>
-          <input type="range" id="lowSliderA" min="-24" max="12" step="1" value="0" oninput="setEQ('A','low',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="filterA">فلتر (LPF/HPF)</span><span id="fValA">0%</span></div>
-          <input type="range" id="filterSliderA" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('A',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="speedA">السرعة (BPM)</span><span id="sValA">100%</span></div>
-          <input type="range" id="speedSliderA" min="0.75" max="1.25" step="0.005" value="1" oninput="setSpeed('A',this.value)">
-        </div>
-      </div>
-    </div>
-
-    <div class="deck-card b">
-      <div class="deck-head">
-        <strong>DECK B</strong>
-        <span class="bpm-pill" id="bpmB">-- BPM</span>
-        <input type="file" id="fileB" accept="*/*" hidden onchange="handleFileInput('B', this)">
-        <button class="load-btn" data-i18n="loadB" onclick="triggerFilePick('B')">+ B</button>
-      </div>
-      <div class="vu-wrap"><div class="vu-fill" id="vuB"></div></div>
-      <div style="font-size:9px; color:var(--muted); min-height:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="statusB"></div>
-
-      <div class="jog-row">
-        <div class="jog" id="jogB"><div class="jog-mark"></div><div class="jog-lbl">SCRATCH<br>B</div></div>
-        <div class="side-ctrls">
-          <button class="sync-btn" onclick="syncBpm('B')">SYNC B</button>
-          <button class="btn-cue" onclick="cueStop('B')">CUE</button>
-          <button id="loopBtnB" onclick="toggleLoop4('B')">LOOP 4s</button>
-        </div>
-      </div>
-
-      <div class="ai-stem-row">
-        <button class="ai-stem-btn" id="aiVocalB" onclick="toggleAiStem('B', 'vocal')">🎤 AI Vocal</button>
-        <button class="ai-stem-btn" id="aiBeatB" onclick="toggleAiStem('B', 'beat')">🥁 AI Beat</button>
-      </div>
-
-      <div class="hotcues-grid">
-        <button class="hc-btn" id="hcB0" onclick="triggerHotCue('B',0)">CUE 1</button>
-        <button class="hc-btn" id="hcB1" onclick="triggerHotCue('B',1)">CUE 2</button>
-        <button class="hc-btn" id="hcB2" onclick="triggerHotCue('B',2)">CUE 3</button>
-        <button class="hc-btn" id="hcB3" onclick="triggerHotCue('B',3)">CUE 4</button>
-      </div>
-
-      <button class="btn-play" id="playB" onclick="togglePlay('B')">تشغيل</button>
-
-      <div class="inline-mixer">
-        <div class="inline-mixer-title" data-i18n="mixHeadB">🎚️ الصوت والمكسر B</div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="gainB">الصوت (Gain)</span><span id="gValB">100%</span></div>
-          <input type="range" id="gainSliderB" min="0" max="1.5" step="0.05" value="1" oninput="setGain('B',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="highB">عالي (High)</span><span id="hValB">0dB</span></div>
-          <input type="range" id="highSliderB" min="-24" max="12" step="1" value="0" oninput="setEQ('B','high',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="midB">متوسط (Mid)</span><span id="mValB">0dB</span></div>
-          <input type="range" id="midSliderB" min="-24" max="12" step="1" value="0" oninput="setEQ('B','mid',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="lowB">بيز (Low)</span><span id="lValB">0dB</span></div>
-          <input type="range" id="lowSliderB" min="-24" max="12" step="1" value="0" oninput="setEQ('B','low',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="filterB">فلتر (LPF/HPF)</span><span id="fValB">0%</span></div>
-          <input type="range" id="filterSliderB" min="-100" max="100" step="2" value="0" oninput="setBipolarFilter('B',this.value)">
-        </div>
-        <div class="sl-grp">
-          <div class="sl-lbl"><span data-i18n="speedB">السرعة (BPM)</span><span id="sValB">100%</span></div>
-          <input type="range" id="speedSliderB" min="0.75" max="1.25" step="0.005" value="1" oninput="setSpeed('B',this.value)">
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="box">
-    <div class="cf-head">
-      <span style="color:var(--deck-a)">◀ DECK A</span>
-      <span class="cf-ratio" id="cfLabel">A 50% | B 50%</span>
-      <span style="color:var(--deck-b)">DECK B ▶</span>
-    </div>
-    <input type="range" id="cf" dir="ltr" min="0" max="1" step="0.01" value="0.5" oninput="updateCrossfader(this.value)">
-    <div class="grid-3" style="margin-top:6px;">
-      <button data-i18n="fadeA" onclick="autoTransition(0)">◀ انتقال A</button>
-      <button onclick="triggerAiSmartMix()" style="border-color:#c084fc; color:#e9d5ff; background:rgba(168,85,247,0.18);">✨ AI Drop Mix</button>
-      <button data-i18n="fadeB" onclick="autoTransition(1)">انتقال B ▶</button>
-    </div>
-  </div>
-</div>
-
-<div id="tab-fx" class="section">
-  <div class="decks-grid">
-    <div class="deck-card a">
-      <div class="deck-head"><strong>FX & CUES A</strong></div>
-      <div class="grid-2">
-        <button id="echoBtnA" onclick="toggleEcho('A')">Echo A</button>
-        <button id="flangeBtnA" onclick="toggleFlanger('A')">Flanger A</button>
-      </div>
-      <div class="grid-2">
-        <button onclick="nudge('A',-5)">⏪ -5s</button>
-        <button onclick="nudge('A',5)">+5s ⏩</button>
-      </div>
-      <button onclick="applyAiAutoCues('A')" style="border-color:#c084fc; color:#e9d5ff;">✨ توزيع AI Cues A</button>
-      <button data-i18n="clearCuesA" onclick="clearHotCues('A')" style="border-color:#ef4444; color:#fca5a5;">مسح نقاط Hot Cues A</button>
-    </div>
-
-    <div class="deck-card b">
-      <div class="deck-head"><strong>FX & CUES B</strong></div>
-      <div class="grid-2">
-        <button id="echoBtnB" onclick="toggleEcho('B')">Echo B</button>
-        <button id="flangeBtnB" onclick="toggleFlanger('B')">Flanger B</button>
-      </div>
-      <div class="grid-2">
-        <button onclick="nudge('B',-5)">⏪ -5s</button>
-        <button onclick="nudge('B',5)">+5s ⏩</button>
-      </div>
-      <button onclick="applyAiAutoCues('B')" style="border-color:#c084fc; color:#e9d5ff;">✨ توزيع AI Cues B</button>
-      <button data-i18n="clearCuesB" onclick="clearHotCues('B')" style="border-color:#ef4444; color:#fca5a5;">مسح نقاط Hot Cues B</button>
-    </div>
-  </div>
-
-  <div class="box">
-    <div data-i18n="sfxTitle" style="font-size:12.5px; font-weight:800; text-align:center; margin-bottom:10px; color:#cbd5e1;">مؤثرات الدي جي الحية (Live DJ Pads)</div>
-    <div class="sfx-grid">
-      <button class="sfx-btn" onclick="playSFX('horn')">🎺 Air Horn</button>
-      <button class="sfx-btn" onclick="playSFX('siren')">🚨 DJ Siren</button>
-      <button class="sfx-btn" onclick="playSFX('drop')">💥 Bass Drop</button>
-      <button class="sfx-btn" onclick="playSFX('laser')">⚡ Laser Sweep</button>
-    </div>
-  </div>
-</div>
-
-<div id="tab-playlist" class="section">
-  <div class="box">
-    <strong data-i18n="onlineLibTitle" style="font-size:12px; color:var(--accent); display:block; margin-bottom:4px;">⚡ مكتبة Audius السريعة (حتى 100 تراك + تحكم كامل بالمكسر)</strong>
-    <p data-i18n="onlineLibHint" style="font-size:11px; color:var(--muted); margin:0 0 8px;">
-      اختر تصنيف أو ابحث بالاسم وحمّل على Deck A أو Deck B مع تحكم كامل في الـ High / Mid / Low / Filter:
-    </p>
-    <div class="genre-pills" id="genrePills">
-      <button class="genre-pill active" onclick="fetchAudiusTracks('techno', this)">Techno</button>
-      <button class="genre-pill" onclick="fetchAudiusTracks('melodic techno', this)">Anyma & Melodic</button>
-      <button class="genre-pill" onclick="fetchAudiusTracks('house', this)">House</button>
-      <button class="genre-pill" onclick="fetchAudiusTracks('anime', this)">Anime</button>
-      <button class="genre-pill" onclick="fetchLiveTechnoRadios(this)">📻 Live Techno Radio</button>
-    </div>
-    <div style="display:flex; gap:5px; margin-bottom:8px;">
-      <input type="text" id="onlineSearchInput" class="url-input" placeholder="ابحث في Audius: Techno, Anyma, House, Anime..." onkeydown="if(event.key==='Enter') searchOnlineCustom()">
-      <button style="border-color:#00e5ff; color:#00e5ff; padding:0 12px; white-space:nowrap;" onclick="searchOnlineCustom()" data-i18n="searchBtn">بحث</button>
-    </div>
-    <div id="onlineTracksBox" style="max-height:230px; overflow-y:auto; -webkit-overflow-scrolling:touch;"></div>
-  </div>
-
-  <div class="box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <strong data-i18n="beatsTitle" style="font-size:12.5px; color:#00e5ff;">مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)</strong>
-    </div>
-    <div id="builtInBeatsBox"></div>
-  </div>
-
-  <div class="box">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <strong data-i18n="albumTitle" style="font-size:12.5px;">أغاني موبايلك و iCloud (Auto-DJ)</strong>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
       <div>
-        <input type="file" id="albumInput" accept="*/*" multiple hidden onchange="addAlbum(this.files)">
-        <button data-i18n="addSongsBtn" onclick="document.getElementById('albumInput').click()" style="border-color:#00e5ff; color:#00e5ff; padding:6px 10px; font-size:11px;">+ إضافة من الموبايل</button>
+        <div class="brand-title">🎧 PRO DJ MOBILE STUDIO v3</div>
+        <div class="brand-sub" id="ownerLabel">المطور والمالك: إسلام طارق — حماية وحقوق ملكية © 2026 | تواصل: 01019631902</div>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" class="btn" type="button">EN / عربي</button>
+        <button id="openProtectionBtn" class="btn btn-gold" type="button">🛡️ الحماية والملكية (v3)</button>
+        <button id="openAiChatTopBtn" class="btn btn-ai" type="button">🤖 AI رد الرسائل</button>
+      </div>
+    </header>
+
+    <!-- TOP AI MIX BAR (Fixed & Unified) -->
+    <section class="ai-mix-strip" aria-label="AI Mix Top Bar">
+      <div class="ai-mix-status">
+        <strong>AI Mix (علوي):</strong> <span id="aiMixStatusTop">جاهز للتشغيل والمزامنة التلقائية بين Deck A و Deck B</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="aiMixTop" data-ai-mix="top" class="btn btn-gold ai-mix-btn" type="button">⚡ AI MIX</button>
+        <button id="autoDjToggleBtn" class="btn" type="button">🔁 Auto-DJ: OFF</button>
+      </div>
+    </section>
+
+    <!-- DECKS -->
+    <section class="decks-grid">
+      <!-- Deck A -->
+      <div class="deck-card" data-deck="A">
+        <div class="deck-header">
+          <span class="deck-name">DECK A — Techno Groove</span>
+          <span class="bpm-pill" id="bpmA">128.0 BPM</span>
+        </div>
+        <canvas id="waveA" class="wave-canvas"></canvas>
+        <div class="transport-row">
+          <button id="playA" class="btn btn-gold" type="button">▶ Play A</button>
+          <button id="cueA" class="btn" type="button">CUE</button>
+          <button id="syncA" class="btn" type="button">SYNC</button>
+          <button id="loopA" class="btn" type="button">LOOP 4s</button>
+        </div>
+        <div class="eq-row">
+          <div class="slider-box">
+            <label>LOW</label>
+            <input id="lowA" type="range" min="-12" max="12" value="0" />
+          </div>
+          <div class="slider-box">
+            <label>MID</label>
+            <input id="midA" type="range" min="-12" max="12" value="0" />
+          </div>
+          <div class="slider-box">
+            <label>HIGH</label>
+            <input id="highA" type="range" min="-12" max="12" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Deck B -->
+      <div class="deck-card" data-deck="B">
+        <div class="deck-header">
+          <span class="deck-name">DECK B — Deep House</span>
+          <span class="bpm-pill" id="bpmB">128.0 BPM</span>
+        </div>
+        <canvas id="waveB" class="wave-canvas"></canvas>
+        <div class="transport-row">
+          <button id="playB" class="btn btn-gold" type="button">▶ Play B</button>
+          <button id="cueB" class="btn" type="button">CUE</button>
+          <button id="syncB" class="btn" type="button">SYNC</button>
+          <button id="loopB" class="btn" type="button">LOOP 4s</button>
+        </div>
+        <div class="eq-row">
+          <div class="slider-box">
+            <label>LOW</label>
+            <input id="lowB" type="range" min="-12" max="12" value="0" />
+          </div>
+          <div class="slider-box">
+            <label>MID</label>
+            <input id="midB" type="range" min="-12" max="12" value="0" />
+          </div>
+          <div class="slider-box">
+            <label>HIGH</label>
+            <input id="highB" type="range" min="-12" max="12" value="0" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MIXER + FX + LIVE PADS -->
+    <section class="studio-tools">
+      <div class="tool-box">
+        <h3>🎛️ Crossfader & Master</h3>
+        <div class="slider-box" style="margin-bottom:12px;">
+          <label>Crossfader (Deck A ◄───► Deck B): <span id="xfadeVal">50%</span></label>
+          <input id="crossfader" type="range" min="0" max="100" value="50" />
+        </div>
+        <div class="slider-box">
+          <label>Master Volume: <span id="masterVal">80%</span></label>
+          <input id="masterVol" type="range" min="0" max="100" value="80" />
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <h3>✨ Live FX</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn fx-btn" data-fx="echo" type="button">Echo</button>
+          <button class="btn fx-btn" data-fx="filter" type="button">Filter Sweep</button>
+          <button class="btn fx-btn" data-fx="brake" type="button">Vinyl Brake</button>
+          <button class="btn fx-btn" data-fx="airhorn" type="button">Club Horn</button>
+        </div>
+      </div>
+
+      <div class="tool-box">
+        <h3>🥁 Live DJ Pads</h3>
+        <div class="pads-grid">
+          <button class="pad-btn" data-pad="kick" type="button">KICK</button>
+          <button class="pad-btn" data-pad="snare" type="button">SNARE</button>
+          <button class="pad-btn" data-pad="hat" type="button">HI-HAT</button>
+          <button class="pad-btn" data-pad="bass" type="button">SUB BASS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM AI MIX BAR (Unified with Top) -->
+    <section class="ai-mix-strip" aria-label="AI Mix Bottom Bar">
+      <div class="ai-mix-status">
+        <strong>AI Mix (سفلي):</strong> <span id="aiMixStatusBottom">متصل بنفس محرك AI Mix الموحد لإصدار v3</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="aiMixBottom" data-ai-mix="bottom" class="btn btn-gold ai-mix-btn" type="button">⚡ AI MIX</button>
+        <a class="btn" href="https://wa.me/201019631902" target="_blank" rel="noopener">💬 تواصل: 01019631902</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROTECTION MODAL (v3) -->
+  <div id="protectionModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="protTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+        <h2 id="protTitle" style="color:var(--gold);font-size:21px;">🛡️ حماية وحقوق ملكية — PRO DJ MOBILE STUDIO v3</h2>
+        <button id="closeProtectionBtn" class="btn" type="button">✕</button>
+      </div>
+
+      <p style="color:var(--muted);margin-bottom:10px;">
+        المطور والمالك الحصري: <strong style="color:var(--text);">إسلام طارق</strong> — جميع الحقوق محفوظة © 2026.
+      </p>
+
+      <p style="margin-bottom:10px;">
+        تطبيق <strong>PRO DJ MOBILE STUDIO v3</strong> وكافة أكواده البرمجية، تصميمه، محرك المكس، وأنظمة التفعيل والترخيص ملكية فكرية حصرية لـ <strong>إسلام طارق</strong>.
+      </p>
+
+      <div class="legal-alert">
+        <strong>تنبيه قانوني صارم ضد السرقة والاستغلال غير المصرح به:</strong>
+        <ul style="margin-top:8px;padding-right:20px;">
+          <li>يُمنع منعاً باتاً نسخ التطبيق أو إعادة بيعه أو تأجيره أو توزيعه أو رفعه بأي شكل دون إذن كتابي ومباشر من المالك.</li>
+          <li>يُحظر فك الشفرات أو التلاعب بمفاتيح التفعيل أو محاولة تخطي نظام الحماية والباقات.</li>
+          <li>أي سرقة أو قرصنة أو استغلال تجاري غير مرخص يعرّض مرتكبه <strong>للمساءلة القانونية</strong> والملاحقة النظامية الكاملة، مع الإيقاف الفوري للتفعيل.</li>
+        </ul>
+      </div>
+
+      <div class="contact-strip">
+        <div>
+          <div style="font-size:12px;color:var(--muted);">رقم التواصل الرسمي والتفعيل والدعم (إسلام طارق):</div>
+          <strong style="color:var(--gold);font-size:19px;direction:ltr;display:inline-block;">01019631902</strong>
+        </div>
+        <a class="btn btn-gold" href="https://wa.me/201019631902" target="_blank" rel="noopener" style="text-decoration:none;">
+          تواصل واتساب الآن
+        </a>
+      </div>
+
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;">
+        <button id="okProtectionBtn" class="btn btn-gold" type="button">موافق وأفهم الشروط</button>
       </div>
     </div>
-    <div id="playlistBox" style="max-height:220px; overflow-y:auto; -webkit-overflow-scrolling:touch;">
-      <div data-i18n="emptyAlbum" style="color:var(--muted); font-size:11.5px; text-align:center; padding:12px;">أضف أغاني من موبايلك أو iCloud لتشغيلها تلقائياً على Deck A و B.</div>
-    </div>
   </div>
-</div>
 
-<script>
-  (() => {
-    class DjActiveSessionGuard {
-      constructor(options = {}) {
-        this.audioContext = options.audioContext || null;
-        this.wakeLock = null;
-        this.isActive = true; // شغال تلقائياً مادام التطبيق مفتوح
-        this.started = false;
-        this.heartbeatTimer = null;
+  <!-- FLOATING AI AUTO-REPLY BUTTON -->
+  <button id="aiFabBtn" class="ai-fab" type="button">
+    🤖 AI رد الرسائل
+  </button>
+
+  <!-- AI AUTO-REPLY DRAWER (Covers All Customer Inquiries) -->
+  <aside id="aiDrawer" class="ai-drawer" aria-label="AI Customer Auto-Reply">
+    <div class="ai-drawer-head">
+      <div>
+        <strong style="color:var(--gold);">🤖 مساعد AI الفوري — v3</strong>
+        <div style="font-size:11px;color:var(--muted);">رد تلقائي على كل استفسارات العملاء</div>
+      </div>
+      <button id="closeAiDrawerBtn" class="btn" type="button" style="padding:4px 9px;">✕</button>
+    </div>
+
+    <div class="ai-quick-chips" id="aiQuickChips">
+      <button class="chip-btn" data-q="الباقات والأسعار" type="button">الباقات والأسعار</button>
+      <button class="chip-btn" data-q="طرق الدفع والتفعيل" type="button">طرق الدفع</button>
+      <button class="chip-btn" data-q="إزاي أحل مشاكل الصوت والتشغيل" type="button">حل المشاكل</button>
+      <button class="chip-btn" data-q="إزاي أستخدم التطبيق والـ AI Mix" type="button">طريقة الاستخدام</button>
+      <button class="chip-btn" data-q="التواصل مع إسلام طارق" type="button">التواصل المباشر</button>
+      <button class="chip-btn" data-q="الحقوق والحماية القانونية" type="button">الحماية القانونية</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg msg-bot">أهلاً بك في مساعد AI لـ <strong>PRO DJ MOBILE STUDIO v3</strong> (إسلام طارق).
+اسألني عن أي حاجة: الباقات، الدفع، التفعيل، حل أي مشكلة، طريقة الاستخدام، أو التواصل على <strong>01019631902</strong>.</div>
+    </div>
+
+    <form class="ai-input-row" id="aiChatForm">
+      <input id="aiChatInput" type="text" placeholder="اكتب سؤالك هنا (مثال: كام سعر الباقات؟)..." autocomplete="off" />
+      <button class="btn btn-gold" type="submit">إرسال</button>
+    </form>
+  </aside>
+
+  <script>
+    (function () {
+      // =========================================================
+      // 1) PROTECTION MODAL CONTROLS (v3)
+      // =========================================================
+      const modal = document.getElementById("protectionModal");
+      const openProtBtn = document.getElementById("openProtectionBtn");
+      const closeProtBtn = document.getElementById("closeProtectionBtn");
+      const okProtBtn = document.getElementById("okProtectionBtn");
+
+      function openProtection() {
+        if (modal) modal.style.display = "block";
+      }
+      function closeProtection() {
+        if (modal) modal.style.display = "none";
       }
 
-      attachAudioContext(ctxRef) {
-        if (!ctxRef) return;
-        this.audioContext = ctxRef;
-        this.resumeAudio();
-      }
-
-      detectGlobalAudioContext() {
-        if (this.audioContext) return this.audioContext;
-        if (typeof ctx !== 'undefined' && ctx && typeof ctx.resume === 'function') {
-          this.audioContext = ctx;
-          return ctx;
-        }
-        const candidates = [
-          window.ctx,
-          window.audioCtx,
-          window.audioContext,
-          window.djAudioContext,
-          window.mixerAudioContext
-        ];
-        for (const item of candidates) {
-          if (item && typeof item.resume === 'function' && 'state' in item) {
-            this.audioContext = item;
-            return item;
-          }
-        }
-        return null;
-      }
-
-      async keepScreenAwake() {
-        if (!this.isActive) return;
-        if (!('wakeLock' in navigator)) return;
-        if (document.visibilityState !== 'visible') return;
-
-        try {
-          if (this.wakeLock && !this.wakeLock.released) {
-            return;
-          }
-          this.wakeLock = await navigator.wakeLock.request('screen');
-          this.wakeLock.addEventListener('release', () => {
-            this.wakeLock = null;
-            if (this.isActive && document.visibilityState === 'visible') {
-              setTimeout(() => {
-                this.keepScreenAwake();
-              }, 250);
-            }
-          });
-        } catch (_) {}
-      }
-
-      async resumeAudio() {
-        const audioCtxRef = this.detectGlobalAudioContext();
-        if (!audioCtxRef) return;
-        try {
-          if (audioCtxRef.state === 'suspended' || audioCtxRef.state === 'interrupted') {
-            await audioCtxRef.resume();
-          }
-        } catch (_) {}
-      }
-
-      startHeartbeat() {
-        if (this.heartbeatTimer) clearInterval(this.heartbeatTimer);
-        this.heartbeatTimer = setInterval(() => {
-          if (!this.isActive) return;
-          if (document.visibilityState === 'visible') {
-            this.keepScreenAwake();
-            this.resumeAudio();
-          }
-        }, 15000);
-      }
-
-      init() {
-        if (this.started) return;
-        this.started = true;
-
-        this.keepScreenAwake();
-        this.resumeAudio();
-        this.startHeartbeat();
-
-        const wakeAndResume = async () => {
-          if (!this.isActive) return;
-          await this.resumeAudio();
-          await this.keepScreenAwake();
-        };
-
-        window.addEventListener('pointerdown', wakeAndResume, { passive: true });
-        window.addEventListener('touchstart', wakeAndResume, { passive: true });
-        window.addEventListener('click', wakeAndResume, { passive: true });
-        window.addEventListener('keydown', wakeAndResume, { passive: true });
-
-        document.addEventListener('visibilitychange', async () => {
-          if (document.visibilityState === 'visible' && this.isActive) {
-            await wakeAndResume();
-          }
+      if (openProtBtn) openProtBtn.addEventListener("click", openProtection);
+      if (closeProtBtn) closeProtBtn.addEventListener("click", closeProtection);
+      if (okProtBtn) okProtBtn.addEventListener("click", closeProtection);
+      if (modal) {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) closeProtection();
         });
-
-        window.addEventListener('focus', wakeAndResume);
-        window.addEventListener('pageshow', wakeAndResume);
       }
 
-      async setSessionActive(active) {
-        this.isActive = Boolean(active);
-        if (this.isActive) {
-          await this.resumeAudio();
-          await this.keepScreenAwake();
-        } else if (this.wakeLock && !this.wakeLock.released) {
-          try {
-            await this.wakeLock.release();
-          } catch (_) {}
-          this.wakeLock = null;
+      // =========================================================
+      // 2) WEB AUDIO ENGINE (DECKS A & B + PADS + FX)
+      // =========================================================
+      let audioCtx = null;
+      let masterGain = null;
+      let deckAPlaying = false;
+      let deckBPlaying = false;
+      let autoDjEnabled = false;
+      let loopA = false;
+      let loopB = false;
+      let loopTimerA = null;
+      let loopTimerB = null;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          masterGain = audioCtx.createGain();
+          const volEl = document.getElementById("masterVol");
+          masterGain.gain.value = volEl ? Number(volEl.value) / 100 : 0.8;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
         }
       }
-    }
 
-    const djSessionGuard = new DjActiveSessionGuard();
-    djSessionGuard.init();
-    window.djSessionGuard = djSessionGuard;
-  })();
-
-  (function safeInitGuard() {
-    const allowedHosts = ['islam-tarek-dj.github.io', 'moon-perfumes-eg.github.io', 'localhost', '127.0.0.1'];
-    const host = (window.location.hostname || '').toLowerCase();
-    if (host && !allowedHosts.includes(host) && !host.endsWith('.github.io')) {
-      document.body.innerHTML = '<div style="padding:32px;text-align:center;color:#f87171;font-family:sans-serif;"><h2>⚠️ نسخة غير مصرح بتشغيلها على هذا الرابط</h2><p>PRO DJ MOBILE STUDIO — By Islam Tarek (01019631902)</p></div>';
-      throw new Error('Unauthorized domain');
-    }
-    if ('caches' in window) {
-      caches.keys().then(keys => {
-        keys.forEach(k => {
-          if (k !== 'pro-dj-mobile-v3.0') caches.delete(k);
-        });
-      }).catch(() => {});
-    }
-  })();
-
-  const SECRET_SALT = 'ISLAM_TAREK_PRO_DJ_01019631902_SECRET_KEY_2026';
-  const MAX_TIME_KEY = 'itdj_max_seen_ts';
-  const AI_API_ENDPOINT = '';
-  let isUnlocked = false;
-  let lang = localStorage.getItem('itdj_mob_lang') || 'AR';
-  let currentDeviceId = '';
-  let waitingSw = null;
-  let onlineTrackList = [];
-  let currentLicenseStatus = null;
-  let isAiMixEnabled = false;
-
-  const I18N = {
-    AR: {
-      toggleBtn: 'English',
-      aiChatTitle: '🤖 مساعد Pro DJ Studio',
-      aiWelcome: 'أهلًا بك في Pro DJ Mobile Studio! اسألني عن أسعار الباقات، أدوات الميكس والـ AI، أو حل أي مشكلة والتواصل مع الدعم (01019631902).',
-      sendBtn: 'إرسال',
-      sendWaIdBtn: 'ابعت كود جهازك واتساب لإسلام طارق',
-      guideBtn: '📖 الدليل',
-      guideTitle: '📖 دليل إرشاد التطبيق واحتراف الدمج',
-      guideClose: 'إغلاق ✕',
-      updateMsg: '🚀 يتوفر تحديث جديد للتطبيق!',
-      updateNow: 'تحديث الآن',
-      devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
-      lockDesc: 'هذه النسخة محمية ببصمة الموبايل. ابعت كود جهازك لـ إسلام طارق (01019631902) للحصول على كود التجربة (7 أيام) أو الاشتراك:',
-      devIdLabel: 'كود بصمة الموبايل (Device ID)',
-      copyId: 'نسخ الكود',
-      copied: 'تم النسخ ✓',
-      unlockBtn: 'تفعيل وفتح الاستوديو',
-      restoreBackupBtn: 'استرجاع تفعيل محفوظ مسبقاً',
-      lockErr: 'مفتاح التفعيل غير صحيح! تواصل مع إسلام طارق (01019631902).',
-      trialExpired: '⏳ انتهت مدة الاشتراك! تواصل مع إسلام طارق (01019631902) لتجديد التفعيل.',
-      skinClub: 'الثيم: كلوب برو',
-      skinLounge: 'الثيم: كافيه لاونج',
-      skinBattle: 'الثيم: باتل سكراتش',
-      recStart: '● تسجيل WAV',
-      recStop: '■ حفظ WAV',
-      installBtn: '📲 تثبيت كتطبيق',
-      tabDecks: '🎛️ الدمج والمكسر',
-      tabFx: '⚡ المؤثرات واللوبس',
-      tabPlaylist: '🎵 الألبوم والمكتبة',
-      loadA: '+ A',
-      loadB: '+ B',
-      pickTrack: 'اختر أغنية من موبايلك',
-      analyzing: 'جاري تحليل الموجة والـ AI...',
-      loadedReady: 'جاهز للدمج والـ AI والـ SYNC',
-      loadFailed: 'تعذر قراءة الملف أو الرابط',
-      play: 'تشغيل',
-      pause: 'إيقاف',
-      fadeA: '◀ انتقال A',
-      fadeB: 'انتقال B ▶',
-      mixHeadA: '🎚️ الصوت والمكسر A',
-      mixHeadB: '🎚️ الصوت والمكسر B',
-      gainA: 'الصوت (Gain)',
-      highA: 'عالي (High)',
-      midA: 'متوسط (Mid)',
-      lowA: 'بيز (Low)',
-      filterA: 'فلتر (LPF/HPF)',
-      speedA: 'السرعة (BPM)',
-      gainB: 'الصوت (Gain)',
-      highB: 'عالي (High)',
-      midB: 'متوسط (Mid)',
-      lowB: 'بيز (Low)',
-      filterB: 'فلتر (LPF/HPF)',
-      speedB: 'السرعة (BPM)',
-      clearCuesA: 'مسح نقاط Hot Cues A',
-      clearCuesB: 'مسح نقاط Hot Cues B',
-      sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
-      onlineLibTitle: '⚡ مكتبة Audius السريعة (حتى 100 تراك + تحكم كامل بالمكسر)',
-      onlineLibHint: 'اختر تصنيف أو ابحث بالاسم وحمّل على Deck A أو Deck B مع تحكم كامل في الـ High / Mid / Low / Filter:',
-      searchBtn: 'بحث',
-      onlineLoadingHint: 'جاري جلب التراكات السريعة من Audius...',
-      beatsTitle: 'مكتبة Techno & RG House & Anyma (أوفلاين بدون نت)',
-      albumTitle: 'أغاني موبايلك و iCloud (Auto-DJ)',
-      addSongsBtn: '+ إضافة من الموبايل',
-      emptyAlbum: 'أضف أغاني من موبايلك أو iCloud لتشغيلها تلقائياً على Deck A و B.',
-      installTip: 'لتثبيت البرنامج كتطبيق على الشاشة الرئيسية:\n• في الآيفون (Safari): اضغط زر المشاركة (Share) ثم "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).\n• في الأندرويد (Chrome): اضغط الثلاث نقاط ثم "تثبيت التطبيق" (Install App).'
-    },
-    EN: {
-      toggleBtn: 'العربية',
-      aiChatTitle: '🤖 Pro DJ Studio AI Assistant',
-      aiWelcome: 'Welcome to Pro DJ Mobile Studio! Ask about pricing plans, AI/mixing tools, troubleshooting, or support (01019631902).',
-      sendBtn: 'Send',
-      sendWaIdBtn: 'Send Device ID via WhatsApp',
-      guideBtn: '📖 Guide',
-      guideTitle: '📖 App User Guide & AI Pro Mixing',
-      guideClose: 'Close ✕',
-      updateMsg: '🚀 New app update available!',
-      updateNow: 'Update Now',
-      devBadge: 'By Islam Tarek | إسلام طارق | 01019631902',
-      lockDesc: 'This version is hardware-locked to your phone. Send your Device ID to Islam Tarek (01019631902) for a 7-day trial or subscription:',
-      devIdLabel: 'Mobile Device ID',
-      copyId: 'Copy ID',
-      copied: 'Copied ✓',
-      unlockBtn: 'Activate & Open Studio',
-      restoreBackupBtn: 'Restore Saved License Backup',
-      lockErr: 'Invalid Activation Key! Contact Islam Tarek (01019631902).',
-      trialExpired: '⏳ Your subscription has expired! Contact Islam Tarek (01019631902) to renew.',
-      skinClub: 'Theme: Club Pro',
-      skinLounge: 'Theme: Cafe Lounge',
-      skinBattle: 'Theme: Battle Scratch',
-      recStart: '● Rec WAV',
-      recStop: '■ Save WAV',
-      installBtn: '📲 Install App',
-      tabDecks: '🎛️ Decks & Mixer',
-      tabFx: '⚡ FX & AI Cues',
-      tabPlaylist: '🎵 Album & Library',
-      loadA: '+ A',
-      loadB: '+ B',
-      pickTrack: 'Choose song from phone',
-      analyzing: 'AI analyzing waveform...',
-      loadedReady: 'Ready for AI Mix, EQ & SYNC',
-      loadFailed: 'Could not load file or stream',
-      play: 'PLAY',
-      pause: 'PAUSE',
-      fadeA: '◀ Fade A',
-      fadeB: 'Fade B ▶',
-      mixHeadA: '🎚️ Mixer & EQ A',
-      mixHeadB: '🎚️ Mixer & EQ B',
-      gainA: 'Gain',
-      highA: 'High EQ',
-      midA: 'Mid EQ',
-      lowA: 'Low Bass',
-      filterA: 'Filter (LPF/HPF)',
-      speedA: 'Tempo (BPM)',
-      gainB: 'Gain',
-      highB: 'High EQ',
-      midB: 'Mid EQ',
-      lowB: 'Low Bass',
-      filterB: 'Filter (LPF/HPF)',
-      speedB: 'Tempo (BPM)',
-      clearCuesA: 'Clear Hot Cues A',
-      clearCuesB: 'Clear Hot Cues B',
-      sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
-      onlineLibTitle: '⚡ Fast Audius Library (Up to 100 Tracks + Full Mixer EQ)',
-      onlineLibHint: 'Pick a genre or search by keyword and load onto Deck A or B with full High / Mid / Low / Filter control:',
-      searchBtn: 'Search',
-      onlineLoadingHint: 'Fetching fast tracks from Audius...',
-      beatsTitle: 'Offline Techno, RG House & Anyma Library',
-      albumTitle: 'Phone & iCloud Playlist (Auto-DJ)',
-      addSongsBtn: '+ Add from Phone',
-      emptyAlbum: 'Add songs from your phone or iCloud to auto-mix across Deck A & B.',
-      installTip: 'To install on Home Screen:\n• iPhone (Safari): Tap Share -> Add to Home Screen.\n• Android (Chrome): Tap Menu (⋮) -> Install App.'
-    }
-  };
-
-  function updateAiMixButtonUI() {
-    const btn = document.getElementById('aiMixBtn');
-    if (!btn) return;
-    btn.textContent = isAiMixEnabled ? '✨ AI MIX: ON' : '✨ AI MIX: OFF';
-    btn.classList.toggle('ai-active', isAiMixEnabled);
-  }
-
-  function triggerTrackAnalysisFeedback() {
-    if (!isAiMixEnabled) return;
-    const btn = document.getElementById('aiMixBtn');
-    if (!btn) return;
-    btn.classList.add('ai-analyzing');
-    setTimeout(() => btn.classList.remove('ai-analyzing'), 350);
-  }
-
-  function toggleAiMixMode() {
-    isAiMixEnabled = !isAiMixEnabled;
-    updateAiMixButtonUI();
-    if (isAiMixEnabled) {
-      triggerTrackAnalysisFeedback();
-      if (decks.A.hasTrack && decks.A.hotCues.every(c => c === null)) applyAiAutoCues('A');
-      if (decks.B.hasTrack && decks.B.hotCues.every(c => c === null)) applyAiAutoCues('B');
-    }
-  }
-
-  function toggleAiChat() {
-    const modal = document.getElementById('aiChatModal');
-    if (!modal) return;
-    modal.classList.toggle('open');
-    if (modal.classList.contains('open')) {
-      const inp = document.getElementById('chatInput');
-      if (inp) inp.focus();
-    }
-  }
-
-  function appendChatMessage(text, sender = 'bot') {
-    const box = document.getElementById('chatMessages');
-    if (!box) return;
-    const div = document.createElement('div');
-    div.className = `msg ${sender}`;
-    div.textContent = text;
-    box.appendChild(div);
-    box.scrollTop = box.scrollHeight;
-  }
-
-  function getLocalAssistantReply(question) {
-    const q = question.toLowerCase();
-    const devCodeText = currentDeviceId || 'ITDJ-XXXX-XXXX-XXXX';
-
-    if (lang === 'EN') {
-      if (q.includes('price') || q.includes('plan') || q.includes('sub') || q.includes('pay') || q.includes('cost')) {
-        return `Plans & Pricing:\n• 7 Days Free Trial\n• 1 Month: 500 EGP\n• 3 Months: 900 EGP\n• Lifetime: 2000 EGP\nPayment via InstaPay or Vodafone Cash to 01019631902, then send your Device ID (${devCodeText}) on WhatsApp to get your key.`;
+      function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.22) {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(gainVal, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + duration);
       }
-      if (q.includes('support') || q.includes('problem') || q.includes('issue') || q.includes('sound') || q.includes('error') || q.includes('whatsapp')) {
-        return `Support & Troubleshooting:\n• Screen stays awake while active; playback continues across tabs/apps and resumes on return or lock-screen controls.\n• Track won't load: check internet for Audius or load a local phone file / offline beat.\n• Activation / renewal issue: send your Device ID (${devCodeText}) to Islam Tarek on WhatsApp (01019631902).`;
+
+      function triggerPadSound(pad) {
+        const padBtn = document.querySelector(`.pad-btn[data-pad="${pad}"]`);
+        if (padBtn) {
+          padBtn.classList.add("hit");
+          setTimeout(() => padBtn.classList.remove("hit"), 160);
+        }
+        if (pad === "kick") {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.18);
+          g.gain.setValueAtTime(0.45, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          osc.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (pad === "snare") {
+          playTone(220, 0.11, "triangle", 0.25);
+        } else if (pad === "hat") {
+          playTone(6800, 0.05, "square", 0.08);
+        } else if (pad === "bass") {
+          playTone(65, 0.25, "sawtooth", 0.24);
+        }
       }
-      if (q.includes('mix') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('ai')) {
-        return `AI Tools:\n• AI MIX & AI Drop Mix: auto-matches BPM and swaps bass smoothly between Deck A and Deck B.\n• AI Vocal: cuts bass and boosts vocals.\n• AI Beat: cuts mids/vocals and keeps the beat.\n• Hot Cues (CUE 1–4): AI marks intro, build-up, and drops automatically.`;
-      }
-      if (q.includes('sync') || q.includes('loop') || q.includes('scratch') || q.includes('wav')) {
-        return `Deck Controls:\n• SYNC A / SYNC B: matches tempo (BPM) between decks.\n• LOOP 4s: repeats a 4-second loop.\n• SCRATCH: drag left/right on the platter for vinyl scratch.\n• ● Rec WAV: records your live mix as a WAV file.`;
-      }
-      return `I can help with:\n1) Plans & pricing (7 days free, 500 EGP / 1m, 900 EGP / 3m, 2000 EGP lifetime)\n2) AI MIX, AI Vocal/Beat, SYNC, LOOP 4s & WAV recording\n3) Troubleshooting & WhatsApp support (01019631902).`;
-    }
 
-    if (q.includes('باقة') || q.includes('باقات') || q.includes('سعر') || q.includes('أسعار') || q.includes('اشتراك') || q.includes('دفع') || q.includes('انستا') || q.includes('فودافون')) {
-      return `الباقات والأسعار:\n• تجربة مجانية: 7 أيام\n• شهر واحد: 500 EGP\n• 3 شهور: 900 EGP\n• مدى الحياة: 2000 EGP\nالدفع عبر InstaPay أو Vodafone Cash على رقم 01019631902، وبعدها ابعت كود جهازك (${devCodeText}) على واتساب لاستلام كود التفعيل.`;
-    }
-
-    if (q.includes('دعم') || q.includes('مشكلة') || q.includes('مشاكل') || q.includes('صوت') || q.includes('واقف') || q.includes('مهنج') || q.includes('تفعيل') || q.includes('كود') || q.includes('واتساب') || q.includes('إسلام')) {
-      return `حل المشاكل والتواصل مع الدعم:\n• الشاشة بتفضل نشطة مادام التطبيق مفتوح، والتشغيل مستمر عند التنقل بين التابات أو التطبيقات.\n• لو تراك أونلاين ما حملش: جرب تراك تاني من Audius أو شغّل ملف من موبايلك / مكتبة الأوفلاين.\n• لو في مشكلة في التفعيل أو التجديد: انسخ كود جهازك (${devCodeText}) وتواصل مع إسلام طارق على واتساب 01019631902.`;
-    }
-
-    if (q.includes('ai') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('دروب') || q.includes('ميكس')) {
-      return `أدوات الذكاء الاصطناعي:\n• AI MIX و AI Drop Mix: بيطابق سرعة التراكين ويعمل انتقال بيز ناعم بين Deck A و Deck B.\n• AI Vocal: بيكتم البيز ويبرز صوت الغناء.\n• AI Beat: بيكتم طبقات الصوت المتوسطة ويركز على الإيقاع.\n• Hot Cues (CUE 1–4): بيحدد نقاط الدخول والـ Build-up والـ Drop تلقائياً.`;
-    }
-
-    if (q.includes('sync') || q.includes('loop') || q.includes('لوب') || q.includes('سكراتش') || q.includes('wav') || q.includes('تسجيل') || q.includes('أغاني') || q.includes('مكتبة')) {
-      return `شرح أدوات الدمج:\n• SYNC A / SYNC B: بيطابق سرعة الأغنية (BPM) مع الأسطوانة التانية.\n• LOOP 4s: بيكرر مقطع 4 ثواني باستمرار.\n• SCRATCH: اسحب يمين وشمال على القرص الدوار لعمل سكراتش.\n• ● تسجيل WAV: بيسجل الميكس بتاعك وينزله كملف WAV على جهازك.\n• الألبوم والمكتبة: تقدر تشغّل من Audius (حتى 100 تراك) أو مكتبة الأوفلاين أو تضيف أغاني من موبايلك.`;
-    }
-
-    return `أقدر أساعدك في:\n1) أسعار الباقات (7 أيام مجانية، شهر 500 EGP، 3 شهور 900 EGP، مدى الحياة 2000 EGP)\n2) شرح AI MIX، AI Vocal/Beat، SYNC، LOOP 4s وتسجيل WAV\n3) حل أي مشكلة والتواصل مع إسلام طارق على واتساب 01019631902.`;
-  }
-
-  async function askAiAssistant(userText) {
-    const localReply = getLocalAssistantReply(userText);
-    if (!AI_API_ENDPOINT || !navigator.onLine) {
-      return localReply;
-    }
-
-    const box = document.getElementById('chatMessages');
-    const loadingMsg = document.createElement('div');
-    loadingMsg.className = 'msg bot';
-    loadingMsg.textContent = lang === 'AR' ? 'جاري التفكير...' : 'Thinking...';
-    box.appendChild(loadingMsg);
-    box.scrollTop = box.scrollHeight;
-
-    try {
-      const response = await fetch(AI_API_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: userText,
-          lang,
-          deviceId: currentDeviceId,
-          app: 'Pro DJ Mobile Studio v3.0 AI',
-          aiMixActive: isAiMixEnabled
-        })
+      document.querySelectorAll(".pad-btn").forEach((btn) => {
+        btn.addEventListener("click", () => triggerPadSound(btn.dataset.pad));
       });
-      if (!response.ok) throw new Error('Bad response');
-      const data = await response.json();
-      loadingMsg.remove();
-      return data.reply || localReply;
-    } catch (_) {
-      loadingMsg.remove();
-      return localReply;
-    }
-  }
 
-  async function sendQuickQuestion(qText) {
-    const modal = document.getElementById('aiChatModal');
-    if (modal && !modal.classList.contains('open')) modal.classList.add('open');
-    appendChatMessage(qText, 'user');
-    const reply = await askAiAssistant(qText);
-    appendChatMessage(reply, 'bot');
-  }
+      document.querySelectorAll(".fx-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const fx = btn.dataset.fx;
+          btn.classList.toggle("active");
+          if (fx === "echo") playTone(520, 0.22, "sine", 0.18);
+          else if (fx === "filter") playTone(880, 0.25, "sawtooth", 0.14);
+          else if (fx === "brake") playTone(190, 0.3, "triangle", 0.22);
+          else if (fx === "airhorn") playTone(440, 0.28, "sawtooth", 0.25);
+        });
+      });
 
-  async function handleChatSubmit(event) {
-    event.preventDefault();
-    const input = document.getElementById('chatInput');
-    if (!input) return;
-    const text = input.value.trim();
-    if (!text) return;
-    appendChatMessage(text, 'user');
-    input.value = '';
-    const reply = await askAiAssistant(text);
-    appendChatMessage(reply, 'bot');
-  }
-
-  function sendDeviceIdWhatsApp() {
-    const msg = `أهلاً يا إسلام، عايز أفعل تطبيق PRO DJ MOBILE STUDIO v3.0 AI\nكود جهازي هو:\n${currentDeviceId}`;
-    window.open(`https://wa.me/201019631902?text=${encodeURIComponent(msg)}`, '_blank');
-  }
-
-  function copyActivationBackup() {
-    const seed = localStorage.getItem('itdj_mobile_seed') || '';
-    const key = localStorage.getItem('islam_dj_mob_key') || '';
-    if (!seed || !key) return;
-    const backupCode = btoa(JSON.stringify({ s: seed, k: key }));
-    navigator.clipboard.writeText(backupCode);
-    alert(lang === 'AR'
-      ? '✅ تم نسخ كود النسخة الاحتياطية لتفعيلك! احفظه في الملاحظات أو واتساب عشان تقدر ترجّع تفعيلك في أي وقت.'
-      : '✅ License backup code copied! Save it in Notes or WhatsApp so you can restore your activation anytime.');
-  }
-
-  async function restoreActivationBackup() {
-    const raw = prompt(lang === 'AR'
-      ? 'الصق كود النسخة الاحتياطية المحفوظ عندك:'
-      : 'Paste your saved license backup code:');
-    if (!raw) return;
-    try {
-      const parsed = JSON.parse(atob(raw.trim()));
-      if (!parsed || !parsed.s || !parsed.k) throw new Error('Invalid');
-      localStorage.setItem('itdj_mobile_seed', parsed.s);
-      currentDeviceId = await computeMobileDeviceId();
-      document.getElementById('deviceIdDisplay').textContent = currentDeviceId;
-      document.getElementById('activationKeyInput').value = parsed.k;
-      await verifyActivation();
-    } catch (_) {
-      alert(lang === 'AR' ? '❌ كود النسخة الاحتياطية غير صالح.' : '❌ Invalid backup code.');
-    }
-  }
-
-  function renderGuideContent() {
-    const box = document.getElementById('guideBodyContent');
-    if (!box) return;
-    if (lang === 'AR') {
-      box.innerHTML = `
-        <div class="guide-sec guide-best">
-          <h4>✨ مميزات الذكاء الاصطناعي الجديدة (AI v3.0)</h4>
-          <ul>
-            <li><strong>✨ AI MIX / AI Drop Mix:</strong> يطابق سرعة الأغنيتين (BPM) تلقائياً، ويسحب البيز من الأغنية الحالية ويرفعه في الأغنية الجديدة بانتقال احترافي ناعم.</li>
-            <li><strong>🎤 AI Vocal و 🥁 AI Beat:</strong> أزرار عزل فوري لكل Deck؛ اضغط <strong>AI Vocal</strong> لعزل البيز وإبراز صوت المغني، أو <strong>AI Beat</strong> لكتم الغناء وترك الإيقاع للدمج.</li>
-            <li><strong>AI Smart Hot-Cues:</strong> بمجرد تحميل أي أغنية، الذكاء الاصطناعي بيحدد تلقائياً 4 نقاط (بداية الإيقاع، الدخول، الـ Build-up، وأقوى Drop) على أزرار CUE 1..4.</li>
-            <li><strong>🤖 مساعد AI:</strong> أيقونة شات للمساعدة في شرح أدوات التطبيق والرد على الأسئلة فوراً.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>1️⃣ شرح الأزرار والشرايط (واجهة الدمج والمكسر)</h4>
-          <ul>
-            <li><strong>الموجتين بعرض الشاشة فوق بعض:</strong> تعرض موجة <strong>Deck A</strong> وتحتها موجة <strong>Deck B</strong>؛ المس أي مكان على الموجة للانتقال الفوري لأي جزء في الأغنية.</li>
-            <li><strong>+ A / + B:</strong> لتحميل أغنية من جهازك أو iCloud أو Google Drive على الأسطوانة المطلوبة.</li>
-            <li><strong>Auto-BPM & SYNC:</strong> التطبيق يحسب سرعة الأغنية تلقائياً؛ اضغط <strong>SYNC A</strong> أو <strong>SYNC B</strong> لمطابقة سرعة الأغنيتين على بعض بضغطة واحدة.</li>
-            <li><strong>قرص SCRATCH الدوار:</strong> المس القرص واسحب يمين وشمال لعمل سكراتش حي بصوت أسطوانة الفينيل الحقيقية.</li>
-            <li><strong>شرايط الصوت والمكسر:</strong> Gain للصوت الأساسي، High/Mid/Low للتحكم في الترددات والبيز، وفلتر (LPF/HPF) لكتم العالي أو البيز قبل الدروب.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>🔐 حماية التفعيل (نسخة احتياطية)</h4>
-          <p style="margin:0 0 8px; color:#94a3b8; font-size:11.5px;">احفظ نسخة من تفعيلك لاسترجاعها بسهولة لو مسحت بيانات المتصفح:</p>
-          <button onclick="copyActivationBackup()" style="width:100%; border-color:#00e5ff; color:#00e5ff;">📋 نسخ بيانات التفعيل الاحتياطية</button>
-        </div>
-      `;
-    } else {
-      box.innerHTML = `
-        <div class="guide-sec guide-best">
-          <h4>✨ New AI Features (v3.0)</h4>
-          <ul>
-            <li><strong>✨ AI MIX / AI Drop Mix:</strong> Automatically syncs BPM between decks and performs a smooth bass-swap transition.</li>
-            <li><strong>🎤 AI Vocal & 🥁 AI Beat:</strong> Instant stem isolation per deck to isolate vocals or strip vocals for clean beat mixing.</li>
-            <li><strong>AI Smart Hot-Cues:</strong> Automatically detects Intro, Groove, Build-up, and main Drop upon track load.</li>
-            <li><strong>🤖 AI Chat:</strong> Built-in assistant button to help explain controls and answer questions.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>1️⃣ Decks, Sliders & Controls Guide</h4>
-          <ul>
-            <li><strong>Parallel Waveforms:</strong> Stacked full-width waveforms for Deck A and Deck B; tap or drag anywhere to seek instantly.</li>
-            <li><strong>SCRATCH Jog Wheel:</strong> Touch and drag left/right on the platter for realistic vinyl scratch audio.</li>
-            <li><strong>Mixer Sliders:</strong> Gain, 3-band EQ (High/Mid/Low), bipolar Filter (LPF/HPF), and Tempo slider per deck.</li>
-          </ul>
-        </div>
-        <div class="guide-sec">
-          <h4>🔐 License Backup</h4>
-          <p style="margin:0 0 8px; color:#94a3b8; font-size:11.5px;">Save a backup of your activation in case you clear browser data:</p>
-          <button onclick="copyActivationBackup()" style="width:100%; border-color:#00e5ff; color:#00e5ff;">📋 Copy License Backup Code</button>
-        </div>
-      `;
-    }
-  }
-
-  function openGuide() {
-    renderGuideContent();
-    const modal = document.getElementById('guideModal');
-    modal.classList.add('open');
-    const body = document.getElementById('guideBodyContent');
-    if (body) body.scrollTop = 0;
-  }
-
-  function closeGuide() {
-    document.getElementById('guideModal').classList.remove('open');
-  }
-
-  function applyAiAutoCues(id) {
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    const dur = d.audio.duration || (d.waveData && d.waveData.duration) || 0;
-    if (!dur || !isFinite(dur) || dur < 6) return;
-
-    let cueTimes = [
-      Math.min(dur * 0.08, 4),
-      dur * 0.28,
-      dur * 0.52,
-      dur * 0.74
-    ];
-
-    if (d.waveData && d.waveData.peaks && d.waveData.peaks.length >= 20) {
-      const peaks = d.waveData.peaks;
-      const n = peaks.length;
-
-      let introBin = 1;
-      for (let i = 1; i < Math.floor(n * 0.3); i++) {
-        if (peaks[i] > 0.35) { introBin = i; break; }
-      }
-
-      let bestDropBin = Math.floor(n * 0.32);
-      let maxJump = -1;
-      for (let i = Math.floor(n * 0.15); i < Math.floor(n * 0.65); i++) {
-        const jump = peaks[i] - (peaks[i - 2] || 0);
-        if (jump > maxJump && peaks[i] > 0.65) {
-          maxJump = jump;
-          bestDropBin = i;
-        }
-      }
-
-      const buildBin = Math.max(introBin + 2, bestDropBin - Math.max(3, Math.floor(n * 0.07)));
-
-      let secondDropBin = Math.floor(n * 0.72);
-      let maxLate = -1;
-      for (let i = Math.floor(n * 0.65); i < n - 3; i++) {
-        if (peaks[i] > maxLate) {
-          maxLate = peaks[i];
-          secondDropBin = i;
-        }
-      }
-
-      cueTimes = [
-        (introBin / n) * dur,
-        (buildBin / n) * dur,
-        (bestDropBin / n) * dur,
-        (secondDropBin / n) * dur
-      ];
-    }
-
-    for (let i = 0; i < 4; i++) {
-      d.hotCues[i] = cueTimes[i];
-      const btn = document.getElementById(`hc${id}${i}`);
-      btn.className = `hc-btn set-${i + 1}`;
-      btn.textContent = fmt(cueTimes[i]);
-    }
-    drawRealWaveform(id);
-  }
-
-  function toggleAiStem(id, mode) {
-    ensureAudioReady();
-    const d = decks[id];
-    const vocalBtn = document.getElementById('aiVocal' + id);
-    const beatBtn = document.getElementById('aiBeat' + id);
-
-    if (d.aiStemMode === mode) {
-      d.aiStemMode = 'normal';
-      vocalBtn.classList.remove('ai-active');
-      beatBtn.classList.remove('ai-active');
-      setEQ(id, 'low', 0); document.getElementById('lowSlider' + id).value = 0;
-      setEQ(id, 'mid', 0); document.getElementById('midSlider' + id).value = 0;
-      setEQ(id, 'high', 0); document.getElementById('highSlider' + id).value = 0;
-      setBipolarFilter(id, 0); document.getElementById('filterSlider' + id).value = 0;
-      return;
-    }
-
-    d.aiStemMode = mode;
-    vocalBtn.classList.toggle('ai-active', mode === 'vocal');
-    beatBtn.classList.toggle('ai-active', mode === 'beat');
-
-    if (mode === 'vocal') {
-      setEQ(id, 'low', -24); document.getElementById('lowSlider' + id).value = -24;
-      setEQ(id, 'mid', 8); document.getElementById('midSlider' + id).value = 8;
-      setEQ(id, 'high', 4); document.getElementById('highSlider' + id).value = 4;
-      setBipolarFilter(id, 28); document.getElementById('filterSlider' + id).value = 28;
-    } else if (mode === 'beat') {
-      setEQ(id, 'low', 6); document.getElementById('lowSlider' + id).value = 6;
-      setEQ(id, 'mid', -22); document.getElementById('midSlider' + id).value = -22;
-      setEQ(id, 'high', 5); document.getElementById('highSlider' + id).value = 5;
-      setBipolarFilter(id, 0); document.getElementById('filterSlider' + id).value = 0;
-    }
-    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
-  }
-
-  function triggerAiSmartMix() {
-    ensureAudioReady();
-    if (!decks.A.hasTrack || !decks.B.hasTrack) {
-      alert(lang === 'AR'
-        ? 'حمّل أغنية على Deck A وأغنية على Deck B الأول عشان الـ AI يدمجهم!'
-        : 'Load tracks on both Deck A and Deck B first for AI Mix!');
-      return;
-    }
-
-    const fromId = cfValue <= 0.5 ? 'A' : 'B';
-    const toId = fromId === 'A' ? 'B' : 'A';
-    const targetCf = toId === 'A' ? 0 : 1;
-
-    syncBpm(toId);
-    setEQ(toId, 'low', -24);
-    document.getElementById('lowSlider' + toId).value = -24;
-
-    if (decks[toId].audio.paused) {
-      decks[toId].rebuildGraph();
-      decks[toId].audio.play().catch(() => {});
-    }
-
-    const btn = document.getElementById('aiMixBtn');
-    if (btn) btn.classList.add('ai-analyzing');
-
-    let swapped = false;
-    const startVal = cfValue;
-    const startTime = performance.now();
-    const durationMs = 3600;
-
-    if (cfAnimId) cancelAnimationFrame(cfAnimId);
-
-    function aiStep(now) {
-      const t = Math.min(1, (now - startTime) / durationMs);
-      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      updateCrossfader(startVal + (targetCf - startVal) * ease, false);
-
-      if (!swapped && t >= 0.52) {
-        swapped = true;
-        setEQ(toId, 'low', 0);
-        document.getElementById('lowSlider' + toId).value = 0;
-        setEQ(fromId, 'low', -20);
-        document.getElementById('lowSlider' + fromId).value = -20;
-      }
-
-      if (t < 1) {
-        cfAnimId = requestAnimationFrame(aiStep);
-      } else {
-        cfAnimId = null;
-        setEQ(fromId, 'low', 0);
-        document.getElementById('lowSlider' + fromId).value = 0;
-        if (btn) btn.classList.remove('ai-analyzing');
-      }
-    }
-
-    cfAnimId = requestAnimationFrame(aiStep);
-  }
-
-  const AUDIUS_HOSTS = [
-    'https://discoveryprovider.audius.co',
-    'https://discoveryprovider2.audius.co',
-    'https://discoveryprovider3.audius.co'
-  ];
-
-  function setActiveGenrePill(btnEl) {
-    if (!btnEl) return;
-    document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
-    btnEl.classList.add('active');
-  }
-
-  async function fetchWithTimeout(url, timeoutMs = 4500) {
-    const ctrl = new AbortController();
-    const id = setTimeout(() => ctrl.abort(), timeoutMs);
-    try {
-      const res = await fetch(url, { signal: ctrl.signal });
-      clearTimeout(id);
-      return res;
-    } catch (e) {
-      clearTimeout(id);
-      throw e;
-    }
-  }
-
-  async function fetchAudiusTracks(queryStr, btnEl = null) {
-    setActiveGenrePill(btnEl);
-    const box = document.getElementById('onlineTracksBox');
-    box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
-
-    for (const host of AUDIUS_HOSTS) {
-      try {
-        const url = `${host}/v1/tracks/search?query=${encodeURIComponent(queryStr)}&app_name=IslamTarekProDJ&limit=100`;
-        const res = await fetchWithTimeout(url, 4500);
-        if (!res.ok) continue;
-        const json = await res.json();
-        const items = (json && Array.isArray(json.data)) ? json.data : [];
-        if (items.length > 0) {
-          onlineTrackList = items
-            .filter(t => t && t.id && t.title && t.is_streamable !== false)
-            .slice(0, 100)
-            .map(t => {
-              const artist = (t.user && t.user.name) ? t.user.name : '';
-              return {
-                id: String(t.id),
-                title: artist ? `${t.title} — ${artist}` : t.title,
-                streamUrl: `${host}/v1/tracks/${encodeURIComponent(t.id)}/stream?app_name=IslamTarekProDJ`,
-                supportsCors: true
-              };
-            });
-          if (onlineTrackList.length > 0) {
-            renderOnlineTracksList();
-            return;
-          }
-        }
-      } catch (_) {}
-    }
-
-    fetchLiveTechnoRadios(null);
-  }
-
-  async function fetchLiveTechnoRadios(btnEl = null) {
-    setActiveGenrePill(btnEl);
-    const box = document.getElementById('onlineTracksBox');
-    box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
-    try {
-      const res = await fetchWithTimeout('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=100&order=clickcount&reverse=true', 4500);
-      const stations = await res.json();
-      onlineTrackList = (stations || []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).slice(0, 100).map((s, i) => ({
-        id: 'radio_' + i,
-        title: `📻 ${s.name.trim()}`,
-        streamUrl: s.url_resolved,
-        supportsCors: false
-      }));
-      renderOnlineTracksList();
-    } catch (_) {
-      box.innerHTML = `<div style="color:#f87171; font-size:11px; text-align:center; padding:12px;">تعذر تحميل القائمة الآن، تأكد من الإنترنت.</div>`;
-    }
-  }
-
-  function searchOnlineCustom() {
-    const q = document.getElementById('onlineSearchInput').value.trim();
-    if (!q) return;
-    document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
-    fetchAudiusTracks(q, null);
-  }
-
-  function renderOnlineTracksList() {
-    const box = document.getElementById('onlineTracksBox');
-    if (!box) return;
-    box.innerHTML = '';
-    onlineTrackList.forEach((item, idx) => {
-      const row = document.createElement('div');
-      row.className = 'pl-row';
-      row.innerHTML = `<span>${idx + 1}. ${item.title}</span>
-        <div class="pl-acts">
-          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadOnlineStream('A', ${idx})">A</button>
-          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadOnlineStream('B', ${idx})">B</button>
-        </div>`;
-      box.appendChild(row);
-    });
-  }
-
-  function cleanupDeckResources(d, id) {
-    if (!d) return;
-    if (d.loadAbortCtrl) {
-      try { d.loadAbortCtrl.abort(); } catch (_) {}
-      d.loadAbortCtrl = null;
-    }
-    if (d.scratching) {
-      d.scratching = false;
-      const jogEl = document.getElementById('jog' + id);
-      if (jogEl) jogEl.classList.remove('scratch-active');
-    }
-    if (typeof d.stopVinylScratch === 'function') {
-      try { d.stopVinylScratch(); } catch (_) {}
-    }
-    try {
-      d.audio.pause();
-      d.wasPlayingBeforeBg = false;
-    } catch (_) {}
-
-    if (d.url && d.url.startsWith('blob:')) {
-      try { URL.revokeObjectURL(d.url); } catch (_) {}
-    }
-    if (Array.isArray(d.oldUrls) && d.oldUrls.length > 0) {
-      while (d.oldUrls.length > 0) {
-        const staleUrl = d.oldUrls.shift();
-        try { URL.revokeObjectURL(staleUrl); } catch (_) {}
-      }
-    }
-    d.url = null;
-
-    if (d.waveData) {
-      if (d.waveData.offCanvas) {
-        d.waveData.offCanvas.width = 0;
-        d.waveData.offCanvas.height = 0;
-        d.waveData.offCanvas = null;
-      }
-      d.waveData.monoPcm = null;
-      d.waveData.peaks = null;
-      d.waveData.brightness = null;
-      d.waveData = null;
-    }
-
-    try {
-      d.audio.removeAttribute('src');
-      d.audio.src = '';
-      d.audio.load();
-    } catch (_) {}
-  }
-
-  async function buildStreamWaveform(streamUrl, deckId, fallbackTitle, abortSignal = null) {
-    try {
-      const fetchOpts = abortSignal ? { signal: abortSignal } : {};
-      const res = await fetch(streamUrl, fetchOpts);
-      if (res.ok) {
-        const contentLen = parseInt(res.headers.get('content-length') || '0', 10);
-        if (!contentLen || contentLen <= 18 * 1024 * 1024) {
-          const blob = await res.blob();
-          if ((!abortSignal || !abortSignal.aborted) && blob && blob.size > 10000 && blob.size <= 18 * 1024 * 1024) {
-            return await extractRealWaveformData(blob, deckId, 140);
-          }
-        }
-      }
-    } catch (_) {}
-
-    const numBins = 140;
-    const peaks = new Float32Array(numBins);
-    const brightness = new Float32Array(numBins);
-    let seed = 0;
-    for (let k = 0; k < fallbackTitle.length; k++) seed = (seed * 31 + fallbackTitle.charCodeAt(k)) % 9973;
-
-    for (let i = 0; i < numBins; i++) {
-      const phrase = Math.sin((i / numBins) * Math.PI * 6 + seed);
-      const dropBoost = (i > 35 && i < 65) || (i > 90 && i < 125) ? 0.38 : 0.0;
-      const jitter = Math.abs(Math.sin(i * 1.7 + seed)) * 0.35;
-      peaks[i] = Math.min(1, Math.max(0.18, 0.32 + phrase * 0.25 + dropBoost + jitter));
-      brightness[i] = Math.min(1, Math.max(0.15, (peaks[i] > 0.68 ? 0.65 : 0.3) + Math.abs(Math.cos(i * 0.9)) * 0.25));
-    }
-
-    const offCanvas = document.createElement('canvas');
-    offCanvas.width = 720;
-    offCanvas.height = 76;
-    const octx = offCanvas.getContext('2d');
-    octx.fillStyle = '#060911';
-    octx.fillRect(0, 0, 720, 76);
-    octx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-    octx.beginPath();
-    octx.moveTo(0, 38);
-    octx.lineTo(720, 38);
-    octx.stroke();
-
-    const colW = 720 / numBins;
-    const barW = Math.max(2, colW - 1.4);
-    for (let i = 0; i < numBins; i++) {
-      const x = i * colW + (colW - barW) * 0.5;
-      const amp = peaks[i];
-      const bright = brightness[i];
-      const halfBar = Math.max(2, amp * 33);
-      octx.fillStyle = getRealBinColor(amp, bright, deckId);
-      octx.fillRect(x, 38 - halfBar, barW, halfBar * 2);
-    }
-
-    return {
-      peaks,
-      brightness,
-      offCanvas,
-      detectedBpm: 128,
-      duration: 0,
-      sampleRate: 11025,
-      monoPcm: null
-    };
-  }
-
-  function loadOnlineStream(deckId, idx) {
-    const item = onlineTrackList[idx];
-    if (!item || !item.streamUrl) return;
-    ensureAudioReady();
-    triggerTrackAnalysisFeedback();
-    const d = decks[deckId];
-
-    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-
-    cleanupDeckResources(d, deckId);
-    const loadCtrl = new AbortController();
-    d.loadAbortCtrl = loadCtrl;
-
-    d.hasTrack = true;
-    d.waveData = null;
-    d.loopOn = false;
-    clearHotCues(deckId);
-    document.getElementById('loopBtn' + deckId).classList.remove('active');
-    document.getElementById('name' + deckId).textContent = item.title;
-    document.getElementById('status' + deckId).textContent = I18N[lang].analyzing;
-    d.baseBpm = 128;
-    updateBpmBadge(deckId);
-
-    d.corsMode = Boolean(item.supportsCors);
-    if (d.corsMode) {
-      d.audio.crossOrigin = 'anonymous';
-    } else {
-      d.audio.removeAttribute('crossorigin');
-    }
-
-    const currentStreamUrl = item.streamUrl;
-    d.url = currentStreamUrl;
-    d.audio.src = currentStreamUrl;
-    d.audio.load();
-
-    if (d.corsMode) {
-      d.rebuildGraph();
-    }
-    syncMediaSession(deckId);
-    applyCrossfaderGains(cfValue);
-
-    buildStreamWaveform(currentStreamUrl, deckId, item.title, loadCtrl.signal).then(wave => {
-      if (d.url === currentStreamUrl && !loadCtrl.signal.aborted && wave) {
-        d.waveData = wave;
-        if (wave.detectedBpm) {
-          d.baseBpm = wave.detectedBpm;
-          updateBpmBadge(deckId);
-        }
-        drawRealWaveform(deckId);
-        applyAiAutoCues(deckId);
-      }
-    }).catch(() => {});
-
-    const playPromise = d.audio.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise.then(() => {
-        if (d.url !== currentStreamUrl) return;
-        d.wasPlayingBeforeBg = true;
-        document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
-        updatePlayBtn(deckId);
-        applyAiAutoCues(deckId);
-      }).catch(() => {
-        if (d.url !== currentStreamUrl) return;
-        if (d.corsMode) {
-          d.corsMode = false;
-          d.audio.removeAttribute('crossorigin');
-          d.audio.src = currentStreamUrl;
-          d.audio.load();
-          applyCrossfaderGains(cfValue);
-          d.audio.play().then(() => {
-            if (d.url !== currentStreamUrl) return;
-            d.wasPlayingBeforeBg = true;
-            document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
-            updatePlayBtn(deckId);
-          }).catch(() => {
-            if (d.url !== currentStreamUrl) return;
-            document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
-            updatePlayBtn(deckId);
-          });
+      // Deck A & B Play / Cue / Sync / Loop
+      function setDeckState(deck, playing) {
+        if (deck === "A") {
+          deckAPlaying = playing;
+          const b = document.getElementById("playA");
+          if (b) b.textContent = playing ? "⏸ Pause A" : "▶ Play A";
         } else {
-          document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
-          updatePlayBtn(deckId);
-        }
-      });
-    }
-  }
-
-  const BUILTIN_BEATS = [
-    { id: 'rg_anyma_dark', ar: 'RG Anyma — Dark Melodic Pulse', en: 'RG Anyma — Dark Melodic Pulse', bpm: 126, style: 'anyma_dark' },
-    { id: 'rg_house_acid', ar: 'RG House Techno — Acid Groove', en: 'RG House Techno — Acid Groove', bpm: 128, style: 'rg_house_acid' },
-    { id: 'anyma_hypnotic', ar: 'Anyma Style — Hypnotic Arp', en: 'Anyma Style — Hypnotic Arp', bpm: 125, style: 'anyma_arp' },
-    { id: 'rg_techno_kick', ar: 'RG Techno — Warehouse Kick', en: 'RG Techno — Warehouse Kick', bpm: 132, style: 'rg_techno' },
-    { id: 'melodic_techno', ar: 'Melodic Techno — Sub Bass & Pad', en: 'Melodic Techno — Sub Bass & Pad', bpm: 127, style: 'melodic_techno' },
-    { id: 'rg_house_peak', ar: 'RG House Techno — Peak Time Drive', en: 'RG House Techno — Peak Time Drive', bpm: 129, style: 'rg_house_peak' }
-  ];
-
-  function detectBpmFromPcm(pcm, sampleRate) {
-    try {
-      const hop = Math.max(1, Math.floor(sampleRate / 100));
-      const maxSamples = Math.min(pcm.length, sampleRate * 45);
-      const envLen = Math.floor(maxSamples / hop);
-      if (envLen < 400) return 126;
-
-      const env = new Float32Array(envLen);
-      let prevEnergy = 0;
-      for (let i = 0; i < envLen; i++) {
-        let sum = 0;
-        const base = i * hop;
-        for (let j = 0; j < hop; j += 4) {
-          const s = pcm[base + j];
-          sum += s * s;
-        }
-        const diff = Math.max(0, sum - prevEnergy);
-        env[i] = diff;
-        prevEnergy = sum;
-      }
-
-      let bestBpm = 126;
-      let bestScore = -1;
-      for (let bpm = 85; bpm <= 155; bpm++) {
-        const lag = Math.round((60 / bpm) * 100);
-        let score = 0;
-        for (let i = 0; i < envLen - lag; i++) {
-          score += env[i] * env[i + lag];
-        }
-        if (score > bestScore) {
-          bestScore = score;
-          bestBpm = bpm;
+          deckBPlaying = playing;
+          const b = document.getElementById("playB");
+          if (b) b.textContent = playing ? "⏸ Pause B" : "▶ Play B";
         }
       }
-      return bestBpm;
-    } catch (_) {
-      return 126;
-    }
-  }
 
-  async function extractRealWaveformData(blobOrFile, deckId, numBins = 140) {
-    if (blobOrFile && blobOrFile.size > 22 * 1024 * 1024) {
-      throw new Error('File too large for full PCM decode');
-    }
-    const arrayBuf = await blobOrFile.arrayBuffer();
-    const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
-    let audioBuffer;
-    try {
-      audioBuffer = await decodeCtx.decodeAudioData(arrayBuf);
-    } finally {
-      try { await decodeCtx.close(); } catch (_) {}
-    }
+      const playABtn = document.getElementById("playA");
+      const playBBtn = document.getElementById("playB");
 
-    const ch0 = audioBuffer.getChannelData(0);
-    const ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
-    const totalSamples = ch0.length;
-    const blockSize = Math.max(1, Math.floor(totalSamples / numBins));
-
-    const peaks = new Float32Array(numBins);
-    const brightness = new Float32Array(numBins);
-
-    for (let i = 0; i < numBins; i++) {
-      const start = i * blockSize;
-      const end = Math.min(totalSamples, start + blockSize);
-      let maxPeak = 0;
-      let diffSum = 0;
-      let sampleCount = 0;
-      let prev = ch0[start] || 0;
-
-      for (let j = start; j < end; j += 2) {
-        const s0 = ch0[j];
-        const s = ch1 ? 0.5 * (s0 + ch1[j]) : s0;
-        const abs = Math.abs(s);
-        if (abs > maxPeak) maxPeak = abs;
-        diffSum += Math.abs(s - prev);
-        prev = s;
-        sampleCount++;
-      }
-
-      peaks[i] = maxPeak;
-      const hfRatio = sampleCount > 1 ? Math.min(1, (diffSum / sampleCount) / Math.max(0.02, maxPeak * 1.4)) : 0;
-      brightness[i] = hfRatio;
-    }
-
-    let globalMax = 0;
-    for (let i = 0; i < numBins; i++) {
-      if (peaks[i] > globalMax) globalMax = peaks[i];
-    }
-    const normScale = globalMax > 0.001 ? 1 / globalMax : 1;
-
-    const normalizedPeaks = new Float32Array(numBins);
-    for (let i = 0; i < numBins; i++) {
-      normalizedPeaks[i] = Math.min(1, peaks[i] * normScale);
-    }
-
-    const targetScratchRate = 8000;
-    const decimate = Math.max(1, Math.floor(audioBuffer.sampleRate / targetScratchRate));
-    const maxScratchSamples = targetScratchRate * 180;
-    const scratchLen = Math.min(maxScratchSamples, Math.floor(totalSamples / decimate));
-    const monoPcm = new Float32Array(scratchLen);
-    for (let i = 0; i < scratchLen; i++) {
-      const srcIdx = i * decimate;
-      monoPcm[i] = ch1 ? 0.5 * (ch0[srcIdx] + ch1[srcIdx]) : ch0[srcIdx];
-    }
-    const scratchSampleRate = audioBuffer.sampleRate / decimate;
-    const detectedBpm = detectBpmFromPcm(monoPcm, scratchSampleRate);
-    const decodedDuration = audioBuffer.duration;
-
-    const offCanvas = document.createElement('canvas');
-    offCanvas.width = 720;
-    offCanvas.height = 76;
-    const octx = offCanvas.getContext('2d');
-    octx.fillStyle = '#060911';
-    octx.fillRect(0, 0, 720, 76);
-    octx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-    octx.beginPath();
-    octx.moveTo(0, 38);
-    octx.lineTo(720, 38);
-    octx.stroke();
-
-    const colW = 720 / numBins;
-    const barW = Math.max(2, colW - 1.4);
-    for (let i = 0; i < numBins; i++) {
-      const x = i * colW + (colW - barW) * 0.5;
-      const amp = normalizedPeaks[i];
-      const bright = brightness[i] || 0;
-      const halfBar = Math.max(2, amp * 33);
-      octx.fillStyle = getRealBinColor(amp, bright, deckId);
-      octx.fillRect(x, 38 - halfBar, barW, halfBar * 2);
-    }
-
-    return {
-      peaks: normalizedPeaks,
-      brightness,
-      offCanvas,
-      detectedBpm,
-      duration: decodedDuration,
-      sampleRate: scratchSampleRate,
-      monoPcm
-    };
-  }
-
-  function getRealBinColor(amp, bright, deckId) {
-    if (amp < 0.35) return deckId === 'A' ? '#00b4d8' : '#3b82f6';
-    if (amp < 0.68) return bright > 0.48 ? '#eab308' : '#10b981';
-    return bright > 0.52 ? '#ff2a6d' : '#f97316';
-  }
-
-  function drawRealWaveform(id) {
-    const d = decks[id];
-    const canvas = document.getElementById('wave' + id);
-    if (!canvas) return;
-
-    const w = canvas.clientWidth || 320;
-    const h = canvas.clientHeight || 38;
-    if (canvas.width !== w || canvas.height !== h) {
-      canvas.width = w;
-      canvas.height = h;
-    }
-
-    const ctx2d = canvas.getContext('2d');
-    if (!d.hasTrack || !d.waveData || !d.waveData.offCanvas) {
-      ctx2d.fillStyle = '#060911';
-      ctx2d.fillRect(0, 0, w, h);
-      return;
-    }
-
-    const dur = d.audio.duration || d.waveData.duration;
-    const prog = (dur && isFinite(dur) && dur > 0)
-      ? Math.min(1, Math.max(0, d.audio.currentTime / dur))
-      : 0;
-    const cx = prog * w;
-
-    ctx2d.clearRect(0, 0, w, h);
-    ctx2d.globalAlpha = 0.42;
-    ctx2d.drawImage(d.waveData.offCanvas, 0, 0, w, h);
-
-    if (cx > 0) {
-      ctx2d.save();
-      ctx2d.beginPath();
-      ctx2d.rect(0, 0, cx, h);
-      ctx2d.clip();
-      ctx2d.globalAlpha = 1.0;
-      ctx2d.drawImage(d.waveData.offCanvas, 0, 0, w, h);
-      ctx2d.restore();
-    }
-
-    d.hotCues.forEach((cueTime, idx) => {
-      if (cueTime !== null && dur > 0) {
-        const qx = (cueTime / dur) * w;
-        const colors = ['#10b981', '#3b82f6', '#f59e0b', '#ec4899'];
-        ctx2d.fillStyle = colors[idx];
-        ctx2d.fillRect(qx - 1, 0, 2, h);
-      }
-    });
-
-    ctx2d.globalAlpha = 1.0;
-    ctx2d.strokeStyle = '#ffffff';
-    ctx2d.lineWidth = 2;
-    ctx2d.beginPath();
-    ctx2d.moveTo(cx, 0);
-    ctx2d.lineTo(cx, h);
-    ctx2d.stroke();
-  }
-
-  function renderBuiltInBeats() {
-    const box = document.getElementById('builtInBeatsBox');
-    box.innerHTML = '';
-    BUILTIN_BEATS.forEach((b, idx) => {
-      const row = document.createElement('div');
-      row.className = 'pl-row';
-      const title = lang === 'AR' ? b.ar : b.en;
-      row.innerHTML = `<span>${idx + 1}. ${title} <span class="bpm-tag">${b.bpm} BPM</span></span>
-        <div class="pl-acts">
-          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadBuiltInBeat('A', ${idx})">A</button>
-          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadBuiltInBeat('B', ${idx})">B</button>
-        </div>`;
-      box.appendChild(row);
-    });
-  }
-
-  function applyLanguage() {
-    const t = I18N[lang];
-    document.documentElement.lang = lang.toLowerCase();
-    document.documentElement.dir = lang === 'AR' ? 'rtl' : 'ltr';
-    document.getElementById('lockLangBtn').textContent = t.toggleBtn;
-    document.getElementById('guideLangSwitch').textContent = t.toggleBtn;
-    document.getElementById('guideModalTitle').textContent = t.guideTitle;
-    document.getElementById('guideCloseBtn').textContent = t.guideClose;
-
-    const chatInp = document.getElementById('chatInput');
-    if (chatInp) chatInp.placeholder = lang === 'AR' ? 'اكتب سؤالك هنا...' : 'Type your question...';
-
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (t[k]) {
-        if (k === 'pickTrack' && decks[el.id === 'nameA' ? 'A' : 'B']?.hasTrack) return;
-        el.textContent = t[k];
-      }
-    });
-
-    const recBtn = document.getElementById('recBtn');
-    recBtn.textContent = isRecordingWav ? t.recStop : t.recStart;
-
-    updateAiMixButtonUI();
-    if (currentLicenseStatus) updateLicenseBadge(currentLicenseStatus);
-    renderBuiltInBeats();
-    renderGuideContent();
-    ['A', 'B'].forEach(updatePlayBtn);
-  }
-
-  function toggleLang() {
-    lang = lang === 'AR' ? 'EN' : 'AR';
-    localStorage.setItem('itdj_mob_lang', lang);
-    applyLanguage();
-  }
-
-  async function sha256Hex(str) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-  }
-
-  async function computeMobileDeviceId() {
-    let saltSeed = localStorage.getItem('itdj_mobile_seed');
-    if (!saltSeed) {
-      saltSeed = Math.random().toString(36).slice(2) + Date.now().toString(36);
-      localStorage.setItem('itdj_mobile_seed', saltSeed);
-    }
-    const raw = [
-      navigator.platform || 'MOB',
-      navigator.hardwareConcurrency || 4,
-      screen.width + 'x' + screen.height,
-      Intl.DateTimeFormat().resolvedOptions().timeZone || 'TZ',
-      saltSeed
-    ].join('|');
-    const hex = await sha256Hex(raw);
-    return `ITDJ-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
-  }
-
-  async function computeExpectedKey(devId) {
-    const hex = await sha256Hex(`${devId.trim().toUpperCase()}::${SECRET_SALT}`);
-    return `PRO-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
-  }
-
-  function recordCurrentTime() {
-    const now = Date.now();
-    const prevMax = parseInt(localStorage.getItem(MAX_TIME_KEY) || '0', 10);
-    if (now > prevMax) {
-      localStorage.setItem(MAX_TIME_KEY, String(now));
-    }
-    return Math.max(now, prevMax);
-  }
-
-  async function validateTokenOrLegacy(devId, rawToken) {
-    const clean = rawToken.trim().toUpperCase();
-    if (!clean) return { valid: false };
-
-    const legacyExpected = await computeExpectedKey(devId);
-    if (clean === legacyExpected) {
-      return { valid: true, days: 0, exp: 0 };
-    }
-
-    const parts = clean.split('-');
-    if (parts.length !== 3) return { valid: false };
-
-    const [planTag, expHex, sig] = parts;
-    const expectedFullSig = await sha256Hex(`${devId.trim().toUpperCase()}::${planTag}::${expHex}::${SECRET_SALT}`);
-    if (sig !== expectedFullSig.slice(0, 12)) {
-      return { valid: false };
-    }
-
-    if (planTag === 'PROLIFE' || expHex === '0') {
-      return { valid: true, days: 0, exp: 0 };
-    }
-
-    const expMs = parseInt(expHex, 16);
-    if (!expMs || isNaN(expMs)) return { valid: false };
-
-    const effectiveNow = recordCurrentTime();
-    if (effectiveNow > expMs) {
-      return { valid: false, expired: true };
-    }
-
-    const daysLeft = Math.max(1, Math.ceil((expMs - effectiveNow) / (1000 * 60 * 60 * 24)));
-    return { valid: true, days: daysLeft, exp: expMs };
-  }
-
-  function updateLicenseBadge(status) {
-    currentLicenseStatus = status;
-    const badge = document.getElementById('licenseBadge');
-    if (!badge) return;
-    if (status.exp === 0) {
-      badge.textContent = lang === 'AR' ? 'PRO مدى الحياة ✓' : 'Lifetime PRO ✓';
-    } else {
-      badge.textContent = lang === 'AR'
-        ? `⏳ متبقي ${status.days} يوم`
-        : `⏳ ${status.days}d left`;
-    }
-  }
-
-  async function initLock() {
-    currentDeviceId = await computeMobileDeviceId();
-    document.getElementById('deviceIdDisplay').textContent = currentDeviceId;
-    recordCurrentTime();
-
-    const saved = localStorage.getItem('islam_dj_mob_key');
-    if (saved) {
-      const check = await validateTokenOrLegacy(currentDeviceId, saved);
-      if (check.valid) {
-        isUnlocked = true;
-        document.getElementById('lockScreen').style.display = 'none';
-        updateLicenseBadge(check);
-      } else if (check.expired) {
-        localStorage.removeItem('islam_dj_mob_key');
-        document.getElementById('lockError').textContent = I18N[lang].trialExpired;
-      }
-    }
-  }
-
-  function copyDeviceId() {
-    navigator.clipboard.writeText(currentDeviceId);
-    const b = document.getElementById('copyIdBtn');
-    b.textContent = I18N[lang].copied;
-    setTimeout(() => { b.textContent = I18N[lang].copyId; }, 1800);
-  }
-
-  async function verifyActivation() {
-    const entered = document.getElementById('activationKeyInput').value.trim().toUpperCase();
-    const check = await validateTokenOrLegacy(currentDeviceId, entered);
-    if (check.valid) {
-      localStorage.setItem('islam_dj_mob_key', entered);
-      isUnlocked = true;
-      document.getElementById('lockScreen').style.display = 'none';
-      document.getElementById('lockError').textContent = '';
-      updateLicenseBadge(check);
-      ensureAudioReady();
-    } else if (check.expired) {
-      document.getElementById('lockError').textContent = I18N[lang].trialExpired;
-    } else {
-      document.getElementById('lockError').textContent = I18N[lang].lockErr;
-    }
-  }
-
-  setInterval(async () => {
-    if (!isUnlocked) return;
-    const saved = localStorage.getItem('islam_dj_mob_key');
-    if (!saved) return;
-    const check = await validateTokenOrLegacy(currentDeviceId, saved);
-    if (!check.valid) {
-      isUnlocked = false;
-      localStorage.removeItem('islam_dj_mob_key');
-      ['A', 'B'].forEach(id => { try { decks[id].audio.pause(); } catch (_) {} });
-      document.getElementById('lockScreen').style.display = 'flex';
-      document.getElementById('lockError').textContent = I18N[lang].trialExpired;
-    } else {
-      updateLicenseBadge(check);
-    }
-  }, 60000);
-
-  function showInstallTip() { alert(I18N[lang].installTip); }
-
-  function changeSkin(cls) {
-    document.body.classList.remove('skin-lounge', 'skin-battle');
-    if (cls) document.body.classList.add(cls);
-  }
-
-  function switchTab(name, btn) {
-    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
-    btn.classList.add('active');
-    if (name === 'playlist' && onlineTrackList.length === 0) {
-      fetchAudiusTracks('techno', document.querySelector('.genre-pill'));
-    }
-    requestAnimationFrame(() => {
-      drawRealWaveform('A');
-      drawRealWaveform('B');
-    });
-  }
-
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  let ctx = null;
-  let masterGain = null;
-  let cfValue = 0.5;
-  let cfAnimId = null;
-  let activeMediaDeck = 'A';
-
-  let isRecordingWav = false;
-  let wavRecNode = null;
-  let wavLeftChunks = [];
-  let wavRightChunks = [];
-  let wavTotalSamples = 0;
-
-  function ensureAudioReady() {
-    if (!AudioCtx) return;
-    try {
-      if (!ctx || ctx.state === 'closed') {
-        ctx = new AudioCtx();
-        masterGain = ctx.createGain();
-        masterGain.connect(ctx.destination);
-        if (window.djSessionGuard && typeof window.djSessionGuard.attachAudioContext === 'function') {
-          window.djSessionGuard.attachAudioContext(ctx);
-        }
-
-        ['A', 'B'].forEach(id => {
-          if (decks && decks[id] && decks[id].hasTrack) {
-            decks[id].rebuildGraph();
-          }
+      if (playABtn) {
+        playABtn.addEventListener("click", () => {
+          ensureAudio();
+          setDeckState("A", !deckAPlaying);
+          if (deckAPlaying) playTone(110, 0.12, "sine", 0.18);
         });
-        applyCrossfaderGains(cfValue);
       }
-      if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
-        ctx.resume().catch(() => {});
+      if (playBBtn) {
+        playBBtn.addEventListener("click", () => {
+          ensureAudio();
+          setDeckState("B", !deckBPlaying);
+          if (deckBPlaying) playTone(146.8, 0.12, "sine", 0.18);
+        });
       }
-    } catch (_) {}
-  }
 
-  const decks = { A: createDeck('A'), B: createDeck('B') };
-  let playlist = [];
-  let playlistIdx = 0;
-  let autoDJ = false;
-  let autoTransitionLock = false;
+      document.getElementById("cueA")?.addEventListener("click", () => {
+        setDeckState("A", false);
+        playTone(330, 0.09, "sine", 0.15);
+      });
+      document.getElementById("cueB")?.addEventListener("click", () => {
+        setDeckState("B", false);
+        playTone(392, 0.09, "sine", 0.15);
+      });
 
-  function syncMediaSession(deckId) {
-    if (!('mediaSession' in navigator)) return;
-    const d = decks[deckId];
-    const title = document.getElementById('name' + deckId)?.textContent || `Deck ${deckId}`;
-    try {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title,
-        artist: 'Islam Tarek Pro DJ Mobile',
-        album: 'Deck ' + deckId
-      });
-      navigator.mediaSession.playbackState = d.audio.paused ? 'paused' : 'playing';
-      navigator.mediaSession.setActionHandler('play', () => {
-        activeMediaDeck = deckId;
-        ensureAudioReady();
-        d.rebuildGraph();
-        d.audio.play().catch(() => {});
-      });
-      navigator.mediaSession.setActionHandler('pause', () => {
-        if (!d.audio.paused) d.audio.pause();
-      });
-      navigator.mediaSession.setActionHandler('seekto', (details) => {
-        if (details && typeof details.seekTime === 'number' && isFinite(details.seekTime)) {
-          d.audio.currentTime = Math.max(0, Math.min(d.audio.duration || details.seekTime, details.seekTime));
+      function runSync() {
+        const bpmAEl = document.getElementById("bpmA");
+        const bpmBEl = document.getElementById("bpmB");
+        if (bpmAEl && bpmBEl) {
+          bpmBEl.textContent = bpmAEl.textContent;
+        }
+        playTone(587.3, 0.08, "triangle", 0.15);
+      }
+
+      document.getElementById("syncA")?.addEventListener("click", runSync);
+      document.getElementById("syncB")?.addEventListener("click", runSync);
+
+      document.getElementById("loopA")?.addEventListener("click", (e) => {
+        loopA = !loopA;
+        e.currentTarget.classList.toggle("active", loopA);
+        clearInterval(loopTimerA);
+        if (loopA) {
+          loopTimerA = setInterval(() => {
+            if (deckAPlaying) playTone(110, 0.08, "sine", 0.14);
+          }, 1000);
         }
       });
-    } catch (_) {}
-  }
 
-  function createDeck(id) {
-    const audio = new Audio();
-    audio.preload = 'auto';
-    audio.playsInline = true;
-    audio.setAttribute('playsinline', '');
-    audio.setAttribute('webkit-playsinline', '');
-
-    let gain = null, cfGain = null, low = null, mid = null, high = null, filter = null;
-    let analyser = null, analyserBins = null;
-    let echoWet = null, flWet = null, lfo = null, connectedAudio = null;
-
-    let scratchNode = null;
-    let scratchFilter = null;
-    let scratchGain = null;
-    let scratchSamplePos = 0;
-    let scratchVelocity = 0;
-    let scratchTargetVel = 0;
-
-    let userGain = 1.0;
-    let userLow = 0;
-    let userMid = 0;
-    let userHigh = 0;
-    let bipolarFilterVal = 0;
-    let userSpeed = 1.0;
-
-    function applyFilterState() {
-      if (!filter) return;
-      if (bipolarFilterVal === 0) {
-        filter.type = 'allpass';
-        filter.frequency.value = 1000;
-      } else if (bipolarFilterVal < 0) {
-        filter.type = 'lowpass';
-        const norm = (100 + bipolarFilterVal) / 100;
-        filter.frequency.value = 220 + Math.pow(norm, 2.2) * 19780;
-      } else {
-        filter.type = 'highpass';
-        const norm = bipolarFilterVal / 100;
-        filter.frequency.value = 30 + Math.pow(norm, 2.2) * 4500;
-      }
-    }
-
-    function rebuildGraph() {
-      if (!ctx || !masterGain || ctx.state === 'closed') return;
-      if (connectedAudio === audio && gain && cfGain) return;
-      try {
-        if (lfo) { try { lfo.stop(); } catch (_) {} lfo = null; }
-        const src = ctx.createMediaElementSource(audio);
-        gain = ctx.createGain();
-        cfGain = ctx.createGain();
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 64;
-        analyserBins = new Uint8Array(analyser.frequencyBinCount);
-
-        low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 320;
-        mid = ctx.createBiquadFilter(); mid.type = 'peaking'; mid.frequency.value = 1000;
-        high = ctx.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 3200;
-        filter = ctx.createBiquadFilter();
-
-        const delay = ctx.createDelay(1.0); delay.delayTime.value = 0.32;
-        const fb = ctx.createGain(); fb.gain.value = 0.42;
-        echoWet = ctx.createGain(); echoWet.gain.value = 0;
-        delay.connect(fb); fb.connect(delay); delay.connect(echoWet); echoWet.connect(gain);
-
-        const flDelay = ctx.createDelay(0.05); flDelay.delayTime.value = 0.005;
-        lfo = ctx.createOscillator(); lfo.frequency.value = 0.4;
-        const depth = ctx.createGain(); depth.gain.value = 0.003;
-        lfo.connect(depth); depth.connect(flDelay.delayTime); lfo.start();
-        flWet = ctx.createGain(); flWet.gain.value = 0;
-        flDelay.connect(flWet); flWet.connect(gain);
-
-        src.connect(low); low.connect(mid); mid.connect(high); high.connect(filter);
-        filter.connect(gain); filter.connect(delay); filter.connect(flDelay);
-        gain.connect(analyser); analyser.connect(cfGain); cfGain.connect(masterGain);
-
-        connectedAudio = audio;
-        syncControls();
-        applyCrossfaderGains(cfValue);
-      } catch (_) {
-        connectedAudio = null;
-      }
-    }
-
-    function syncControls() {
-      if (gain) gain.gain.value = userGain;
-      if (low) low.gain.value = userLow;
-      if (mid) mid.gain.value = userMid;
-      if (high) high.gain.value = userHigh;
-      applyFilterState();
-      if (echoWet && d) echoWet.gain.value = d.echoOn ? 0.55 : 0;
-      if (flWet && d) flWet.gain.value = d.flOn ? 0.65 : 0;
-      audio.playbackRate = userSpeed;
-    }
-
-    function getVuLevel() {
-      if (audio.paused) return 0;
-      if (analyser && analyserBins && connectedAudio === audio) {
-        analyser.getByteFrequencyData(analyserBins);
-        let sum = 0;
-        for (let i = 0; i < analyserBins.length; i++) sum += analyserBins[i];
-        return Math.min(100, Math.round((sum / analyserBins.length) / 1.8));
-      }
-      return Math.round(45 + 35 * Math.abs(Math.sin(performance.now() * 0.009)));
-    }
-
-    function startVinylScratch() {
-      ensureAudioReady();
-      rebuildGraph();
-      const wave = d.waveData;
-      if (!wave || !wave.monoPcm || !ctx || !low) return;
-
-      scratchSamplePos = Math.min(
-        Math.max(0, Math.floor(audio.currentTime * wave.sampleRate)),
-        Math.max(0, wave.monoPcm.length - 2)
-      );
-      scratchVelocity = 0;
-      scratchTargetVel = 0;
-
-      if (!scratchNode) {
-        scratchFilter = ctx.createBiquadFilter();
-        scratchFilter.type = 'bandpass';
-        scratchFilter.frequency.value = 1100;
-        scratchFilter.Q.value = 0.65;
-
-        scratchGain = ctx.createGain();
-        scratchGain.gain.value = 1.15;
-
-        scratchNode = ctx.createScriptProcessor(1024, 1, 1);
-        scratchNode.onaudioprocess = (ev) => {
-          const out = ev.outputBuffer.getChannelData(0);
-          const w = d.waveData;
-          if (!d.scratching || !w || !w.monoPcm) { out.fill(0); return; }
-          const pcm = w.monoPcm;
-          const len = pcm.length;
-          const srRatio = w.sampleRate / ctx.sampleRate;
-          for (let i = 0; i < out.length; i++) {
-            scratchVelocity += (scratchTargetVel - scratchVelocity) * 0.015;
-            const speedMag = Math.abs(scratchVelocity);
-            if (speedMag < 0.02) { out[i] = 0; continue; }
-            scratchSamplePos += scratchVelocity * srRatio;
-            if (scratchSamplePos < 0) scratchSamplePos = 0;
-            if (scratchSamplePos >= len - 2) scratchSamplePos = len - 2;
-            const idx0 = Math.floor(scratchSamplePos);
-            const frac = scratchSamplePos - idx0;
-            const sampleVal = pcm[idx0] + (pcm[idx0 + 1] - pcm[idx0]) * frac;
-            out[i] = sampleVal * 1.35 * Math.min(1.0, speedMag * 0.85);
-          }
-          scratchTargetVel *= 0.82;
-        };
-        scratchNode.connect(scratchFilter);
-        scratchFilter.connect(scratchGain);
-        scratchGain.connect(low);
-      }
-      if (scratchGain) scratchGain.gain.value = 1.15;
-    }
-
-    function moveVinylScratch(dx, dtSec) {
-      const wave = d.waveData;
-      const safeDt = Math.max(0.008, Math.min(0.08, dtSec));
-      const rate = Math.max(-4.5, Math.min(4.5, (dx / safeDt) / 135));
-      scratchTargetVel = rate;
-
-      if (scratchFilter && ctx) {
-        scratchFilter.frequency.value = 650 + Math.min(2800, Math.abs(rate) * 680);
-      }
-      if (wave && wave.sampleRate && wave.duration) {
-        audio.currentTime = Math.min(wave.duration, Math.max(0, scratchSamplePos / wave.sampleRate));
-      } else {
-        const maxT = isFinite(audio.duration) ? audio.duration : Infinity;
-        audio.currentTime = Math.min(maxT, Math.max(0, audio.currentTime + dx * 0.025));
-      }
-    }
-
-    function stopVinylScratch() {
-      scratchTargetVel = 0;
-      scratchVelocity = 0;
-      if (scratchNode) {
-        try { scratchNode.disconnect(); } catch (_) {}
-        scratchNode = null;
-      }
-      const wave = d.waveData;
-      if (wave && wave.sampleRate && wave.duration) {
-        audio.currentTime = Math.min(wave.duration, Math.max(0, scratchSamplePos / wave.sampleRate));
-      }
-    }
-
-    const d = {
-      id, audio,
-      corsMode: true,
-      aiStemMode: 'normal',
-      get isGraphConnected() { return connectedAudio === audio; },
-      get cfGain() { return cfGain; },
-      get userSpeed() { return userSpeed; },
-      baseBpm: 126,
-      hotCues: [null, null, null, null],
-      getVuLevel,
-      rebuildGraph,
-      startVinylScratch,
-      moveVinylScratch,
-      stopVinylScratch,
-      setUserGain(v) {
-        userGain = v;
-        if (gain) gain.gain.value = v;
-        applyCrossfaderGains(cfValue);
-      },
-      setUserEQ(band, v) {
-        if (band === 'low') { userLow = v; if (low) low.gain.value = v; }
-        if (band === 'mid') { userMid = v; if (mid) mid.gain.value = v; }
-        if (band === 'high') { userHigh = v; if (high) high.gain.value = v; }
-      },
-      setBipolarFilter(v) { bipolarFilterVal = v; applyFilterState(); },
-      setUserSpeed(v) {
-        userSpeed = v;
-        audio.playbackRate = v;
-        updateBpmBadge(id);
-      },
-      setEcho(on) { d.echoOn = on; if (echoWet) echoWet.gain.value = on ? 0.55 : 0; },
-      setFlanger(on) { d.flOn = on; if (flWet) flWet.gain.value = on ? 0.65 : 0; },
-      echoOn: false, flOn: false,
-      loopOn: false, loopStart: 0, angle: 0,
-      hasTrack: false, waveData: null, url: null, oldUrls: [], loadAbortCtrl: null, scratching: false,
-      wasPlayingBeforeBg: false
-    };
-
-    audio.addEventListener('play', () => {
-      activeMediaDeck = id;
-      d.wasPlayingBeforeBg = true;
-      updatePlayBtn(id);
-      syncMediaSession(id);
-      if (window.djSessionGuard) window.djSessionGuard.keepScreenAwake();
-    });
-    audio.addEventListener('pause', () => {
-      if (!d.scratching) updatePlayBtn(id);
-      if (activeMediaDeck === id && 'mediaSession' in navigator) {
-        try { navigator.mediaSession.playbackState = 'paused'; } catch (_) {}
-      }
-    });
-    audio.addEventListener('loadedmetadata', () => {
-      document.getElementById('dur' + id).textContent = fmt(audio.duration);
-      drawRealWaveform(id);
-      if (d.hotCues.every(c => c === null)) applyAiAutoCues(id);
-    });
-    audio.addEventListener('ended', () => {
-      d.loopOn = false;
-      d.wasPlayingBeforeBg = false;
-      document.getElementById('loopBtn' + id).classList.remove('active');
-      updatePlayBtn(id);
-      drawRealWaveform(id);
-      if (autoDJ) handleAutoNext(id);
-    });
-
-    setupWaveTouch(d);
-    setupJogTouch(d);
-    return d;
-  }
-
-  function updateBpmBadge(id) {
-    const d = decks[id];
-    const el = document.getElementById('bpm' + id);
-    if (!d.hasTrack) { el.textContent = '-- BPM'; return; }
-    const liveBpm = (d.baseBpm * d.userSpeed).toFixed(1);
-    el.textContent = `${liveBpm} BPM`;
-  }
-
-  function syncBpm(id) {
-    const otherId = id === 'A' ? 'B' : 'A';
-    const d = decks[id];
-    const other = decks[otherId];
-    if (!d.hasTrack || !other.hasTrack || !d.baseBpm || !other.baseBpm) return;
-    const targetBpm = other.baseBpm * other.userSpeed;
-    const newRate = Math.min(1.25, Math.max(0.75, targetBpm / d.baseBpm));
-    document.getElementById('speedSlider' + id).value = newRate;
-    setSpeed(id, newRate);
-    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
-  }
-
-  function triggerHotCue(id, idx) {
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    const btn = document.getElementById(`hc${id}${idx}`);
-    if (d.hotCues[idx] === null) {
-      d.hotCues[idx] = d.audio.currentTime;
-      btn.classList.add('set-' + (idx + 1));
-      btn.textContent = fmt(d.hotCues[idx]);
-    } else {
-      d.audio.currentTime = d.hotCues[idx];
-    }
-    try { if (navigator.vibrate) navigator.vibrate(8); } catch (_) {}
-    drawRealWaveform(id);
-  }
-
-  function clearHotCues(id) {
-    const d = decks[id];
-    d.hotCues = [null, null, null, null];
-    for (let i = 0; i < 4; i++) {
-      const btn = document.getElementById(`hc${id}${i}`);
-      btn.className = 'hc-btn';
-      btn.textContent = `CUE ${i + 1}`;
-    }
-    drawRealWaveform(id);
-  }
-
-  function triggerFilePick(id) {
-    ensureAudioReady();
-    const input = document.getElementById('file' + id);
-    input.value = '';
-    input.click();
-  }
-
-  function handleFileInput(id, inputEl) {
-    const file = inputEl && inputEl.files && inputEl.files[0];
-    if (!file) return;
-    loadTrack(id, file);
-  }
-
-  function setupWaveTouch(d) {
-    const c = document.getElementById('wave' + d.id);
-    let dragging = false;
-    const seek = (clientX) => {
-      if (!d.hasTrack || !d.audio.duration || !isFinite(d.audio.duration)) return;
-      const r = c.getBoundingClientRect();
-      const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
-      d.audio.currentTime = ratio * d.audio.duration;
-      drawRealWaveform(d.id);
-    };
-    c.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      try { c.setPointerCapture(e.pointerId); } catch (_) {}
-      dragging = true;
-      seek(e.clientX);
-    }, { passive: false });
-    c.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      e.preventDefault();
-      seek(e.clientX);
-    }, { passive: false });
-    const endSeek = (e) => {
-      if (!dragging) return;
-      dragging = false;
-      try { c.releasePointerCapture(e.pointerId); } catch (_) {}
-    };
-    c.addEventListener('pointerup', endSeek);
-    c.addEventListener('pointercancel', endSeek);
-  }
-
-  function setupJogTouch(d) {
-    const jog = document.getElementById('jog' + d.id);
-    let lastX = 0, lastT = 0, wasPlaying = false;
-    jog.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      ensureAudioReady();
-      d.rebuildGraph();
-      try { jog.setPointerCapture(e.pointerId); } catch (_) {}
-      d.scratching = true;
-      jog.classList.add('scratch-active');
-      lastX = e.clientX;
-      lastT = performance.now();
-      wasPlaying = !d.audio.paused;
-      if (wasPlaying) d.audio.pause();
-      d.startVinylScratch();
-      try { if (navigator.vibrate) navigator.vibrate(10); } catch (_) {}
-    }, { passive: false });
-
-    jog.addEventListener('pointermove', (e) => {
-      if (!d.scratching) return;
-      e.preventDefault();
-      const now = performance.now();
-      const dx = e.clientX - lastX;
-      const dtSec = (now - lastT) / 1000;
-      lastX = e.clientX;
-      lastT = now;
-      d.angle = (d.angle + dx * 2.2) % 360;
-      jog.style.transform = `rotate(${d.angle}deg)`;
-      d.moveVinylScratch(dx, dtSec);
-      drawRealWaveform(d.id);
-    }, { passive: false });
-
-    const release = (e) => {
-      if (!d.scratching) return;
-      d.scratching = false;
-      jog.classList.remove('scratch-active');
-      try { jog.releasePointerCapture(e.pointerId); } catch (_) {}
-      d.stopVinylScratch();
-      if (wasPlaying) {
-        d.audio.play().catch(() => {});
-      }
-      updatePlayBtn(d.id);
-    };
-    jog.addEventListener('pointerup', release);
-    jog.addEventListener('pointercancel', release);
-  }
-
-  function createBuiltInBeatWavBlob(style, bpm) {
-    const sampleRate = 22050;
-    const seconds = 16;
-    const totalSamples = sampleRate * seconds;
-    const buf = new ArrayBuffer(44 + totalSamples * 2);
-    const view = new DataView(buf);
-
-    function writeStr(off, s) {
-      for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
-    }
-    writeStr(0, 'RIFF');
-    view.setUint32(4, 36 + totalSamples * 2, true);
-    writeStr(8, 'WAVE');
-    writeStr(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    writeStr(36, 'data');
-    view.setUint32(40, totalSamples * 2, true);
-
-    const beatLen = 60 / bpm;
-    let phaseSub = 0, phaseLead = 0, phaseHat = 0;
-
-    for (let i = 0; i < totalSamples; i++) {
-      const t = i / sampleRate;
-      const beatPos = (t % beatLen) / beatLen;
-      const step16 = Math.floor(t / (beatLen / 4)) % 16;
-
-      const kickEnv = Math.exp(-beatPos * 14);
-      const kickFreq = 46 + kickEnv * 92;
-      const kick = Math.sin(2 * Math.PI * kickFreq * beatPos * beatLen) * kickEnv * 0.75;
-
-      const isOffbeat = (step16 % 2 === 1);
-      const bassFreq = (style.includes('anyma') || style.includes('melodic'))
-        ? (step16 >= 8 ? 55 : 49)
-        : 52;
-      phaseSub += bassFreq / sampleRate;
-      const subEnv = isOffbeat ? Math.exp(-beatPos * 5.5) * 0.45 : 0.14;
-      const bass = Math.sin(2 * Math.PI * phaseSub) * subEnv;
-
-      const arpNotes = [110, 130.81, 164.81, 196, 220, 196, 164.81, 130.81];
-      const arpFreq = arpNotes[step16 % arpNotes.length] * (style.includes('anyma') ? 2 : 1);
-      phaseLead += arpFreq / sampleRate;
-      const saw = 2 * (phaseLead - Math.floor(phaseLead + 0.5));
-      const padEnv = 0.18 + 0.12 * Math.sin(t * 1.4);
-      const synth = saw * padEnv * (style.includes('techno') ? 0.55 : 0.75);
-
-      phaseHat += 6400 / sampleRate;
-      const hatGate = (step16 % 2 === 1) ? Math.exp(-beatPos * 28) * 0.12 : 0;
-      const hat = Math.sin(2 * Math.PI * phaseHat) * hatGate;
-
-      let sample = kick + bass + synth + hat;
-      sample = Math.max(-0.95, Math.min(0.95, sample));
-      view.setInt16(44 + i * 2, sample * 32767, true);
-    }
-
-    return new Blob([buf], { type: 'audio/wav' });
-  }
-
-  function loadBuiltInBeat(deckId, idx) {
-    const b = BUILTIN_BEATS[idx];
-    if (!b) return;
-    ensureAudioReady();
-    triggerTrackAnalysisFeedback();
-    const d = decks[deckId];
-    const title = lang === 'AR' ? b.ar : b.en;
-    const blob = createBuiltInBeatWavBlob(b.style, b.bpm);
-    const file = new File([blob], `${b.id}.wav`, { type: 'audio/wav' });
-    loadTrack(deckId, file, title, b.bpm);
-    switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
-  }
-
-  function loadTrack(id, fileOrBlob, customName = null, presetBpm = null) {
-    ensureAudioReady();
-    triggerTrackAnalysisFeedback();
-    const d = decks[id];
-
-    cleanupDeckResources(d, id);
-    const loadCtrl = new AbortController();
-    d.loadAbortCtrl = loadCtrl;
-
-    const newBlobUrl = URL.createObjectURL(fileOrBlob);
-    d.url = newBlobUrl;
-    d.hasTrack = true;
-    d.waveData = null;
-    d.loopOn = false;
-    clearHotCues(id);
-    document.getElementById('loopBtn' + id).classList.remove('active');
-    document.getElementById('name' + id).textContent = customName || fileOrBlob.name || `Deck ${id}`;
-    document.getElementById('status' + id).textContent = I18N[lang].analyzing;
-
-    d.corsMode = true;
-    d.audio.removeAttribute('crossorigin');
-    d.audio.src = newBlobUrl;
-    d.audio.load();
-    d.rebuildGraph();
-    syncMediaSession(id);
-    applyCrossfaderGains(cfValue);
-
-    extractRealWaveformData(fileOrBlob, id, 140).then(wave => {
-      if (d.url !== newBlobUrl || loadCtrl.signal.aborted) {
-        if (wave && wave.offCanvas) { wave.offCanvas.width = 0; wave.offCanvas.height = 0; }
-        return;
-      }
-      d.waveData = wave;
-      d.baseBpm = presetBpm || wave.detectedBpm || 126;
-      updateBpmBadge(id);
-      drawRealWaveform(id);
-      applyAiAutoCues(id);
-    }).catch(() => {
-      if (d.url !== newBlobUrl || loadCtrl.signal.aborted) return;
-      d.baseBpm = presetBpm || 126;
-      updateBpmBadge(id);
-    });
-
-    const playPromise = d.audio.play();
-    if (playPromise && typeof playPromise.then === 'function') {
-      playPromise.then(() => {
-        if (d.url !== newBlobUrl) return;
-        d.wasPlayingBeforeBg = true;
-        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
-        updatePlayBtn(id);
-        applyAiAutoCues(id);
-      }).catch(() => {
-        if (d.url !== newBlobUrl) return;
-        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
-        updatePlayBtn(id);
-      });
-    }
-  }
-
-  function togglePlay(id) {
-    ensureAudioReady();
-    const d = decks[id];
-    if (!d.hasTrack) { triggerFilePick(id); return; }
-    if (d.audio.paused) {
-      d.rebuildGraph();
-      syncMediaSession(id);
-      d.audio.play().then(() => {
-        d.wasPlayingBeforeBg = true;
-        updatePlayBtn(id);
-      }).catch(() => {});
-    } else {
-      d.audio.pause();
-      d.wasPlayingBeforeBg = false;
-      updatePlayBtn(id);
-    }
-  }
-
-  function updatePlayBtn(id) {
-    const d = decks[id];
-    const btn = document.getElementById('play' + id);
-    const playing = d.hasTrack && (!d.audio.paused || d.scratching);
-    btn.textContent = playing ? I18N[lang].pause : I18N[lang].play;
-    btn.classList.toggle('playing', playing);
-  }
-
-  function cueStop(id) {
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    d.audio.pause();
-    d.wasPlayingBeforeBg = false;
-    d.audio.currentTime = d.hotCues[0] !== null ? d.hotCues[0] : 0;
-    updatePlayBtn(id);
-    drawRealWaveform(id);
-  }
-
-  function nudge(id, sec) {
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    d.audio.currentTime = Math.max(0, Math.min((d.audio.duration || 9999), d.audio.currentTime + sec));
-    drawRealWaveform(id);
-  }
-
-  function toggleLoop4(id) {
-    const d = decks[id];
-    if (!d.hasTrack) return;
-    d.loopOn = !d.loopOn;
-    if (d.loopOn) d.loopStart = d.audio.currentTime;
-    document.getElementById('loopBtn' + id).classList.toggle('active', d.loopOn);
-  }
-
-  function setGain(id, val) {
-    const v = parseFloat(val);
-    decks[id].setUserGain(v);
-    document.getElementById('gVal' + id).textContent = Math.round(v * 100) + '%';
-  }
-
-  function setEQ(id, band, val) {
-    const v = parseFloat(val);
-    decks[id].setUserEQ(band, v);
-    const map = { high: 'hVal', mid: 'mVal', low: 'lVal' };
-    document.getElementById(map[band] + id).textContent = (v > 0 ? '+' : '') + v + 'dB';
-  }
-
-  function setBipolarFilter(id, val) {
-    const v = parseFloat(val);
-    decks[id].setBipolarFilter(v);
-    const el = document.getElementById('fVal' + id);
-    if (v === 0) el.textContent = '0%';
-    else if (v < 0) el.textContent = `LPF ${Math.abs(v)}%`;
-    else el.textContent = `HPF +${v}%`;
-  }
-
-  function setSpeed(id, val) {
-    const v = parseFloat(val);
-    decks[id].setUserSpeed(v);
-    document.getElementById('sVal' + id).textContent = Math.round(v * 100) + '%';
-  }
-
-  function toggleEcho(id) {
-    ensureAudioReady(); decks[id].rebuildGraph();
-    const on = !decks[id].echoOn;
-    decks[id].setEcho(on);
-    document.getElementById('echoBtn' + id).classList.toggle('fx-on', on);
-  }
-
-  function toggleFlanger(id) {
-    ensureAudioReady(); decks[id].rebuildGraph();
-    const on = !decks[id].flOn;
-    decks[id].setFlanger(on);
-    document.getElementById('flangeBtn' + id).classList.toggle('fx-on', on);
-  }
-
-  function applyCrossfaderGains(v) {
-    const gainA = Math.cos(v * 0.5 * Math.PI);
-    const gainB = Math.sin(v * 0.5 * Math.PI);
-
-    if (decks.A.isGraphConnected && decks.A.cfGain) {
-      decks.A.cfGain.gain.value = gainA;
-      decks.A.audio.volume = 1;
-    } else {
-      decks.A.audio.volume = Math.min(1, gainA);
-    }
-
-    if (decks.B.isGraphConnected && decks.B.cfGain) {
-      decks.B.cfGain.gain.value = gainB;
-      decks.B.audio.volume = 1;
-    } else {
-      decks.B.audio.volume = Math.min(1, gainB);
-    }
-  }
-
-  function updateCrossfader(val, cancelRunningAnim = true) {
-    if (cancelRunningAnim && cfAnimId) {
-      cancelAnimationFrame(cfAnimId);
-      cfAnimId = null;
-    }
-    const v = parseFloat(val);
-    cfValue = v;
-    document.getElementById('cf').value = v;
-    applyCrossfaderGains(v);
-    const pctB = Math.round(v * 100);
-    const pctA = 100 - pctB;
-    document.getElementById('cfLabel').textContent = `A ${pctA}% | B ${pctB}%`;
-  }
-
-  function autoTransition(target) {
-    ensureAudioReady();
-    if (cfAnimId) cancelAnimationFrame(cfAnimId);
-    const startVal = cfValue;
-    const startTime = performance.now();
-    const durationMs = 1800;
-
-    function step(now) {
-      const t = Math.min(1, (now - startTime) / durationMs);
-      const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      updateCrossfader(startVal + (target - startVal) * ease, false);
-      if (t < 1) {
-        cfAnimId = requestAnimationFrame(step);
-      } else {
-        cfAnimId = null;
-      }
-    }
-    cfAnimId = requestAnimationFrame(step);
-  }
-
-  function playSFX(type) {
-    ensureAudioReady();
-    if (!ctx || !masterGain) return;
-    const now = ctx.currentTime;
-    try { if (navigator.vibrate) navigator.vibrate(25); } catch (_) {}
-
-    if (type === 'horn') {
-      [440, 554.37, 659.25].forEach(freq => {
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
-        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(0.14, now);
-        g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-        osc.connect(g); g.connect(masterGain);
-        osc.start(now); osc.stop(now + 0.56);
-      });
-    } else if (type === 'siren') {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, now);
-      osc.frequency.linearRampToValueAtTime(1180, now + 0.35);
-      osc.frequency.linearRampToValueAtTime(520, now + 0.7);
-      g.gain.setValueAtTime(0.24, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
-      osc.connect(g); g.connect(masterGain);
-      osc.start(now); osc.stop(now + 0.76);
-    } else if (type === 'drop') {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(150, now);
-      osc.frequency.exponentialRampToValueAtTime(34, now + 0.65);
-      g.gain.setValueAtTime(0.45, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-      osc.connect(g); g.connect(masterGain);
-      osc.start(now); osc.stop(now + 0.72);
-    } else if (type === 'laser') {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(1800, now);
-      osc.frequency.exponentialRampToValueAtTime(180, now + 0.32);
-      g.gain.setValueAtTime(0.22, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
-      osc.connect(g); g.connect(masterGain);
-      osc.start(now); osc.stop(now + 0.35);
-    }
-  }
-
-  function addAlbum(files) {
-    if (!files || !files.length) return;
-    for (const f of files) playlist.push(f);
-    renderPlaylist();
-    if (autoDJ && !decks.A.hasTrack && playlist.length > 0) {
-      playlistIdx = 0;
-      loadTrack('A', playlist[0]);
-    }
-  }
-
-  function renderPlaylist() {
-    const box = document.getElementById('playlistBox');
-    if (!playlist.length) {
-      box.innerHTML = `<div style="color:var(--muted); font-size:11.5px; text-align:center; padding:12px;">${I18N[lang].emptyAlbum}</div>`;
-      return;
-    }
-    box.innerHTML = '';
-    playlist.forEach((f, idx) => {
-      const row = document.createElement('div');
-      row.className = 'pl-row';
-      row.innerHTML = `<span>${idx + 1}. ${f.name}</span>
-        <div class="pl-acts">
-          <button style="border-color:#00e5ff;color:#00e5ff" onclick="loadTrack('A', playlist[${idx}])">A</button>
-          <button style="border-color:#ff2a6d;color:#ff2a6d" onclick="loadTrack('B', playlist[${idx}])">B</button>
-        </div>`;
-      box.appendChild(row);
-    });
-  }
-
-  function toggleAutoDJ() {
-    autoDJ = !autoDJ;
-    const btn = document.getElementById('autoDjBtn');
-    btn.textContent = autoDJ ? 'Auto-DJ: ON' : 'Auto-DJ: OFF';
-    btn.classList.toggle('active', autoDJ);
-    if (autoDJ && playlist.length > 0 && !decks.A.hasTrack && !decks.B.hasTrack) {
-      playlistIdx = 0;
-      loadTrack('A', playlist[0]);
-    }
-  }
-
-  function handleAutoNext(endedId) {
-    if (!playlist.length) return;
-    playlistIdx = (playlistIdx + 1) % playlist.length;
-    const nextDeck = endedId === 'A' ? 'B' : 'A';
-    loadTrack(nextDeck, playlist[playlistIdx]);
-    autoTransition(nextDeck === 'B' ? 1 : 0);
-    autoTransitionLock = false;
-  }
-
-  function encodeWavBlob(leftCh, rightCh, sampleRate) {
-    const len = Math.min(leftCh.length, rightCh.length);
-    const buffer = new ArrayBuffer(44 + len * 4);
-    const view = new DataView(buffer);
-
-    function writeString(offset, str) {
-      for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-    }
-
-    writeString(0, 'RIFF');
-    view.setUint32(4, 36 + len * 4, true);
-    writeString(8, 'WAVE');
-    writeString(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 2, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * 4, true);
-    view.setUint16(32, 4, true);
-    view.setUint16(34, 16, true);
-    writeString(36, 'data');
-    view.setUint32(40, len * 4, true);
-
-    let offset = 44;
-    for (let i = 0; i < len; i++) {
-      const l = Math.max(-1, Math.min(1, leftCh[i]));
-      const r = Math.max(-1, Math.min(1, rightCh[i]));
-      view.setInt16(offset, l < 0 ? l * 0x8000 : l * 0x7FFF, true);
-      view.setInt16(offset + 2, r < 0 ? r * 0x8000 : r * 0x7FFF, true);
-      offset += 4;
-    }
-
-    return new Blob([buffer], { type: 'audio/wav' });
-  }
-
-  function flattenFloatChunks(chunks) {
-    const total = chunks.reduce((acc, arr) => acc + arr.length, 0);
-    const out = new Float32Array(total);
-    let pos = 0;
-    for (const arr of chunks) {
-      out.set(arr, pos);
-      pos += arr.length;
-    }
-    return out;
-  }
-
-  function toggleRecord() {
-    ensureAudioReady();
-    const btn = document.getElementById('recBtn');
-    if (!isRecordingWav) {
-      if (!ctx || !masterGain) return;
-      wavLeftChunks = [];
-      wavRightChunks = [];
-      wavTotalSamples = 0;
-      wavRecNode = ctx.createScriptProcessor(4096, 2, 2);
-      wavRecNode.onaudioprocess = (ev) => {
-        if (!isRecordingWav) return;
-        const maxSamples = ctx.sampleRate * 600;
-        if (wavTotalSamples >= maxSamples) return;
-        const inL = ev.inputBuffer.getChannelData(0);
-        const inR = ev.inputBuffer.numberOfChannels > 1 ? ev.inputBuffer.getChannelData(1) : inL;
-        wavLeftChunks.push(new Float32Array(inL));
-        wavRightChunks.push(new Float32Array(inR));
-        wavTotalSamples += inL.length;
-      };
-      masterGain.connect(wavRecNode);
-      wavRecNode.connect(ctx.destination);
-      isRecordingWav = true;
-      btn.textContent = I18N[lang].recStop;
-      btn.classList.add('rec-active');
-    } else {
-      isRecordingWav = false;
-      btn.textContent = I18N[lang].recStart;
-      btn.classList.remove('rec-active');
-      if (wavRecNode) {
-        try { masterGain.disconnect(wavRecNode); } catch (_) {}
-        try { wavRecNode.disconnect(); } catch (_) {}
-        wavRecNode.onaudioprocess = null;
-        wavRecNode = null;
-      }
-      const leftFlat = flattenFloatChunks(wavLeftChunks);
-      const rightFlat = flattenFloatChunks(wavRightChunks);
-      wavLeftChunks = [];
-      wavRightChunks = [];
-      wavTotalSamples = 0;
-
-      if (leftFlat.length > 0 && ctx) {
-        const wavBlob = encodeWavBlob(leftFlat, rightFlat, ctx.sampleRate);
-        const url = URL.createObjectURL(wavBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `IslamTarek_DJ_Mix_${Date.now()}.wav`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-      }
-    }
-  }
-
-  function fmt(s) {
-    if (!s || isNaN(s) || !isFinite(s)) return '00:00';
-    const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
-  }
-
-  let lastUiTick = 0;
-  function loopUI(now = 0) {
-    if (now - lastUiTick >= 65) {
-      lastUiTick = now;
-      ['A', 'B'].forEach(id => {
-        const d = decks[id];
-        if (d.hasTrack) {
-          if (d.loopOn && !d.audio.paused && d.audio.currentTime >= d.loopStart + 4) {
-            d.audio.currentTime = d.loopStart;
-          }
-          if (autoDJ && !autoTransitionLock && !d.audio.paused && d.audio.duration && isFinite(d.audio.duration)) {
-            const rem = d.audio.duration - d.audio.currentTime;
-            if (rem > 0 && rem <= 5.5) {
-              autoTransitionLock = true;
-              handleAutoNext(id);
-            }
-          }
-          document.getElementById('cur' + id).textContent = fmt(d.audio.currentTime);
-          document.getElementById('dur' + id).textContent = fmt(d.audio.duration);
-          drawRealWaveform(id);
+      document.getElementById("loopB")?.addEventListener("click", (e) => {
+        loopB = !loopB;
+        e.currentTarget.classList.toggle("active", loopB);
+        clearInterval(loopTimerB);
+        if (loopB) {
+          loopTimerB = setInterval(() => {
+            if (deckBPlaying) playTone(146.8, 0.08, "sine", 0.14);
+          }, 1000);
         }
-        document.getElementById('vu' + id).style.width = d.getVuLevel() + '%';
       });
-    }
-    requestAnimationFrame(loopUI);
-  }
 
-  function applySwUpdate() {
-    if (waitingSw) {
-      waitingSw.postMessage({ type: 'SKIP_WAITING' });
-    }
-    document.getElementById('updateBanner').style.display = 'none';
-  }
+      // Crossfader & Master
+      const xfadeInput = document.getElementById("crossfader");
+      const xfadeVal = document.getElementById("xfadeVal");
+      if (xfadeInput) {
+        xfadeInput.addEventListener("input", () => {
+          if (xfadeVal) xfadeVal.textContent = `${xfadeInput.value}%`;
+        });
+      }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    applyLanguage();
-    initLock();
-    requestAnimationFrame(loopUI);
+      const masterInput = document.getElementById("masterVol");
+      const masterVal = document.getElementById("masterVal");
+      if (masterInput) {
+        masterInput.addEventListener("input", () => {
+          const v = Number(masterInput.value) / 100;
+          if (masterVal) masterVal.textContent = `${masterInput.value}%`;
+          if (masterGain) masterGain.gain.value = v;
+        });
+      }
 
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
-        reg.update().catch(() => {});
-        if (reg.waiting) {
-          waitingSw = reg.waiting;
-          document.getElementById('updateBanner').style.display = 'flex';
+      // =========================================================
+      // 3) UNIFIED AI MIX FIX (TOP + BOTTOM + ANY AI MIX BUTTON)
+      // =========================================================
+      let aiMixBusy = false;
+
+      function updateAiMixStatuses(text) {
+        const topStatus = document.getElementById("aiMixStatusTop");
+        const botStatus = document.getElementById("aiMixStatusBottom");
+        if (topStatus) topStatus.textContent = text;
+        if (botStatus) botStatus.textContent = text;
+      }
+
+      function getAllAiMixButtons() {
+        const set = new Set();
+        document.querySelectorAll("#aiMixTop, #aiMixBottom, [data-ai-mix], .ai-mix-btn").forEach((el) => {
+          set.add(el);
+        });
+        return Array.from(set);
+      }
+
+      async function runUnifiedAiMix(sourceEl = null) {
+        if (aiMixBusy) return;
+        aiMixBusy = true;
+
+        try {
+          ensureAudio();
+          runSync();
+
+          // تشغيل Deck A و Deck B وضبط الكروس فيدر بسلاسة
+          setDeckState("A", true);
+          setDeckState("B", true);
+          playTone(261.6, 0.12, "triangle", 0.2);
+          setTimeout(() => playTone(329.6, 0.14, "triangle", 0.2), 110);
+
+          if (xfadeInput) {
+            const target = Number(xfadeInput.value) < 50 ? 65 : 35;
+            xfadeInput.value = String(target);
+            if (xfadeVal) xfadeVal.textContent = `${target}%`;
+          }
+
+          const originLabel = sourceEl && sourceEl.id === "aiMixTop" ? "العلوي" : "السفلي";
+          updateAiMixStatuses(`تم تفعيل AI Mix (${originLabel}) — Deck A & B متزامنان ويعملان الآن`);
+
+          const btns = getAllAiMixButtons();
+          btns.forEach((b) => {
+            b.classList.add("is-active", "active");
+            b.setAttribute("aria-pressed", "true");
+          });
+
+          setTimeout(() => {
+            btns.forEach((b) => {
+              b.classList.remove("is-active", "active");
+              b.setAttribute("aria-pressed", "false");
+            });
+          }, 950);
+        } catch (err) {
+          console.error("AI Mix error:", err);
+          updateAiMixStatuses("حدث خطأ أثناء تشغيل AI Mix — تحقق من Console");
+        } finally {
+          setTimeout(() => {
+            aiMixBusy = false;
+          }, 300);
         }
-        reg.addEventListener('updatefound', () => {
-          const nw = reg.installing;
-          if (!nw) return;
-          nw.addEventListener('statechange', () => {
-            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-              waitingSw = nw;
-              document.getElementById('updateBanner').style.display = 'flex';
-            }
+      }
+
+      function bindAllAiMixButtons() {
+        getAllAiMixButtons().forEach((btn) => {
+          if (btn.dataset.unifiedAiMixBound === "true") return;
+          btn.dataset.unifiedAiMixBound = "true";
+          if (btn.hasAttribute("onclick")) btn.removeAttribute("onclick");
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            runUnifiedAiMix(btn);
           });
         });
-      }).catch(() => {});
+      }
 
-      let refreshing = false;
-      navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (refreshing) return;
-        refreshing = true;
-        window.location.reload();
-      });
-    }
-  });
+      bindAllAiMixButtons();
+      window.runUnifiedAiMix = runUnifiedAiMix;
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
-      ['A', 'B'].forEach(id => {
-        const d = decks[id];
-        if (d && d.hasTrack && !d.audio.paused) {
-          d.wasPlayingBeforeBg = true;
-          syncMediaSession(id);
+      // Auto-DJ Toggle
+      const autoDjBtn = document.getElementById("autoDjToggleBtn");
+      let autoDjInterval = null;
+      if (autoDjBtn) {
+        autoDjBtn.addEventListener("click", () => {
+          autoDjEnabled = !autoDjEnabled;
+          autoDjBtn.textContent = autoDjEnabled ? "🔁 Auto-DJ: ON" : "🔁 Auto-DJ: OFF";
+          autoDjBtn.classList.toggle("active", autoDjEnabled);
+          clearInterval(autoDjInterval);
+          if (autoDjEnabled) {
+            runUnifiedAiMix(autoDjBtn);
+            autoDjInterval = setInterval(() => {
+              if (xfadeInput) {
+                const nextVal = Number(xfadeInput.value) > 50 ? 20 : 80;
+                xfadeInput.value = String(nextVal);
+                if (xfadeVal) xfadeVal.textContent = `${nextVal}%`;
+              }
+            }, 3500);
+          }
+        });
+      }
+
+      // Waveform Animation
+      function drawWave(canvasId, active, hue) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const w = (canvas.width = canvas.clientWidth || 400);
+        const h = (canvas.height = canvas.clientHeight || 76);
+        ctx.clearRect(0, 0, w, h);
+
+        const bars = 44;
+        const gap = w / bars;
+        const t = performance.now() * 0.006;
+        for (let i = 0; i < bars; i++) {
+          const amp = active
+            ? (0.28 + 0.65 * Math.abs(Math.sin(t + i * 0.35))) * (h * 0.42)
+            : (0.12 + 0.14 * Math.abs(Math.sin(i * 0.45))) * (h * 0.35);
+          ctx.fillStyle = active ? hue : "rgba(255,255,255,0.2)";
+          ctx.fillRect(i * gap + 2, h / 2 - amp, Math.max(2, gap - 4), amp * 2);
         }
-      });
-    } else if (document.visibilityState === 'visible') {
-      ensureAudioReady();
-      if (window.djSessionGuard) window.djSessionGuard.keepScreenAwake();
-      ['A', 'B'].forEach(id => {
-        const d = decks[id];
-        if (d && d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused && !d.scratching) {
-          d.audio.play().catch(() => {});
+      }
+
+      function animLoop() {
+        drawWave("waveA", deckAPlaying, "#f5b942");
+        drawWave("waveB", deckBPlaying, "#25d0ff");
+        requestAnimationFrame(animLoop);
+      }
+      animLoop();
+
+      // =========================================================
+      // 4) AI AUTO-REPLY ASSISTANT (ALL CUSTOMER QUESTIONS)
+      // =========================================================
+      const aiDrawer = document.getElementById("aiDrawer");
+      const aiFabBtn = document.getElementById("aiFabBtn");
+      const openAiChatTopBtn = document.getElementById("openAiChatTopBtn");
+      const closeAiDrawerBtn = document.getElementById("closeAiDrawerBtn");
+      const aiMessages = document.getElementById("aiMessages");
+      const aiChatForm = document.getElementById("aiChatForm");
+      const aiChatInput = document.getElementById("aiChatInput");
+
+      function toggleAiDrawer(forceState = null) {
+        if (!aiDrawer) return;
+        if (typeof forceState === "boolean") {
+          aiDrawer.classList.toggle("open", forceState);
+        } else {
+          aiDrawer.classList.toggle("open");
         }
-        updatePlayBtn(id);
-        drawRealWaveform(id);
+      }
+
+      if (aiFabBtn) aiFabBtn.addEventListener("click", () => toggleAiDrawer());
+      if (openAiChatTopBtn) openAiChatTopBtn.addEventListener("click", () => toggleAiDrawer(true));
+      if (closeAiDrawerBtn) closeAiDrawerBtn.addEventListener("click", () => toggleAiDrawer(false));
+
+      function appendMessage(text, sender = "bot") {
+        if (!aiMessages) return;
+        const div = document.createElement("div");
+        div.className = `msg ${sender === "user" ? "msg-user" : "msg-bot"}`;
+        div.textContent = text;
+        aiMessages.appendChild(div);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+      }
+
+      function generateCustomerReply(rawQuestion) {
+        const q = (rawQuestion || "").toLowerCase().trim();
+
+        if (q.includes("باقات") || q.includes("سعر") || q.includes("كام") || q.includes("اشتراك") || q.includes("مجاني")) {
+          return (
+            "باقات PRO DJ MOBILE STUDIO v3:\n" +
+            "• 7 أيام مجانية للتجربة.\n" +
+            "• شهر واحد: 500 جنيه.\n" +
+            "• 3 شهور: 900 جنيه.\n" +
+            "• مدى الحياة: 2000 جنيه.\n" +
+            "للاشتراك أو التفعيل تواصل مع إسلام طارق على 01019631902."
+          );
+        }
+
+        if (q.includes("دفع") || q.includes("انستا") || q.includes("فودافون") || q.includes("instapay") || q.includes("vodafone") || q.includes("تفعيل")) {
+          return (
+            "طرق الدفع والتفعيل الرسمية:\n" +
+            "• InstaPay أو Vodafone Cash على الرقم: 01019631902.\n" +
+            "• بعد التحويل ابعت صورة الإيصال على واتساب نفس الرقم (01019631902) لاستلام كود/تفعيل باقتك فوراً."
+          );
+        }
+
+        if (q.includes("مشكلة") || q.includes("أحل") || q.includes("صوت") || q.includes("شغال") || q.includes("عطل") || q.includes("واقف")) {
+          return (
+            "حلول سريعة لأي مشكلة في v3:\n" +
+            "1) لو مفيش صوت: اضغط أي زر تشغيل أو Pad داخل الصفحة عشان المتصفح يفعل الصوت، وارفع Master Volume.\n" +
+            "2) لو زر AI Mix مش مستجيب: اضغط عليه مرة واحدة، ولو استمرت المشكلة افتح Console (F12) وبلغ إسلام طارق على 01019631902.\n" +
+            "3) في حالة عدم وجود إنترنت: التطبيق يدعم التشغيل المحلي والـ Pads والـ EQ والـ Crossfader بدون انقطاع."
+          );
+        }
+
+        if (q.includes("أستخدم") || q.includes("استخدام") || q.includes("طريقة") || q.includes("ai mix") || q.includes("auto") || q.includes("pad") || q.includes("fx")) {
+          return (
+            "طريقة استخدام PRO DJ MOBILE STUDIO v3:\n" +
+            "• شغّل Deck A و Deck B واستخدم SYNC و CUE و LOOP 4s وموازنات LOW/MID/HIGH.\n" +
+            "• حرّك Crossfader للانتقال بين التراكات، أو اضغط AI MIX لتشغيل ومزامنة تلقائية سريعة.\n" +
+            "• جرّب Live DJ Pads (Kick / Snare / Hi-Hat / Sub Bass) ومؤثرات FX وقت الحفلات والـ After-parties والكافيهات."
+          );
+        }
+
+        if (q.includes("حماية") || q.includes("قانون") || q.includes("سرقة") || q.includes("ملكية") || q.includes("حقوق")) {
+          return (
+            "حماية الملكية الفكرية لـ PRO DJ MOBILE STUDIO v3:\n" +
+            "• المطور والمالك: إسلام طارق © 2026.\n" +
+            "• أي نسخ أو إعادة بيع أو توزيع أو تجاوز للتفعيل دون إذن يعرّض مرتكبه للمساءلة القانونية وإيقاف التفعيل.\n" +
+            "• للاستفسار أو البلاغ: 01019631902."
+          );
+        }
+
+        if (q.includes("تواصل") || q.includes("رقم") || q.includes("واتساب") || q.includes("إسلام") || q.includes("اسلام")) {
+          return (
+            "التواصل المباشر مع المطور إسلام طارق:\n" +
+            "• هاتف / واتساب / InstaPay / Vodafone Cash: 01019631902\n" +
+            "• رابط واتساب مباشر: https://wa.me/201019631902"
+          );
+        }
+
+        return (
+          "أهلاً بك في PRO DJ MOBILE STUDIO v3 (إسلام طارق)!\n" +
+          "تقدر تسألني عن:\n" +
+          "• الباقات (7 أيام مجاني، 500 ج شهر، 900 ج 3 شهور، 2000 ج مدى الحياة)\n" +
+          "• الدفع عبر InstaPay أو Vodafone Cash على 01019631902\n" +
+          "• حل مشاكل الصوت والتشغيل أو طريقة استخدام AI Mix و Auto-DJ\n" +
+          "• التواصل المباشر أو الحقوق والحماية القانونية."
+        );
+      }
+
+      document.querySelectorAll("#aiQuickChips .chip-btn").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const q = chip.dataset.q || chip.textContent;
+          appendMessage(q, "user");
+          appendMessage(generateCustomerReply(q), "bot");
+        });
       });
-    }
-  });
-</script>
+
+      if (aiChatForm) {
+        aiChatForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const val = (aiChatInput?.value || "").trim();
+          if (!val) return;
+          appendMessage(val, "user");
+          appendMessage(generateCustomerReply(val), "bot");
+          if (aiChatInput) aiChatInput.value = "";
+        });
+      }
+
+      // =========================================================
+      // 5) QUICK LANGUAGE LABEL TOGGLE (AR / EN)
+      // =========================================================
+      const langToggleBtn = document.getElementById("langToggleBtn");
+      const ownerLabel = document.getElementById("ownerLabel");
+      let isEnglish = false;
+
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener("click", () => {
+          isEnglish = !isEnglish;
+          document.documentElement.lang = isEnglish ? "en" : "ar";
+          document.documentElement.dir = isEnglish ? "ltr" : "rtl";
+          if (ownerLabel) {
+            ownerLabel.textContent = isEnglish
+              ? "Developer & Owner: Islam Tarek — Copyright & Legal Protection © 2026 | Contact: 01019631902"
+              : "المطور والمالك: إسلام طارق — حماية وحقوق ملكية © 2026 | تواصل: 01019631902";
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

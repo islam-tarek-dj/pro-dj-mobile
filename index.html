@@ -973,7 +973,7 @@
       clearCuesA: 'مسح نقاط Hot Cues A',
       clearCuesB: 'مسح نقاط Hot Cues B',
       sfxTitle: 'مؤثرات الدي جي الحية (Live DJ Pads)',
-      onlineLibTitle: '⚡ مكتبة Audius السريعة (تشغيل فوري + تحكم كامل بالمكسر)',
+      onlineLibTitle: '⚡ مكتبة Audius السريعة (حتى 100 تراك + تحكم كامل بالمكسر)',
       onlineLibHint: 'اختر تصنيف أو ابحث بالاسم وحمّل على Deck A أو Deck B مع تحكم كامل في الـ High / Mid / Low / Filter:',
       searchBtn: 'بحث',
       onlineLoadingHint: 'جاري جلب التراكات السريعة من Audius...',
@@ -1039,7 +1039,7 @@
       clearCuesA: 'Clear Hot Cues A',
       clearCuesB: 'Clear Hot Cues B',
       sfxTitle: 'Live DJ Sound Effects (SFX Pads)',
-      onlineLibTitle: '⚡ Fast Audius Library (Instant Stream + Full Mixer EQ)',
+      onlineLibTitle: '⚡ Fast Audius Library (Up to 100 Tracks + Full Mixer EQ)',
       onlineLibHint: 'Pick a genre or search by keyword and load onto Deck A or B with full High / Mid / Low / Filter control:',
       searchBtn: 'Search',
       onlineLoadingHint: 'Fetching fast tracks from Audius...',
@@ -1105,7 +1105,7 @@
         return `Plans & Pricing:\n• 7 Days Free Trial\n• 1 Month: 500 EGP\n• 3 Months: 900 EGP\n• Lifetime: 2000 EGP\nPayment via InstaPay or Vodafone Cash to 01019631902, then send your Device ID (${devCodeText}) on WhatsApp to get your key.`;
       }
       if (q.includes('support') || q.includes('problem') || q.includes('issue') || q.includes('sound') || q.includes('error') || q.includes('whatsapp')) {
-        return `Support & Troubleshooting:\n• No sound / muted after background: tap PLAY or tap anywhere on the screen to resume audio.\n• Track won't load: check internet for Audius or load a local phone file / offline beat.\n• Activation / renewal issue: send your Device ID (${devCodeText}) to Islam Tarek on WhatsApp (01019631902).`;
+        return `Support & Troubleshooting:\n• Playback continues across tabs/apps; if OS pauses audio, tap Play or lock-screen controls to resume.\n• Track won't load: check internet for Audius or load a local phone file / offline beat.\n• Activation / renewal issue: send your Device ID (${devCodeText}) to Islam Tarek on WhatsApp (01019631902).`;
       }
       if (q.includes('mix') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('ai')) {
         return `AI Tools:\n• AI MIX & AI Drop Mix: auto-matches BPM and swaps bass smoothly between Deck A and Deck B.\n• AI Vocal: cuts bass and boosts vocals.\n• AI Beat: cuts mids/vocals and keeps the beat.\n• Hot Cues (CUE 1–4): AI marks intro, build-up, and drops automatically.`;
@@ -1121,7 +1121,7 @@
     }
 
     if (q.includes('دعم') || q.includes('مشكلة') || q.includes('مشاكل') || q.includes('صوت') || q.includes('واقف') || q.includes('مهنج') || q.includes('تفعيل') || q.includes('كود') || q.includes('واتساب') || q.includes('إسلام')) {
-      return `حل المشاكل والتواصل مع الدعم:\n• لو الصوت وقف بعد الخروج من التطبيق: اضغط تشغيل (Play) أو المس الشاشة لتفعيل الصوت فوراً.\n• لو تراك أونلاين ما حملش: جرب تراك تاني من Audius أو شغّل ملف من موبايلك / مكتبة الأوفلاين.\n• لو في مشكلة في التفعيل أو التجديد: انسخ كود جهازك (${devCodeText}) وتواصل مع إسلام طارق على واتساب 01019631902.`;
+      return `حل المشاكل والتواصل مع الدعم:\n• التشغيل مستمر عند التنقل بين التابات أو التطبيقات؛ ولو النظام أوقف الصوت اضغط تشغيل أو زر التشغيل من شريط القفل.\n• لو تراك أونلاين ما حملش: جرب تراك تاني من Audius أو شغّل ملف من موبايلك / مكتبة الأوفلاين.\n• لو في مشكلة في التفعيل أو التجديد: انسخ كود جهازك (${devCodeText}) وتواصل مع إسلام طارق على واتساب 01019631902.`;
     }
 
     if (q.includes('ai') || q.includes('vocal') || q.includes('beat') || q.includes('cue') || q.includes('دروب') || q.includes('ميكس')) {
@@ -1129,7 +1129,7 @@
     }
 
     if (q.includes('sync') || q.includes('loop') || q.includes('لوب') || q.includes('سكراتش') || q.includes('wav') || q.includes('تسجيل') || q.includes('أغاني') || q.includes('مكتبة')) {
-      return `شرح أدوات الدمج:\n• SYNC A / SYNC B: بيطابق سرعة الأغنية (BPM) مع الأسطوانة التانية.\n• LOOP 4s: بيكرر مقطع 4 ثواني باستمرار.\n• SCRATCH: اسحب يمين وشمال على القرص الدوار لعمل سكراتش.\n• ● تسجيل WAV: بيسجل الميكس بتاعك وينزله كملف WAV على جهازك.\n• الألبوم والمكتبة: تقدر تشغّل من Audius أو مكتبة الأوفلاين أو تضيف أغاني من موبايلك.`;
+      return `شرح أدوات الدمج:\n• SYNC A / SYNC B: بيطابق سرعة الأغنية (BPM) مع الأسطوانة التانية.\n• LOOP 4s: بيكرر مقطع 4 ثواني باستمرار.\n• SCRATCH: اسحب يمين وشمال على القرص الدوار لعمل سكراتش.\n• ● تسجيل WAV: بيسجل الميكس بتاعك وينزله كملف WAV على جهازك.\n• الألبوم والمكتبة: تقدر تشغّل من Audius (حتى 100 تراك) أو مكتبة الأوفلاين أو تضيف أغاني من موبايلك.`;
     }
 
     return `أقدر أساعدك في:\n1) أسعار الباقات (7 أيام مجانية، شهر 500 EGP، 3 شهور 900 EGP، مدى الحياة 2000 EGP)\n2) شرح AI MIX، AI Vocal/Beat، SYNC، LOOP 4s وتسجيل WAV\n3) حل أي مشكلة والتواصل مع إسلام طارق على واتساب 01019631902.`;
@@ -1459,7 +1459,7 @@
     btnEl.classList.add('active');
   }
 
-  async function fetchWithTimeout(url, timeoutMs = 4000) {
+  async function fetchWithTimeout(url, timeoutMs = 4500) {
     const ctrl = new AbortController();
     const id = setTimeout(() => ctrl.abort(), timeoutMs);
     try {
@@ -1479,14 +1479,15 @@
 
     for (const host of AUDIUS_HOSTS) {
       try {
-        const url = `${host}/v1/tracks/search?query=${encodeURIComponent(queryStr)}&app_name=IslamTarekProDJ&limit=18`;
-        const res = await fetchWithTimeout(url, 4000);
+        const url = `${host}/v1/tracks/search?query=${encodeURIComponent(queryStr)}&app_name=IslamTarekProDJ&limit=100`;
+        const res = await fetchWithTimeout(url, 4500);
         if (!res.ok) continue;
         const json = await res.json();
         const items = (json && Array.isArray(json.data)) ? json.data : [];
         if (items.length > 0) {
           onlineTrackList = items
             .filter(t => t && t.id && t.title && t.is_streamable !== false)
+            .slice(0, 100)
             .map(t => {
               const artist = (t.user && t.user.name) ? t.user.name : '';
               return {
@@ -1512,9 +1513,9 @@
     const box = document.getElementById('onlineTracksBox');
     box.innerHTML = `<div style="color:var(--muted); font-size:11px; text-align:center; padding:12px;">⏳ ${I18N[lang].onlineLoadingHint}</div>`;
     try {
-      const res = await fetchWithTimeout('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=15&order=clickcount&reverse=true', 4000);
+      const res = await fetchWithTimeout('https://de1.api.radio-browser.info/json/stations/bytag/techno?limit=100&order=clickcount&reverse=true', 4500);
       const stations = await res.json();
-      onlineTrackList = (stations || []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).map((s, i) => ({
+      onlineTrackList = (stations || []).filter(s => s.url_resolved && s.url_resolved.startsWith('https://')).slice(0, 100).map((s, i) => ({
         id: 'radio_' + i,
         title: `📻 ${s.name.trim()}`,
         streamUrl: s.url_resolved,
@@ -2230,10 +2231,17 @@
       navigator.mediaSession.playbackState = d.audio.paused ? 'paused' : 'playing';
       navigator.mediaSession.setActionHandler('play', () => {
         activeMediaDeck = deckId;
-        if (d.audio.paused) togglePlay(deckId);
+        ensureAudioReady();
+        d.rebuildGraph();
+        d.audio.play().catch(() => {});
       });
       navigator.mediaSession.setActionHandler('pause', () => {
-        if (!d.audio.paused) togglePlay(deckId);
+        if (!d.audio.paused) d.audio.pause();
+      });
+      navigator.mediaSession.setActionHandler('seekto', (details) => {
+        if (details && typeof details.seekTime === 'number' && isFinite(details.seekTime)) {
+          d.audio.currentTime = Math.max(0, Math.min(d.audio.duration || details.seekTime, details.seekTime));
+        }
       });
     } catch (_) {}
   }
@@ -2463,6 +2471,7 @@
 
     audio.addEventListener('play', () => {
       activeMediaDeck = id;
+      d.wasPlayingBeforeBg = true;
       updatePlayBtn(id);
       syncMediaSession(id);
     });
@@ -2479,6 +2488,7 @@
     });
     audio.addEventListener('ended', () => {
       d.loopOn = false;
+      d.wasPlayingBeforeBg = false;
       document.getElementById('loopBtn' + id).classList.remove('active');
       updatePlayBtn(id);
       drawRealWaveform(id);
@@ -3181,8 +3191,9 @@
     if (document.visibilityState === 'hidden') {
       ['A', 'B'].forEach(id => {
         const d = decks[id];
-        if (d && d.hasTrack) {
-          d.wasPlayingBeforeBg = !d.audio.paused;
+        if (d && d.hasTrack && !d.audio.paused) {
+          d.wasPlayingBeforeBg = true;
+          syncMediaSession(id);
         }
       });
     } else if (document.visibilityState === 'visible') {
@@ -3192,6 +3203,7 @@
         if (d && d.hasTrack && d.wasPlayingBeforeBg && d.audio.paused && !d.scratching) {
           d.audio.play().catch(() => {});
         }
+        updatePlayBtn(id);
         drawRealWaveform(id);
       });
     }

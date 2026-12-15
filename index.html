@@ -34,7 +34,7 @@
     --deck-a: #00ffcc; --deck-b: #ff0055; --accent: #ffe600;
   }
 
-  * {
+- {
     box-sizing: border-box;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
     user-select: none;
@@ -980,13 +980,66 @@
     });
   }
 
-  async function buildStreamWaveform(streamUrl, deckId, fallbackTitle) {
+  function cleanupDeckResources(d, id) {
+    if (!d) return;
+    if (d.loadAbortCtrl) {
+      try { d.loadAbortCtrl.abort(); } catch (_) {}
+      d.loadAbortCtrl = null;
+    }
+    if (d.scratching) {
+      d.scratching = false;
+      const jogEl = document.getElementById('jog' + id);
+      if (jogEl) jogEl.classList.remove('scratch-active');
+    }
+    if (typeof d.stopVinylScratch === 'function') {
+      try { d.stopVinylScratch(); } catch (_) {}
+    }
     try {
-      const res = await fetch(streamUrl);
+      d.audio.pause();
+      d.wasPlayingBeforeBg = false;
+    } catch (_) {}
+
+    if (d.url && d.url.startsWith('blob:')) {
+      try { URL.revokeObjectURL(d.url); } catch (_) {}
+    }
+    if (Array.isArray(d.oldUrls) && d.oldUrls.length > 0) {
+      while (d.oldUrls.length > 0) {
+        const staleUrl = d.oldUrls.shift();
+        try { URL.revokeObjectURL(staleUrl); } catch (_) {}
+      }
+    }
+    d.url = null;
+
+    if (d.waveData) {
+      if (d.waveData.offCanvas) {
+        d.waveData.offCanvas.width = 0;
+        d.waveData.offCanvas.height = 0;
+        d.waveData.offCanvas = null;
+      }
+      d.waveData.monoPcm = null;
+      d.waveData.peaks = null;
+      d.waveData.brightness = null;
+      d.waveData = null;
+    }
+
+    try {
+      d.audio.removeAttribute('src');
+      d.audio.src = '';
+      d.audio.load();
+    } catch (_) {}
+  }
+
+  async function buildStreamWaveform(streamUrl, deckId, fallbackTitle, abortSignal = null) {
+    try {
+      const fetchOpts = abortSignal ? { signal: abortSignal } : {};
+      const res = await fetch(streamUrl, fetchOpts);
       if (res.ok) {
-        const blob = await res.blob();
-        if (blob && blob.size > 10000) {
-          return await extractRealWaveformData(blob, deckId, 140);
+        const contentLen = parseInt(res.headers.get('content-length') || '0', 10);
+        if (!contentLen || contentLen <= 18 * 1024 * 1024) {
+          const blob = await res.blob();
+          if ((!abortSignal || !abortSignal.aborted) && blob && blob.size > 10000 && blob.size <= 18 * 1024 * 1024) {
+            return await extractRealWaveformData(blob, deckId, 140);
+          }
         }
       }
     } catch (_) {}
@@ -1047,7 +1100,10 @@
 
     switchTab('decks', document.querySelectorAll('.tab-btn')[0]);
 
-    d.audio.pause();
+    cleanupDeckResources(d, deckId);
+    const loadCtrl = new AbortController();
+    d.loadAbortCtrl = loadCtrl;
+
     d.hasTrack = true;
     d.waveData = null;
     d.loopOn = false;
@@ -1076,8 +1132,8 @@
     syncMediaSession(deckId);
     applyCrossfaderGains(cfValue);
 
-    buildStreamWaveform(currentStreamUrl, deckId, item.title).then(wave => {
-      if (d.url === currentStreamUrl && wave) {
+    buildStreamWaveform(currentStreamUrl, deckId, item.title, loadCtrl.signal).then(wave => {
+      if (d.url === currentStreamUrl && !loadCtrl.signal.aborted && wave) {
         d.waveData = wave;
         if (wave.detectedBpm) {
           d.baseBpm = wave.detectedBpm;
@@ -1085,15 +1141,17 @@
         }
         drawRealWaveform(deckId);
       }
-    });
+    }).catch(() => {});
 
     const playPromise = d.audio.play();
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise.then(() => {
+        if (d.url !== currentStreamUrl) return;
         d.wasPlayingBeforeBg = true;
         document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
         updatePlayBtn(deckId);
       }).catch(() => {
+        if (d.url !== currentStreamUrl) return;
         if (d.corsMode) {
           d.corsMode = false;
           d.audio.removeAttribute('crossorigin');
@@ -1101,10 +1159,12 @@
           d.audio.load();
           applyCrossfaderGains(cfValue);
           d.audio.play().then(() => {
+            if (d.url !== currentStreamUrl) return;
             d.wasPlayingBeforeBg = true;
             document.getElementById('status' + deckId).textContent = I18N[lang].loadedReady;
             updatePlayBtn(deckId);
           }).catch(() => {
+            if (d.url !== currentStreamUrl) return;
             document.getElementById('status' + deckId).textContent = I18N[lang].loadFailed;
             updatePlayBtn(deckId);
           });
@@ -1166,11 +1226,14 @@
   }
 
   async function extractRealWaveformData(blobOrFile, deckId, numBins = 140) {
+    if (blobOrFile && blobOrFile.size > 22 * 1024 * 1024) {
+      throw new Error('File too large for full PCM decode');
+    }
     const arrayBuf = await blobOrFile.arrayBuffer();
     const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
     let audioBuffer;
     try {
-      audioBuffer = await decodeCtx.decodeAudioData(arrayBuf.slice(0));
+      audioBuffer = await decodeCtx.decodeAudioData(arrayBuf);
     } finally {
       try { await decodeCtx.close(); } catch (_) {}
     }
@@ -1217,8 +1280,10 @@
       normalizedPeaks[i] = Math.min(1, peaks[i] * normScale);
     }
 
-    const decimate = Math.max(1, Math.floor(audioBuffer.sampleRate / 11025));
-    const scratchLen = Math.floor(totalSamples / decimate);
+    const targetScratchRate = 8000;
+    const decimate = Math.max(1, Math.floor(audioBuffer.sampleRate / targetScratchRate));
+    const maxScratchSamples = targetScratchRate * 180;
+    const scratchLen = Math.min(maxScratchSamples, Math.floor(totalSamples / decimate));
     const monoPcm = new Float32Array(scratchLen);
     for (let i = 0; i < scratchLen; i++) {
       const srcIdx = i * decimate;
@@ -1226,6 +1291,7 @@
     }
     const scratchSampleRate = audioBuffer.sampleRate / decimate;
     const detectedBpm = detectBpmFromPcm(monoPcm, scratchSampleRate);
+    const decodedDuration = audioBuffer.duration;
 
     const offCanvas = document.createElement('canvas');
     offCanvas.width = 720;
@@ -1255,7 +1321,7 @@
       brightness,
       offCanvas,
       detectedBpm,
-      duration: audioBuffer.duration,
+      duration: decodedDuration,
       sampleRate: scratchSampleRate,
       monoPcm
     };
@@ -1814,7 +1880,7 @@
       setFlanger(on) { d.flOn = on; if (flWet) flWet.gain.value = on ? 0.65 : 0; },
       echoOn: false, flOn: false,
       loopOn: false, loopStart: 0, angle: 0,
-      hasTrack: false, waveData: null, url: null, oldUrls: [], scratching: false,
+      hasTrack: false, waveData: null, url: null, oldUrls: [], loadAbortCtrl: null, scratching: false,
       wasPlayingBeforeBg: false
     };
 
@@ -1994,16 +2060,9 @@
 
   async function attachTrackSource(d, id, blobOrFile, labelText, knownBpm = null) {
     ensureAudioReady();
-    d.audio.pause();
+    cleanupDeckResources(d, id);
     d.corsMode = true;
     d.audio.removeAttribute('crossorigin');
-    if (d.url && d.url.startsWith('blob:')) {
-      d.oldUrls.push(d.url);
-      if (d.oldUrls.length > 4) {
-        const oldest = d.oldUrls.shift();
-        try { URL.revokeObjectURL(oldest); } catch (_) {}
-      }
-    }
     const nextUrl = URL.createObjectURL(blobOrFile);
     d.url = nextUrl;
     d.audio.src = nextUrl;
@@ -2034,7 +2093,10 @@
       }
     } catch (_) {
       if (d.url === nextUrl) {
-        document.getElementById('status' + id).textContent = I18N[lang].loadFailed;
+        d.baseBpm = knownBpm || 126;
+        updateBpmBadge(id);
+        document.getElementById('status' + id).textContent = I18N[lang].loadedReady;
+        drawRealWaveform(id);
       }
     }
   }
@@ -2450,10 +2512,12 @@
           pos += wavLeftChunks[i].length;
         }
         const wavBlob = encodeWavBuffer(leftMerged, rightMerged, ctx.sampleRate);
+        const downloadUrl = URL.createObjectURL(wavBlob);
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(wavBlob);
+        a.href = downloadUrl;
         a.download = 'Islam_Tarek_Mix_' + Date.now() + '.wav';
         a.click();
+        setTimeout(() => { try { URL.revokeObjectURL(downloadUrl); } catch (_) {} }, 15000);
         wavLeftChunks = [];
         wavRightChunks = [];
       }
